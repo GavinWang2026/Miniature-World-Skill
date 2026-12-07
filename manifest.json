@@ -170,7 +170,7 @@
     "DISTRIBUTION.md": "9abb26a826e73451fac29646da66ea5494d034bf64fe95e75ea638ae492ad633",
     "LICENSE": "4e6b27e05703e16a20a84df7cf86f9348b5f8af0599f1577de73569ae84e4382",
     "NOTICE": "b5532f0d0d08f2c5dfd98c74ac1c46f69fc59d0277cad756e9fe78f590eed124",
-    "README.md": "7170e3746d6770b15f36dc871c9f49f2f576b1f6a91ea57148d20e821f01b50f",
+    "README.md": "43a88d344e4a0c1d919c10035bfa1f910d1e2aa7aa9b3312809ed64a02f3edaa",
     "SKILL.md": "89adb514f532567de2d0a65d2502b6a6e7232c9d7f87862aca78d3021cbeeecf",
     "THIRD-PARTY-LICENSES.md": "ed40fc835f0ae2b47abaeec8eda1a11a4a5b467e90ebb308f0e83b37c12360ad",
     "agents/openai.yaml": "eb255e32ef8c17f33c6dea41edd288afc1505ae9d0e0ee58f7b14bf683977065",
@@ -281,7 +281,7 @@
   "counts": {
     "files_total": 113,
     "files_hashed": 112,
-    "bytes": 2147973,
+    "bytes": 2147942,
     "note": "files_total 比 files_hashed 多 1，差的只是根 manifest.json 自身——它无法包含自己的哈希；子目录清单（如 examples/layers/manifest.json）已入哈希。"
   },
   "description_budget": {
