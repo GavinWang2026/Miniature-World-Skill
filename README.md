@@ -38,7 +38,7 @@ bash scripts/verify.sh           # 一键校验，应为 13/13
 
 ### 地标微缩成图示例
 
-以下是 `landmark.py build --series heritage_four` / `suzhou_duo` 等编译出的提示词，经图像生成通道产出的五张成图。图片保留 AI 生成标识，属创意表达而非测绘级复原；提示词本身可用包内脚本逐字节复现。
+以下是 `landmark.py build --series heritage_four` / `suzhou_duo` 等编译出的提示词，经图像生成通道产出的五张成图。图片为展示用成图，界面角标已去除；属创意表达而非测绘级复原，提示词本身可用包内脚本逐字节复现。
 
 | 东方明珠 · 上海 | 苏州古典园林 |
 |:---:|:---:|
