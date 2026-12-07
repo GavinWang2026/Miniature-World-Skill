@@ -1,0 +1,31 @@
+{
+  "note": "描述上下文指纹台账。判官只读 description / description_zh / description_en 三段拼起来的上下文；任一字变化，旧路由数字就不能当本版结论。本文件只登记指纹与状态，不改写任何历史跑批记录里的数字。",
+  "current": {
+    "version": "0.9.0",
+    "sha256": "6067f47eca180d0c6cff8fbc08cdc222fd7d84768fc72aa529ecc2dc493a5971",
+    "context_chars": 2065,
+    "field_chars": {
+      "description": 671,
+      "description_zh": 411,
+      "description_en": 979
+    },
+    "changed": "2.0.0 新增中国名胜／城市地标域（第五件事）并补工程测绘为排除项；2.0.1–2.0.3 只改地标库（拙政园／桃花坞／西园寺，2.0.3 纠正西园寺屋顶与中轴特征），三段描述一字未改，指纹与路由证据沿用 2.0.0",
+    "routing_record": "evals/holdout/v2_landmark_route.json",
+    "routing_record_note": "v2 记录用本技能专用判官 prompt（judge_kind=custom_prompt_for_this_skill，指纹随记录）对 18 条自撰探针单次采样，10/10 正例 + 8/8 负例；样本内且 tuned_on=true，不是独立留出集，不外推。AduSkill 自带 v3c 判官是为 aduskill 自身写的，不能用于本技能路由判定。"
+  },
+  "historical": [
+    {
+      "version": "1.16.12",
+      "sha256": "65b6a5bd3c8f66fda2184c0c8729d8469e8185f0dfcfe78cc07e3840ac2a12e5",
+      "context_chars": 2063,
+      "field_chars": {
+        "description": 686,
+        "description_zh": 389,
+        "description_en": 984
+      },
+      "status": "stale",
+      "reason": "2.0.0 改了描述；三批 historical 路由数字（0.8846 / 0.7500 / 0.7407）仅对 1.16.x 描述成立，不再作为本版结论。原始存档逐字节保留。"
+    }
+  ],
+  "rule": "改任一描述字段 → 先重算 sha → 本台账加一条 historical 标 stale → 新 sha 写 current → 重跑路由探针 → 更新 routing_record。"
+}

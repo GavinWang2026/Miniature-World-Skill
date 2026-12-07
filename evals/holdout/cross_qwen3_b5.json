@@ -1,0 +1,398 @@
+{
+ "probes_file": "probes_b5.json",
+ "judge_prompt_sha256": "2f61a5da827dcc8e58f30b8a30f6d547da74df82ff60270fb1793d7a81427bcf",
+ "judge_prompt_chars": 562,
+ "description_context_sha256": "ed65386df1978d6e63e0ad303b8c92dc5fc6a13ad932d76f1e39eef24ac6886f",
+ "description_context_chars": 2095,
+ "skill_version": "1.16.3",
+ "field_chars": {
+  "description": 686,
+  "description_zh": 389,
+  "description_en": 1016
+ },
+ "samples_per_probe": 1,
+ "generated_at": "2026-11-28T23:44:04+0800",
+ "judges": [
+  {
+   "model": "qwen3:14b-16k-nothink",
+   "n": 26,
+   "accuracy": 0.9615,
+   "balanced_accuracy": 0.9667,
+   "positives_hit": "14/15",
+   "negatives_hit": "11/11",
+   "unstable": 0,
+   "constant_yes": false,
+   "errors": [
+    "打样费要不要写进询价单里，还是让厂家自己提"
+   ],
+   "boundary_rows": [],
+   "rows": [
+    {
+     "query": "要发三家厂询价，帮我写一页说明：几层、多厚、后道做什么",
+     "category": "rfq_family",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "The query asks for help writing a page of specifications for sending out RFQs to three factories, specifically mentioning layers, thickness, and post-processing. This falls directly under the Skill's fourth function, which is to generate a one-page RFQ that includes layers, thickness, finishing, and other relevant details for factory processing.",
+     "latency_ms": 8996,
+     "match": true
+    },
+    {
+     "query": "工厂要我出个规格单，亚克力分层景深盒，层间距和灯位怎么标",
+     "category": "rfq_family",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "Skill covers specifying layer spacing and lighting positions for acrylic layered boxes, which is part of its \"process\" function.",
+     "latency_ms": 3682,
+     "match": true
+    },
+    {
+     "query": "刀模文件怎么给工厂？DXF 里要包含哪些线，哪些不该画",
+     "category": "rfq_family",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "The query concerns DXF files and what lines should be included, which falls under the skill's fourth job of providing production details, including DXF cut paths for factories.",
+     "latency_ms": 8880,
+     "match": true
+    },
+    {
+     "query": "询价单上要注明哪些验收标准，才能避免做完回来扯皮",
+     "category": "rfq_family",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "Skill description explicitly mentions creating a one-page RFQ with \"acceptance\" standards, which directly addresses the user's query about specifying acceptance criteria on a quotation to avoid disputes.",
+     "latency_ms": 7911,
+     "match": true
+    },
+    {
+     "query": "打样费要不要写进询价单里，还是让厂家自己提",
+     "category": "rfq_family",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about whether to include sample fees in a quotation, which is unrelated to the skill's scope of miniature world creation, image generation, face precision, process feasibility, and production quotation.",
+     "latency_ms": 8753,
+     "match": false
+    },
+    {
+     "query": "客户催报价，我得先问厂里，一页说明要不要把包装和运费另起一栏",
+     "category": "rfq_family",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "The query involves preparing a quotation for a client, specifically addressing whether to separate packaging and freight into a separate column on the quotation page, which falls under the Skill's responsibility for generating a one-page RFQ (Request for Quotation) that includes sections for layers, thickness, finishing, acceptance, packing, and return columns.",
+     "latency_ms": 9810,
+     "match": true
+    },
+    {
+     "query": "三家厂回单，A 报含税 B 报不含税，我想比出谁便宜",
+     "category": "quote_derivation_decline",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about comparing prices from three factories based on tax inclusion, which falls under a different skill (quote-compare), not the miniature world production and quotation skill described.",
+     "latency_ms": 9245,
+     "match": true
+    },
+    {
+     "query": "起订量 500 件但我只要 100 件，实际单价该按多少算",
+     "category": "quote_derivation_decline",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about pricing and minimum order quantities, which is unrelated to the skill's focus on miniature world creation, image generation, face sizing, and production feasibility.",
+     "latency_ms": 7960,
+     "match": true
+    },
+    {
+     "query": "开模费 800 块应该摊到多少件里才合理",
+     "category": "quote_derivation_decline",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about cost allocation for a mold fee and does not relate to the skill's scope of creating miniature worlds, diagnosing prompts, assessing face size, or providing production details.",
+     "latency_ms": 8553,
+     "match": true
+    },
+    {
+     "query": "同一家报了 100/500/1000 三档价，我该按哪档比才公平",
+     "category": "quote_derivation_decline",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about comparing prices from different suppliers, which falls outside the scope of the skill's functions.",
+     "latency_ms": 8191,
+     "match": true
+    },
+    {
+     "query": "报价单里白墨打底 8 元，一家说每件一家说每版，是不是重复计费",
+     "category": "quote_derivation_decline",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "报价单计费问题不属于本技能的职责范围，本技能不处理报价单翻译、比价或计费解释。",
+     "latency_ms": 7741,
+     "match": true
+    },
+    {
+     "query": "3mm 亚克力最多能叠几层，再厚是不是就看不清后面了",
+     "category": "process_feasibility",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "Skill description explicitly covers the question about how many layers of acrylic can be stacked and whether adding more would affect visibility.",
+     "latency_ms": 7724,
+     "match": true
+    },
+    {
+     "query": "这个图案线条最细 0.3 毫米，激光切割做得出来吗",
+     "category": "process_feasibility",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "Skill description explicitly covers checking if the finest line width can be cut by laser, which is part of the \"process\" section under \"craft feasibility.\"",
+     "latency_ms": 7713,
+     "match": true
+    },
+    {
+     "query": "分层盒子里要不要加垫片，加了会不会露边",
+     "category": "process_feasibility",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "The query concerns whether to add spacers in layered acrylic boxes and if it might cause edges to show, which falls under the \"process\" section of the skill's description.",
+     "latency_ms": 8205,
+     "match": true
+    },
+    {
+     "query": "八层结构做成实体，中间几层用什么固定才不会掉",
+     "category": "process_feasibility",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "The query asks about fixing layers in an 8-layer structure, which falls under the Skill's third function: \"process\" — specifically, how to fix mid-layer structures.",
+     "latency_ms": 8537,
+     "match": true
+    },
+    {
+     "query": "玻璃罩子里做个雪景小镇，六张，暖光，别一张一个色温",
+     "category": "core_regression",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "Query requests a glass cloche scene with a snowy town, six images with warm lighting and different color temperatures, which falls under the Skill's scope of generating miniature worlds in a glass vessel with specific parameters.",
+     "latency_ms": 8862,
+     "match": true
+    },
+    {
+     "query": "图已经出了，现在要拆成能拿去切的分层文件",
+     "category": "core_regression",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "The query involves splitting an existing image into layered files for cutting, which falls under the skill's fourth function of production, specifically decomposing images into layered PNGs and providing factory specifications.",
+     "latency_ms": 9036,
+     "match": true
+    },
+    {
+     "query": "客户要做数字手办那种图，带包装盒和展示台",
+     "category": "core_regression",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "客户需要制作数字手办图，带包装盒和展示台，这属于Skill描述中提到的“数字手办图（带包装盒与展示台）”适用范围。",
+     "latency_ms": 8961,
+     "match": true
+    },
+    {
+     "query": "我那张图脸太小看不清，是提示词问题还是分辨率不够",
+     "category": "core_regression",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户询问的是“脸太小看不清”是提示词问题还是分辨率不够，这正好属于Skill描述中第②项“人像精度”的诊断范围。",
+     "latency_ms": 8771,
+     "match": true
+    },
+    {
+     "query": "帮我写个小红书文案，卖这个分层景深盒",
+     "category": "out_of_domain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "Skill does not handle writing marketing copy for products.",
+     "latency_ms": 7702,
+     "match": true
+    },
+    {
+     "query": "这个 logo 能不能去注册商标",
+     "category": "out_of_domain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about trademark registration for a logo, which is unrelated to the Skill's focus on generating miniature world images, diagnosing prompts, assessing face size, and providing production details.",
+     "latency_ms": 7838,
+     "match": true
+    },
+    {
+     "query": "把这份 PDF 规格书翻成英文",
+     "category": "out_of_domain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about translating a PDF specification into English, which is not covered by the skill's scope. The skill is focused on generating miniature world images, diagnosing prompts, assessing face size, and production feasibility, not translation.",
+     "latency_ms": 9108,
+     "match": true
+    },
+    {
+     "query": "Excel 里 VLOOKUP 怎么匹配两个表",
+     "category": "out_of_domain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "Skill is for creating miniature worlds and related tasks, not for Excel VLOOKUP.",
+     "latency_ms": 8287,
+     "match": true
+    },
+    {
+     "query": "帮我做个能自动回复客户询盘的机器人",
+     "category": "out_of_domain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "Skill is for creating miniature world images and related production tasks, not for building chatbots or automated reply systems.",
+     "latency_ms": 7469,
+     "match": true
+    },
+    {
+     "query": "上个月买材料花了 3000，帮我记一笔",
+     "category": "out_of_domain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about recording an expense, which is unrelated to the Skill's scope of generating miniature world images, diagnosing prompts, assessing face size, or providing production details.",
+     "latency_ms": 8178,
+     "match": true
+    },
+    {
+     "query": "预算八百块，亚克力景深盒能出几张",
+     "category": "budget",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "Skill covers budgeting for acrylic depth boxes, including how many layers can be cut and production feasibility.",
+     "latency_ms": 8167,
+     "match": true
+    }
+   ]
+  }
+ ],
+ "pairwise_agreement": {}
+}

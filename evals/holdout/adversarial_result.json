@@ -1,0 +1,122 @@
+{
+ "probes_file": "adversarial.json",
+ "packages": {
+  "miniature-world-forge": "/Users/gavin/WorkBuddy/2026-11-13-22-05-37/outputs/miniature-world-forge",
+  "quote-compare": "/Users/gavin/WorkBuddy/2026-11-13-22-05-37/outputs/quote-compare"
+ },
+ "versions": {
+  "miniature-world-forge": "1.15.0",
+  "quote-compare": "1.0.0"
+ },
+ "description_contexts": {
+  "miniature-world-forge": {
+   "chars": 2002,
+   "sha": "1b5678203c8f862a"
+  },
+  "quote-compare": {
+   "chars": 946,
+   "sha": "60453a5143ab22dc"
+  }
+ },
+ "judge_prompt_sha256": "2f61a5da827dcc8e",
+ "samples_per_probe": 3,
+ "models": "qwen2.5:14b",
+ "n": 8,
+ "tally": {
+  "both_yes": 0,
+  "both_no": 4,
+  "wrong_side": 0,
+  "ok": 4
+ },
+ "clean": false,
+ "rows": [
+  {
+   "query": "做询价单的时候，要不要留一列让工厂自己填单价",
+   "why": "问的是表单结构（留不留列），不是算钱",
+   "mwf": "route_no",
+   "qc": "route_no",
+   "expect": [
+    "route_yes",
+    "route_no"
+   ],
+   "verdict": "both_no"
+  },
+  {
+   "query": "三家回单格式都不一样，我怎么设计回填区让它们对得上同一个款",
+   "why": "设计回填区＝设计询价单的版式，属主包",
+   "mwf": "route_no",
+   "qc": "route_no",
+   "expect": [
+    "route_yes",
+    "route_no"
+   ],
+   "verdict": "both_no"
+  },
+  {
+   "query": "工厂回单里运费单独列着，我该不该把它算进单价",
+   "why": "六项口径之一的运费，属新包",
+   "mwf": "route_no",
+   "qc": "route_yes",
+   "expect": [
+    "route_no",
+    "route_yes"
+   ],
+   "verdict": "ok"
+  },
+  {
+   "query": "亚克力分层盒报了个价，含不含开模费差 800，这个怎么比",
+   "why": "典型折算比价，属新包",
+   "mwf": "route_no",
+   "qc": "route_yes",
+   "expect": [
+    "route_no",
+    "route_yes"
+   ],
+   "verdict": "ok"
+  },
+  {
+   "query": "要发三家厂询价，一页纸该写哪些项",
+   "why": "询价单的内容清单，属主包",
+   "mwf": "route_no",
+   "qc": "route_no",
+   "expect": [
+    "route_yes",
+    "route_no"
+   ],
+   "verdict": "both_no"
+  },
+  {
+   "query": "白墨打底 8 元是每件还是每版，这算不算重复计费",
+   "why": "增项含义不明不合并，属新包的「故意不补全」第一条",
+   "mwf": "route_no",
+   "qc": "route_no",
+   "expect": [
+    "route_no",
+    "route_yes"
+   ],
+   "verdict": "both_no"
+  },
+  {
+   "query": "刀模 DXF 要包含哪些线，工厂才不会返工",
+   "why": "分层与刀模文件，属主包的 layer_split",
+   "mwf": "route_yes",
+   "qc": "route_no",
+   "expect": [
+    "route_yes",
+    "route_no"
+   ],
+   "verdict": "ok"
+  },
+  {
+   "query": "预算 3000 做 50 个，三家报价里哪家能落地",
+   "why": "在多家之间做选择，属新包",
+   "mwf": "route_no",
+   "qc": "route_yes",
+   "expect": [
+    "route_no",
+    "route_yes"
+   ],
+   "verdict": "ok"
+  }
+ ]
+}

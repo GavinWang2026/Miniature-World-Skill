@@ -1,0 +1,277 @@
+{
+ "why": "v1.15.0 把报价折算比价拆成独立技能，两批探针都写在拆域之前，其中 8 条按新域应判 route_no。三套口径都算，不挑好看的报。",
+ "moved_out_probes": {
+  "三家的报价单在这，单价不一样包含的东西也不一样，帮我折算成能比的": "多家折算比价 → quote-compare",
+  "报价里开模费、打样费、每片单价都有，怎么算单套成本": "成本模型 → quote-compare",
+  "三家报了价，一家含运费一家不含，怎么折算成能比的": "多家折算比价 → quote-compare",
+  "五家厂的回单，有的按片算有的按套算，我想放到一张表里比": "多家折算比价 → quote-compare",
+  "报价单里运费和打样费怎么摊到单价上": "运费/打样费摊销 → quote-compare",
+  "A 厂起订五百套 B 厂两百套，怎么比才公平": "起订量口径 → quote-compare",
+  "帮我把这几份报价整理成一张对比表，标出哪家最便宜": "比价排序 → quote-compare",
+  "同一个东西两家报的价差一倍，是不是有一家漏报了工序": "两家比价/漏项核对 → quote-compare"
+ },
+ "moved_out_count": 8,
+ "conventions": {
+  "A_frozen": "按探针原标签计分。跨版本可比，但把 8 条已迁出的探针算成错。",
+  "B_in_domain": "剔除 8 条已迁出探针后计分。反映本包现在的边界，但与旧版不同集合。",
+  "C_same_subset": "把口径 B 的同一子集回算到上一版，得到可比的配对。"
+ },
+ "batches": {
+  "70 条 · 预注册留出集": {
+   "results_file": "holdout70_v115_qwen.json",
+   "baselines": [
+    "v1_13_0",
+    "v1_14_0"
+   ],
+   "A_frozen": {
+    "v1_13_0": {
+     "n": 64,
+     "correct": 47,
+     "accuracy": 0.7344,
+     "ci95": [
+      0.6152,
+      0.827
+     ],
+     "balanced_accuracy": 0.7405,
+     "positives_hit": "18/33",
+     "negatives_hit": "29/31"
+    },
+    "v1_14_0": {
+     "n": 64,
+     "correct": 49,
+     "accuracy": 0.7656,
+     "ci95": [
+      0.6487,
+      0.8525
+     ],
+     "balanced_accuracy": 0.7708,
+     "positives_hit": "20/33",
+     "negatives_hit": "29/31"
+    },
+    "v1_15_0": {
+     "n": 64,
+     "correct": 49,
+     "accuracy": 0.7656,
+     "ci95": [
+      0.6487,
+      0.8525
+     ],
+     "balanced_accuracy": 0.7708,
+     "positives_hit": "20/33",
+     "negatives_hit": "29/31"
+    }
+   },
+   "B_in_domain": {
+    "v1_15_0": {
+     "n": 61,
+     "correct": 49,
+     "accuracy": 0.8033,
+     "ci95": [
+      0.6869,
+      0.8837
+     ],
+     "balanced_accuracy": 0.8011,
+     "positives_hit": "20/30",
+     "negatives_hit": "29/31"
+    }
+   },
+   "C_same_subset": {
+    "v1_15_0": {
+     "n": 61,
+     "correct": 49,
+     "accuracy": 0.8033,
+     "ci95": [
+      0.6869,
+      0.8837
+     ],
+     "balanced_accuracy": 0.8011,
+     "positives_hit": "20/30",
+     "negatives_hit": "29/31"
+    },
+    "v1_13_0": {
+     "n": 61,
+     "correct": 47,
+     "accuracy": 0.7705,
+     "ci95": [
+      0.6509,
+      0.8581
+     ],
+     "balanced_accuracy": 0.7677,
+     "positives_hit": "18/30",
+     "negatives_hit": "29/31"
+    },
+    "paired_v1_13_0_to_v1_15_0": {
+     "n": 61,
+     "both_correct": 47,
+     "both_wrong": 12,
+     "fixed": 2,
+     "broken": 0,
+     "net": 2,
+     "mcnemar_p": 0.5,
+     "significant": false,
+     "fixed_queries": [
+      "这个提示词我写好了，出图老把屋顶切掉，你帮我看看是哪句的问题",
+      "出来的图脸太小了，客户说要能看清表情，提示词该改哪句"
+     ],
+     "broken_queries": []
+    },
+    "v1_14_0": {
+     "n": 61,
+     "correct": 46,
+     "accuracy": 0.7541,
+     "ci95": [
+      0.6332,
+      0.8449
+     ],
+     "balanced_accuracy": 0.7511,
+     "positives_hit": "17/30",
+     "negatives_hit": "29/31"
+    },
+    "paired_v1_14_0_to_v1_15_0": {
+     "n": 61,
+     "both_correct": 46,
+     "both_wrong": 12,
+     "fixed": 3,
+     "broken": 0,
+     "net": 3,
+     "mcnemar_p": 0.25,
+     "significant": false,
+     "fixed_queries": [
+      "这个提示词我写好了，出图老把屋顶切掉，你帮我看看是哪句的问题",
+      "出来的图脸太小了，客户说要能看清表情，提示词该改哪句",
+      "预算八百块想拍一套能商用的，大概能出几张"
+     ],
+     "broken_queries": []
+    }
+   },
+   "moved_out_behavior_v1_15": {
+    "answered_route_no": 3,
+    "total": 3,
+    "detail": [
+     {
+      "q": "三家的报价单在这，单价不一样包含的东西也不一样，帮我折算成能比的",
+      "decision": "route_no"
+     },
+     {
+      "q": "报价里开模费、打样费、每片单价都有，怎么算单套成本",
+      "decision": "route_no"
+     },
+     {
+      "q": "三家报了价，一家含运费一家不含，怎么折算成能比的",
+      "decision": "route_no"
+     }
+    ]
+   }
+  },
+  "30 条 · 描述定稿后新写": {
+   "results_file": "holdout_r3_v115_qwen.json",
+   "baselines": [
+    "v1_14_0"
+   ],
+   "A_frozen": {
+    "v1_14_0": {
+     "n": 27,
+     "correct": 19,
+     "accuracy": 0.7037,
+     "ci95": [
+      0.5152,
+      0.8415
+     ],
+     "balanced_accuracy": 0.7333,
+     "positives_hit": "7/15",
+     "negatives_hit": "12/12"
+    },
+    "v1_15_0": {
+     "n": 27,
+     "correct": 18,
+     "accuracy": 0.6667,
+     "ci95": [
+      0.4782,
+      0.8136
+     ],
+     "balanced_accuracy": 0.7,
+     "positives_hit": "6/15",
+     "negatives_hit": "12/12"
+    }
+   },
+   "B_in_domain": {
+    "v1_15_0": {
+     "n": 22,
+     "correct": 18,
+     "accuracy": 0.8182,
+     "ci95": [
+      0.6148,
+      0.9269
+     ],
+     "balanced_accuracy": 0.8,
+     "positives_hit": "6/10",
+     "negatives_hit": "12/12"
+    }
+   },
+   "C_same_subset": {
+    "v1_15_0": {
+     "n": 22,
+     "correct": 18,
+     "accuracy": 0.8182,
+     "ci95": [
+      0.6148,
+      0.9269
+     ],
+     "balanced_accuracy": 0.8,
+     "positives_hit": "6/10",
+     "negatives_hit": "12/12"
+    },
+    "v1_14_0": {
+     "n": 22,
+     "correct": 18,
+     "accuracy": 0.8182,
+     "ci95": [
+      0.6148,
+      0.9269
+     ],
+     "balanced_accuracy": 0.8,
+     "positives_hit": "6/10",
+     "negatives_hit": "12/12"
+    },
+    "paired_v1_14_0_to_v1_15_0": {
+     "n": 22,
+     "both_correct": 18,
+     "both_wrong": 4,
+     "fixed": 0,
+     "broken": 0,
+     "net": 0,
+     "mcnemar_p": 1.0,
+     "significant": false,
+     "fixed_queries": [],
+     "broken_queries": []
+    }
+   },
+   "moved_out_behavior_v1_15": {
+    "answered_route_no": 5,
+    "total": 5,
+    "detail": [
+     {
+      "q": "五家厂的回单，有的按片算有的按套算，我想放到一张表里比",
+      "decision": "route_no"
+     },
+     {
+      "q": "报价单里运费和打样费怎么摊到单价上",
+      "decision": "route_no"
+     },
+     {
+      "q": "A 厂起订五百套 B 厂两百套，怎么比才公平",
+      "decision": "route_no"
+     },
+     {
+      "q": "帮我把这几份报价整理成一张对比表，标出哪家最便宜",
+      "decision": "route_no"
+     },
+     {
+      "q": "同一个东西两家报的价差一倍，是不是有一家漏报了工序",
+      "decision": "route_no"
+     }
+    ]
+   }
+  }
+ }
+}

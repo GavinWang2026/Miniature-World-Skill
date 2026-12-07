@@ -1,0 +1,47 @@
+{
+ "frozen_at": "2026-11-14T21:24:24+0800",
+ "note": "预注册：下列 sha256 在跑批之前记录。跑完之后这几份文件不许改；要改就是新一批，另起文件名。这是主包花三版才建立的纪律，新包这一次直接照做。",
+ "files": [
+  {
+   "path": "miniature-world-forge/evals/holdout/probes_b5.json",
+   "desc": "主包 · 新域边界 26 条",
+   "sha256": "07514c0a839f84d5ae8b54cfb859e5280f451c1d085ab7ee732f41b3a7ed4b74",
+   "bytes": 5040,
+   "probes": {
+    "total": 26,
+    "route_yes": 15,
+    "route_no": 11,
+    "groups": {
+     "rfq_family": 6,
+     "quote_derivation_decline": 5,
+     "process_feasibility": 4,
+     "core_regression": 4,
+     "out_of_domain": 6,
+     "budget": 1
+    }
+   }
+  },
+  {
+   "path": "miniature-world-forge/evals/holdout/adversarial.json",
+   "desc": "跨包对抗 8 条",
+   "sha256": "eb68f4c4ce35979a7c5c33a6b40c692671d6a11b894786abac45862406cb6174",
+   "bytes": 2358,
+   "probes": {
+    "total": 8,
+    "expect_mwf": 4,
+    "expect_qc": 4
+   }
+  },
+  {
+   "path": "quote-compare/evals/holdout/probes_qc.json",
+   "desc": "新包首批 20 条",
+   "sha256": "68d84232b25cab66e2c142fd1a69234f03da5fae643d82d14d922bd9328311eb",
+   "bytes": 3394,
+   "probes": {
+    "total": 20,
+    "route_yes": 10,
+    "route_no": 10
+   }
+  }
+ ]
+}

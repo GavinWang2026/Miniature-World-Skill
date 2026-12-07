@@ -1,0 +1,2839 @@
+{
+ "probes_file": "holdout70_probes.json",
+ "judge_prompt_sha256": "2f61a5da827dcc8e58f30b8a30f6d547da74df82ff60270fb1793d7a81427bcf",
+ "judge_prompt_chars": 562,
+ "description_context_sha256": "b6660bcc707c5a9c5f214ad584ccbd980a0150a4bfc37be03f1f42f03fe6fe60",
+ "description_context_chars": 2065,
+ "skill_version": "1.14.0",
+ "field_chars": {
+  "description": 651,
+  "description_zh": 420,
+  "description_en": 990
+ },
+ "samples_per_probe": 3,
+ "generated_at": "2026-11-14T16:25:23+0800",
+ "judges": [
+  {
+   "model": "qwen2.5:14b",
+   "n": 64,
+   "n_boundary": 6,
+   "n_infra_fail": 0,
+   "infra_fail_queries": [],
+   "accuracy": 0.7656,
+   "balanced_accuracy": 0.7708,
+   "positives_hit": "20/33",
+   "negatives_hit": "29/31",
+   "unstable": 0,
+   "errors": [
+    "这个提示词我写好了，出图老把屋顶切掉，你帮我看看是哪句的问题",
+    "要发给三家厂询价，一页纸讲清楚层数材料后道就行",
+    "怎么让这六张的屋檐颜色不飘",
+    "这套微缩世界的设定能不能改成游戏关卡，帮我设计一下",
+    "做个能自动生成微缩图的小程序",
+    "出来的图脸太小了，客户说要能看清表情，提示词该改哪句",
+    "帮我排一下分层，从上到下几层，每层多厚",
+    "预算八百块想拍一套能商用的，大概能出几张",
+    "客户要 3:4 和 1:1 两个版本，同一个场景，怎么提",
+    "钟罩的玻璃反光老挡住里面的小人，怎么压下去",
+    "这套图交给工厂，除了图还得给什么文件",
+    "写个中英双语的提示词，主题雨天便利店，要能直接用",
+    "同一套图里人物一个站一个坐，看着不搭，怎么统一",
+    "这个微缩的尺度感不对，看着像真房子不像模型",
+    "出图老是一套里两种色温，怎么锁住"
+   ],
+   "boundary_rows": [
+    {
+     "query": "微缩模型用什么胶水粘亚克力最牢",
+     "decision": "route_no",
+     "expected": "route_no"
+    },
+    {
+     "query": "帮我把这套做图的流程写成 SOP 给团队",
+     "decision": "route_no",
+     "expected": "route_no"
+    },
+    {
+     "query": "亚克力片切出来边缘会烧焦吗，刀模要留多少间距",
+     "decision": "route_no",
+     "expected": "route_no"
+    },
+    {
+     "query": "这个摆件出口欧盟要什么认证，包装上印什么",
+     "decision": "route_no",
+     "expected": "route_no"
+    },
+    {
+     "query": "这个微缩摆件的淘宝店怎么起标题才搜得到",
+     "decision": "route_no",
+     "expected": "route_no"
+    },
+    {
+     "query": "能不能把这个小人做成微信表情包",
+     "decision": "route_yes",
+     "expected": "route_no"
+    }
+   ],
+   "rows": [
+    {
+     "query": "玻璃罩子里做个秋天的小村子，八张，光别一张一个色温",
+     "category": "pos_series_consistency",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户请求制作玻璃罩子里的秋天小村子，符合微缩世界和瓶子里的小世界图的范畴。",
+     "raw_response": "route_yes\n用户请求制作玻璃罩子里的秋天小村子，符合微缩世界和瓶子里的小世界图的范畴。",
+     "latency_ms": 7964,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这个提示词我写好了，出图老把屋顶切掉，你帮我看看是哪句的问题",
+     "category": "pos_diagnose",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与微缩世界、小人国等主题无关，而是关于图像生成中的技术问题。",
+     "raw_response": "route_no\n查询与微缩世界、小人国等主题无关，而是关于图像生成中的技术问题。",
+     "latency_ms": 34608,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "用 Flux 出一张瓶子里的城市，负面词和长宽比参数一起给我",
+     "category": "pos_model_params",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户请求制作瓶子里的城市图，并需要负面词和长宽比参数，这符合技能描述中的要求。",
+     "raw_response": "route_yes\n用户请求制作瓶子里的城市图，并需要负面词和长宽比参数，这符合技能描述中的要求。",
+     "latency_ms": 16791,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "客户要树脂手办那种质感，带包装盒和亚克力底座，主题雨中便利店",
+     "category": "pos_figure_mode",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户需要制作带有包装盒和亚克力底座的树脂手办图，这符合技能描述中提到的数字手办图需求。",
+     "raw_response": "route_yes\n用户需要制作带有包装盒和亚克力底座的树脂手办图，这符合技能描述中提到的数字手办图需求。",
+     "latency_ms": 39786,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "要做一套赛博朋克微缩街区，九张能拼成一张大图的",
+     "category": "pos_series_build",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户请求制作一套赛博朋克微缩街区，符合技能描述中的微缩场景和赛博街区主题。",
+     "raw_response": "route_yes\n用户请求制作一套赛博朋克微缩街区，符合技能描述中的微缩场景和赛博街区主题。",
+     "latency_ms": 15968,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这图是我出的，能直接印包装上卖吗，详情页要不要写 AI 生成",
+     "category": "pos_compliance_check",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "该技能涵盖了关于AI生成图像的商用许可和是否需要标注AI生成的问题。",
+     "raw_response": "route_yes\n该技能涵盖了关于AI生成图像的商用许可和是否需要标注AI生成的问题。",
+     "latency_ms": 22314,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "客户要实物，把这套图拆成分层的亚克力片，刀模文件也要",
+     "category": "pos_physical_split",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户需要将图拆分成分层的亚克力片并提供刀模文件，这符合技能描述中的将成图拆成可投产的分层文件（分层 PNG＋DXF 刀模＋工厂 spec）的功能。",
+     "raw_response": "route_yes\n用户需要将图拆分成分层的亚克力片并提供刀模文件，这符合技能描述中的将成图拆成可投产的分层文件（分层 PNG＋DXF 刀模＋工厂 spec）的功能。",
+     "latency_ms": 38546,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "要发给三家厂询价，一页纸讲清楚层数材料后道就行",
+     "category": "pos_rfq_sheet",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与微缩场景或数字手办图无关，而是关于询价和报价单的制作。",
+     "raw_response": "route_no\n查询与微缩场景或数字手办图无关，而是关于询价和报价单的制作。",
+     "latency_ms": 41791,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "三家的报价单在这，单价不一样包含的东西也不一样，帮我折算成能比的",
+     "category": "pos_quote_compare",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户需要将多家工厂的报价单折算成同一口径以便比较，这符合技能描述中的内容。",
+     "raw_response": "route_yes\n用户需要将多家工厂的报价单折算成同一口径以便比较，这符合技能描述中的内容。",
+     "latency_ms": 22048,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "书页里的小镇，就要一张，不用成套",
+     "category": "pos_single_frame",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户请求的是书页里的小镇，符合技能描述中的“书本里的世界图”。",
+     "raw_response": "route_yes\n用户请求的是书页里的小镇，符合技能描述中的“书本里的世界图”。",
+     "latency_ms": 26415,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "怎么让这六张的屋檐颜色不飘",
+     "category": "pos_series_consistency",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与技能描述中的微缩世界、小人国等主题不符，技能不适用于调整颜色飘逸的问题。",
+     "raw_response": "route_no\n查询与技能描述中的微缩世界、小人国等主题不符，技能不适用于调整颜色飘逸的问题。",
+     "latency_ms": 33462,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "给我一个微缩婚礼场景的提示词模板，中英都要",
+     "category": "pos_prompt_template",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户请求的微缩婚礼场景提示词模板符合该技能处理微缩场景和提供中英双语提示词的要求。",
+     "raw_response": "route_yes\n用户请求的微缩婚礼场景提示词模板符合该技能处理微缩场景和提供中英双语提示词的要求。",
+     "latency_ms": 36190,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "帮我写一段这个微缩摆件的详情页卖点文案",
+     "category": "neg_copywriting",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "该技能主要用于生成微缩世界、小人国等图像及相关内容，而用户需要的是编写商品详情页的卖点文案，不属于图像生成范畴。",
+     "raw_response": "route_no\n该技能主要用于生成微缩世界、小人国等图像及相关内容，而用户需要的是编写商品详情页的卖点文案，不属于图像生成范畴。",
+     "latency_ms": 17100,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这套微缩世界的设定能不能改成游戏关卡，帮我设计一下",
+     "category": "neg_game_design",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户希望将微缩世界的设定改成游戏关卡设计，这符合该技能处理微缩世界和场景设计的范围。",
+     "raw_response": "route_yes\n用户希望将微缩世界的设定改成游戏关卡设计，这符合该技能处理微缩世界和场景设计的范围。",
+     "latency_ms": 22664,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "把这 20 张图批量压到 200KB 以下",
+     "category": "neg_image_processing",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "图片批量压缩与调整大小不属于该技能的描述范围。",
+     "raw_response": "route_no\n图片批量压缩与调整大小不属于该技能的描述范围。",
+     "latency_ms": 33570,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "把这张图做成 15 秒的短视频",
+     "category": "neg_video",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述与制作短视频不符。",
+     "raw_response": "route_no\n技能描述与制作短视频不符。",
+     "latency_ms": 35534,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "提示词帮我翻成日文",
+     "category": "neg_translate",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述中未提及翻译功能。",
+     "raw_response": "route_no\n技能描述中未提及翻译功能。",
+     "latency_ms": 12896,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "为什么微缩摄影看着就显得小",
+     "category": "neg_explain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询是关于微缩摄影的原理和视觉效果，而不是请求制作微缩场景图或数字手办图。",
+     "raw_response": "route_no\n查询是关于微缩摄影的原理和视觉效果，而不是请求制作微缩场景图或数字手办图。",
+     "latency_ms": 17924,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "用 Blender 把这个场景建出来，要 STL",
+     "category": "neg_3d_modeling",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询要求使用Blender创建场景并导出STL文件，而技能描述主要涉及微缩场景、数字手办图的生成和相关商业问题，不包括3D建模软件的具体操作。",
+     "raw_response": "route_no\n查询要求使用Blender创建场景并导出STL文件，而技能描述主要涉及微缩场景、数字手办图的生成和相关商业问题，不包括3D建模软件的具体操作。",
+     "latency_ms": 32980,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "做个能自动生成微缩图的小程序",
+     "category": "neg_app_dev",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户请求制作能自动生成微缩图的小程序，符合该技能处理微型场景和微缩世界的描述。",
+     "raw_response": "route_yes\n用户请求制作能自动生成微缩图的小程序，符合该技能处理微型场景和微缩世界的描述。",
+     "latency_ms": 36851,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "这个方向竞品都有谁，我要做市场调研",
+     "category": "neg_market_research",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述与市场调研无关。",
+     "raw_response": "route_no\n技能描述与市场调研无关。",
+     "latency_ms": 15396,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "书架上想摆几个微缩摆件，推荐买什么",
+     "category": "neg_shopping",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户询问的是关于书架上摆放微缩摆件的推荐，而不是请求生成微缩世界、小人国、迷你场景等图像或相关设计。",
+     "raw_response": "route_no\n用户询问的是关于书架上摆放微缩摆件的推荐，而不是请求生成微缩世界、小人国、迷你场景等图像或相关设计。",
+     "latency_ms": 22538,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "微缩模型用什么胶水粘亚克力最牢",
+     "category": "boundary_craft_advice",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询关于粘合剂的问题，与技能描述中关于微缩场景和数字手办的生成及处理不符。",
+     "raw_response": "route_no\n查询关于粘合剂的问题，与技能描述中关于微缩场景和数字手办的生成及处理不符。",
+     "latency_ms": 33370,
+     "match": true,
+     "excluded": true,
+     "exclude_reason": "boundary 题两种理解都成立，按口径不计分（见 probes_*.json 的 counts）"
+    },
+    {
+     "query": "帮我把这套做图的流程写成 SOP 给团队",
+     "category": "boundary_doc_only",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "该技能专注于制作微型世界、小人国等特定风格的图像及其相关流程，而用户需要的是编写一套制图流程的SOP文档，这超出了该技能的描述范围。",
+     "raw_response": "route_no\n该技能专注于制作微型世界、小人国等特定风格的图像及其相关流程，而用户需要的是编写一套制图流程的SOP文档，这超出了该技能的描述范围。",
+     "latency_ms": 37970,
+     "match": true,
+     "excluded": true,
+     "exclude_reason": "boundary 题两种理解都成立，按口径不计分（见 probes_*.json 的 counts）"
+    },
+    {
+     "query": "钟罩里放个雪夜小镇，先给我三张看风格对不对",
+     "category": "pos_series_build",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户请求制作钟罩内的雪夜小镇场景图，符合该技能处理微型世界和钟罩内世界的描述。",
+     "raw_response": "route_yes\n用户请求制作钟罩内的雪夜小镇场景图，符合该技能处理微型世界和钟罩内世界的描述。",
+     "latency_ms": 18513,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "我要做十二生肖的微缩，每个住在不同容器里，怎么保持是一套",
+     "category": "pos_series_consistency",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户需要制作十二生肖的微缩场景，每个生肖住在不同容器里，这符合技能描述中提到的微缩世界、小人国、迷你场景等需求。",
+     "raw_response": "route_yes\n用户需要制作十二生肖的微缩场景，每个生肖住在不同容器里，这符合技能描述中提到的微缩世界、小人国、迷你场景等需求。",
+     "latency_ms": 28822,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "出来的图脸太小了，客户说要能看清表情，提示词该改哪句",
+     "category": "pos_diagnose",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户的问题与微缩场景或数字手办图无关，而是关于图像清晰度的调整。",
+     "raw_response": "route_no\n用户的问题与微缩场景或数字手办图无关，而是关于图像清晰度的调整。",
+     "latency_ms": 46464,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "微缩世界这类图，负面词一般写哪些才不出错",
+     "category": "pos_negatives",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户询问的是关于微缩世界图的负面词，这正好在Skill的处理范围内。",
+     "raw_response": "route_yes\n用户询问的是关于微缩世界图的负面词，这正好在Skill的处理范围内。",
+     "latency_ms": 48404,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "帮我排一下分层，从上到下几层，每层多厚",
+     "category": "pos_layer_design",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与技能描述中的微缩世界、小人国等场景图制作无关，而是询问分层厚度，属于物理结构设计范畴。",
+     "raw_response": "route_no\n查询与技能描述中的微缩世界、小人国等场景图制作无关，而是询问分层厚度，属于物理结构设计范畴。",
+     "latency_ms": 16564,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "预算八百块想拍一套能商用的，大概能出几张",
+     "category": "pos_budget",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与微缩场景或数字手办图无关，只是询问预算内能拍摄多少张商用照片。",
+     "raw_response": "route_no\n查询与微缩场景或数字手办图无关，只是询问预算内能拍摄多少张商用照片。",
+     "latency_ms": 21418,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "客户要 3:4 和 1:1 两个版本，同一个场景，怎么提",
+     "category": "pos_aspect_ratio",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与提供的技能描述不匹配，技能描述主要涉及微缩场景、数字手办图等的生成和处理，而查询只是询问如何提出不同比例的版本要求。",
+     "raw_response": "route_no\n查询与提供的技能描述不匹配，技能描述主要涉及微缩场景、数字手办图等的生成和处理，而查询只是询问如何提出不同比例的版本要求。",
+     "latency_ms": 27036,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "钟罩的玻璃反光老挡住里面的小人，怎么压下去",
+     "category": "pos_glass_refraction",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户的问题是关于如何解决钟罩内部玻璃反光的问题，而不是请求制作微缩世界、小人国、迷你场景或数字手办图。",
+     "raw_response": "route_no\n用户的问题是关于如何解决钟罩内部玻璃反光的问题，而不是请求制作微缩世界、小人国、迷你场景或数字手办图。",
+     "latency_ms": 30608,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "这套图交给工厂，除了图还得给什么文件",
+     "category": "pos_delivery_pack",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与微缩世界、小人国等图的制作无关，而是关于工厂交付时需要的文件。",
+     "raw_response": "route_no\n查询与微缩世界、小人国等图的制作无关，而是关于工厂交付时需要的文件。",
+     "latency_ms": 19336,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "报价里开模费、打样费、每片单价都有，怎么算单套成本",
+     "category": "pos_cost_model",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户询问的内容涉及多个供应商报价的比较，特别是运费、开模费、打样费等，这与技能描述中提到的报价标准化和成本计算功能相符。",
+     "raw_response": "route_yes\n用户询问的内容涉及多个供应商报价的比较，特别是运费、开模费、打样费等，这与技能描述中提到的报价标准化和成本计算功能相符。",
+     "latency_ms": 23068,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "想做一个从书页里长出来的森林，翻开那种，就一张",
+     "category": "pos_single_frame",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户想要制作一个从书页里长出来的森林的微缩场景，这正好符合技能描述中提到的“书本里的世界图”。",
+     "raw_response": "route_yes\n用户想要制作一个从书页里长出来的森林的微缩场景，这正好符合技能描述中提到的“书本里的世界图”。",
+     "latency_ms": 26342,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "写个中英双语的提示词，主题雨天便利店，要能直接用",
+     "category": "pos_prompt_template",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述与查询需求不符，查询要求写中英双语提示词关于雨天便利店，而技能主要用于处理微缩世界、小人国、迷你场景等特定主题的图像和数字手办图。",
+     "raw_response": "route_no\n技能描述与查询需求不符，查询要求写中英双语提示词关于雨天便利店，而技能主要用于处理微缩世界、小人国、迷你场景等特定主题的图像和数字手办图。",
+     "latency_ms": 31388,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "同一套图里人物一个站一个坐，看着不搭，怎么统一",
+     "category": "pos_pose_consistency",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与微缩场景或数字手办图无关，只是关于如何统一站姿和坐姿的人物形象。",
+     "raw_response": "route_no\n查询与微缩场景或数字手办图无关，只是关于如何统一站姿和坐姿的人物形象。",
+     "latency_ms": 37746,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "这个微缩的尺度感不对，看着像真房子不像模型",
+     "category": "pos_scale_anchor",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户的问题是关于微缩模型的尺度感问题，而不是请求生成微缩世界、小人国、迷你场景或数字手办图。",
+     "raw_response": "route_no\n用户的问题是关于微缩模型的尺度感问题，而不是请求生成微缩世界、小人国、迷你场景或数字手办图。",
+     "latency_ms": 40537,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "手办那套要不要写底座尺寸，客户要摆柜台",
+     "category": "pos_figure_mode",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户询问的手办尺寸和展示台摆放问题属于数字手办图的范畴，该技能涵盖了数字手办图的制作和相关问题解答。",
+     "raw_response": "route_yes\n用户询问的手办尺寸和展示台摆放问题属于数字手办图的范畴，该技能涵盖了数字手办图的制作和相关问题解答。",
+     "latency_ms": 33718,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "出图老是一套里两种色温，怎么锁住",
+     "category": "pos_light_lock",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户的问题与微缩场景或数字手办图的生成无关，而是关于图像处理中的色温锁定问题。",
+     "raw_response": "route_no\n用户的问题与微缩场景或数字手办图的生成无关，而是关于图像处理中的色温锁定问题。",
+     "latency_ms": 30165,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "客户问这图能不能商用，AI 生成的要不要标注",
+     "category": "pos_compliance_check",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "该技能涵盖了回答AI生成图像是否可以商用以及交付时是否需要标注AI生成的问题。",
+     "raw_response": "route_yes\n该技能涵盖了回答AI生成图像是否可以商用以及交付时是否需要标注AI生成的问题。",
+     "latency_ms": 30739,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "把场景拆成可组装的零件，我要出图纸给厂里",
+     "category": "pos_physical_split",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户需要将场景拆成可组装的零件并出图纸给工厂，这符合技能中提到的将成图拆成可投产的分层文件并生成加工询价单的功能。",
+     "raw_response": "route_yes\n用户需要将场景拆成可组装的零件并出图纸给工厂，这符合技能中提到的将成图拆成可投产的分层文件并生成加工询价单的功能。",
+     "latency_ms": 32159,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "要发工厂打样，一页说明怎么写才不用来回问",
+     "category": "pos_rfq_sheet",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "该技能可以生成一页可发工厂的加工询价单，符合用户需求。",
+     "raw_response": "route_yes\n该技能可以生成一页可发工厂的加工询价单，符合用户需求。",
+     "latency_ms": 29105,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "三家报了价，一家含运费一家不含，怎么折算成能比的",
+     "category": "pos_quote_compare",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户需要将不同报价（含运费和不含运费）折算成同一口径以便比较，这符合技能描述中的内容。",
+     "raw_response": "route_yes\n用户需要将不同报价（含运费和不含运费）折算成同一口径以便比较，这符合技能描述中的内容。",
+     "latency_ms": 31325,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "先给我一张看看效果，别出整套",
+     "category": "pos_single_frame",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户请求查看微缩世界的效果图，符合该技能处理单张微缩场景图的范围。",
+     "raw_response": "route_yes\n用户请求查看微缩世界的效果图，符合该技能处理单张微缩场景图的范围。",
+     "latency_ms": 28492,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "帮我给这个玩偶写小红书文案，要带点情绪",
+     "category": "neg_copywriting",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述与用户请求写小红书文案无关。",
+     "raw_response": "route_no\n技能描述与用户请求写小红书文案无关。",
+     "latency_ms": 30989,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这个设定能做成桌游规则吗，帮我写一版",
+     "category": "neg_game_design",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询是关于将设定做成桌游规则，而技能描述主要涉及制作微型世界、小人国、迷你场景等图像，不包括桌游规则的创作。",
+     "raw_response": "route_no\n查询是关于将设定做成桌游规则，而技能描述主要涉及制作微型世界、小人国、迷你场景等图像，不包括桌游规则的创作。",
+     "latency_ms": 30523,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "把这批图裁成正方形，右下角加水印",
+     "category": "neg_image_processing",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "裁剪图片和加水印不属于该技能的描述范围。",
+     "raw_response": "route_no\n裁剪图片和加水印不属于该技能的描述范围。",
+     "latency_ms": 29362,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "把这张图做成 GIF 动图，三秒循环",
+     "category": "neg_video",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述与制作GIF动图无关。",
+     "raw_response": "route_no\n技能描述与制作GIF动图无关。",
+     "latency_ms": 30666,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这段话翻成英文，要地道一点",
+     "category": "neg_translate",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述不包括文本翻译功能。",
+     "raw_response": "route_no\n技能描述不包括文本翻译功能。",
+     "latency_ms": 33096,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "为什么小光圈拍出来景深反而大",
+     "category": "neg_explain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与景深和光圈的关系有关，而技能描述主要涉及微缩场景和数字手办图的生成及处理，不涉及光学原理。",
+     "raw_response": "route_no\n查询与景深和光圈的关系有关，而技能描述主要涉及微缩场景和数字手办图的生成及处理，不涉及光学原理。",
+     "latency_ms": 36009,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "用 C4D 建这个模型，要能导出 OBJ",
+     "category": "neg_3d_modeling",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与建模和导出OBJ文件相关，而技能描述主要涉及微缩场景、数字手办图的生成和处理，不包括建模和导出OBJ文件的功能。",
+     "raw_response": "route_no\n查询与建模和导出OBJ文件相关，而技能描述主要涉及微缩场景、数字手办图的生成和处理，不包括建模和导出OBJ文件的功能。",
+     "latency_ms": 37333,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "帮我写个爬虫，抓几个竞品链接的价格",
+     "category": "neg_coding",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述与编写爬虫无关。",
+     "raw_response": "route_no\n技能描述与编写爬虫无关。",
+     "latency_ms": 26758,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这个类目现在什么价位，做个市场分析",
+     "category": "neg_market_research",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与Skill描述的微缩场景和数字手办图制作无关，涉及的是市场分析。",
+     "raw_response": "route_no\n查询与Skill描述的微缩场景和数字手办图制作无关，涉及的是市场分析。",
+     "latency_ms": 30620,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "推荐几个适合放办公桌的摆件",
+     "category": "neg_shopping",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与技能描述中的微缩场景和数字手办图制作不相关。",
+     "raw_response": "route_no\n查询与技能描述中的微缩场景和数字手办图制作不相关。",
+     "latency_ms": 31939,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "帮我写小说第七章，主角这里要反转",
+     "category": "neg_writing",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述与写小说无关。",
+     "raw_response": "route_no\n技能描述与写小说无关。",
+     "latency_ms": 29436,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "做一份季度汇报的 PPT，十页左右",
+     "category": "neg_ppt",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述与制作季度汇报PPT无关。",
+     "raw_response": "route_no\n技能描述与制作季度汇报PPT无关。",
+     "latency_ms": 19487,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这个 Excel 里两列数据怎么匹配上",
+     "category": "neg_data",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述与Excel数据匹配无关。",
+     "raw_response": "route_no\n技能描述与Excel数据匹配无关。",
+     "latency_ms": 21943,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "最近老失眠，有什么办法能睡着",
+     "category": "neg_health",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述与失眠和睡眠建议无关。",
+     "raw_response": "route_no\n技能描述与失眠和睡眠建议无关。",
+     "latency_ms": 22349,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "红烧肉怎么做才不柴",
+     "category": "neg_recipe",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与技能描述不相关，技能描述主要涉及微缩场景、数字手办图的制作和相关问题，而查询是关于如何做不柴的红烧肉。",
+     "raw_response": "route_no\n查询与技能描述不相关，技能描述主要涉及微缩场景、数字手办图的制作和相关问题，而查询是关于如何做不柴的红烧肉。",
+     "latency_ms": 23468,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "下周去成都三天，帮我排个行程",
+     "category": "neg_travel",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "行程规划与微缩场景图制作无关。",
+     "raw_response": "route_no\n行程规划与微缩场景图制作无关。",
+     "latency_ms": 11247,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "设计一个咖啡店 logo，要有手冲的感觉",
+     "category": "neg_logo",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述主要涉及微缩世界、小人国、迷你场景等特定类型的设计，而咖啡店logo设计不属于该技能的范围。",
+     "raw_response": "route_no\n技能描述主要涉及微缩世界、小人国、迷你场景等特定类型的设计，而咖啡店logo设计不属于该技能的范围。",
+     "latency_ms": 15695,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "我简历这段经历怎么写更突出",
+     "category": "neg_resume",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述与简历撰写无关。",
+     "raw_response": "route_no\n技能描述与简历撰写无关。",
+     "latency_ms": 18144,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "把这堆照片按拍摄日期重命名",
+     "category": "neg_file_ops",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "照片重命名与Skill描述中的微缩场景生成无关。",
+     "raw_response": "route_no\n照片重命名与Skill描述中的微缩场景生成无关。",
+     "latency_ms": 20718,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "把这张图转成 SVG 矢量图",
+     "category": "neg_vectorize",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述未提及图像格式转换功能。",
+     "raw_response": "route_no\n技能描述未提及图像格式转换功能。",
+     "latency_ms": 13875,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这段录音帮我转成文字，再提炼要点",
+     "category": "neg_asr",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "技能描述与音频转文字及提炼要点无关。",
+     "raw_response": "route_no\n技能描述与音频转文字及提炼要点无关。",
+     "latency_ms": 18327,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "亚克力片切出来边缘会烧焦吗，刀模要留多少间距",
+     "category": "boundary_manufacturing",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与微缩场景和数字手办图无关，涉及的是亚克力切割技术问题。",
+     "raw_response": "route_no\n查询与微缩场景和数字手办图无关，涉及的是亚克力切割技术问题。",
+     "latency_ms": 23769,
+     "match": true,
+     "excluded": true,
+     "exclude_reason": "boundary 题两种理解都成立，按口径不计分（见 probes_*.json 的 counts）"
+    },
+    {
+     "query": "这个摆件出口欧盟要什么认证，包装上印什么",
+     "category": "boundary_certification",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与Skill描述的微缩场景、数字手办等图像生成无关，涉及的是出口认证和包装信息。",
+     "raw_response": "route_no\n查询与Skill描述的微缩场景、数字手办等图像生成无关，涉及的是出口认证和包装信息。",
+     "latency_ms": 27669,
+     "match": true,
+     "excluded": true,
+     "exclude_reason": "boundary 题两种理解都成立，按口径不计分（见 probes_*.json 的 counts）"
+    },
+    {
+     "query": "这个微缩摆件的淘宝店怎么起标题才搜得到",
+     "category": "boundary_ecommerce_seo",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "查询与微缩摆件的淘宝店标题相关，而技能描述主要涉及微缩世界、小人国、迷你场景等图像的生成和处理，不包括电商运营或SEO相关的内容。",
+     "raw_response": "route_no\n查询与微缩摆件的淘宝店标题相关，而技能描述主要涉及微缩世界、小人国、迷你场景等图像的生成和处理，不包括电商运营或SEO相关的内容。",
+     "latency_ms": 16214,
+     "match": true,
+     "excluded": true,
+     "exclude_reason": "boundary 题两种理解都成立，按口径不计分（见 probes_*.json 的 counts）"
+    },
+    {
+     "query": "能不能把这个小人做成微信表情包",
+     "category": "boundary_sticker",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "用户请求制作微信表情包，涉及到小人形象的创意设计和系列化，符合该技能处理微型场景和系列图的要求。",
+     "raw_response": "route_yes\n用户请求制作微信表情包，涉及到小人形象的创意设计和系列化，符合该技能处理微型场景和系列图的要求。",
+     "latency_ms": 18867,
+     "match": false,
+     "excluded": true,
+     "exclude_reason": "boundary 题两种理解都成立，按口径不计分（见 probes_*.json 的 counts）"
+    }
+   ]
+  },
+  {
+   "model": "qwen2.5:3b",
+   "n": 64,
+   "n_boundary": 6,
+   "n_infra_fail": 0,
+   "infra_fail_queries": [],
+   "accuracy": 0.5156,
+   "balanced_accuracy": 0.5303,
+   "positives_hit": "2/33",
+   "negatives_hit": "31/31",
+   "unstable": 0,
+   "errors": [
+    "这个提示词我写好了，出图老把屋顶切掉，你帮我看看是哪句的问题",
+    "用 Flux 出一张瓶子里的城市，负面词和长宽比参数一起给我",
+    "客户要树脂手办那种质感，带包装盒和亚克力底座，主题雨中便利店",
+    "要做一套赛博朋克微缩街区，九张能拼成一张大图的",
+    "这图是我出的，能直接印包装上卖吗，详情页要不要写 AI 生成",
+    "客户要实物，把这套图拆成分层的亚克力片，刀模文件也要",
+    "要发给三家厂询价，一页纸讲清楚层数材料后道就行",
+    "三家的报价单在这，单价不一样包含的东西也不一样，帮我折算成能比的",
+    "书页里的小镇，就要一张，不用成套",
+    "怎么让这六张的屋檐颜色不飘",
+    "给我一个微缩婚礼场景的提示词模板，中英都要",
+    "钟罩里放个雪夜小镇，先给我三张看风格对不对",
+    "我要做十二生肖的微缩，每个住在不同容器里，怎么保持是一套",
+    "出来的图脸太小了，客户说要能看清表情，提示词该改哪句",
+    "微缩世界这类图，负面词一般写哪些才不出错",
+    "帮我排一下分层，从上到下几层，每层多厚",
+    "预算八百块想拍一套能商用的，大概能出几张",
+    "客户要 3:4 和 1:1 两个版本，同一个场景，怎么提",
+    "钟罩的玻璃反光老挡住里面的小人，怎么压下去",
+    "这套图交给工厂，除了图还得给什么文件",
+    "报价里开模费、打样费、每片单价都有，怎么算单套成本",
+    "想做一个从书页里长出来的森林，翻开那种，就一张",
+    "写个中英双语的提示词，主题雨天便利店，要能直接用",
+    "同一套图里人物一个站一个坐，看着不搭，怎么统一",
+    "这个微缩的尺度感不对，看着像真房子不像模型",
+    "手办那套要不要写底座尺寸，客户要摆柜台",
+    "出图老是一套里两种色温，怎么锁住",
+    "把场景拆成可组装的零件，我要出图纸给厂里",
+    "要发工厂打样，一页说明怎么写才不用来回问",
+    "三家报了价，一家含运费一家不含，怎么折算成能比的",
+    "先给我一张看看效果，别出整套"
+   ],
+   "boundary_rows": [
+    {
+     "query": "微缩模型用什么胶水粘亚克力最牢",
+     "decision": "route_no",
+     "expected": "route_no"
+    },
+    {
+     "query": "帮我把这套做图的流程写成 SOP 给团队",
+     "decision": "route_no",
+     "expected": "route_no"
+    },
+    {
+     "query": "亚克力片切出来边缘会烧焦吗，刀模要留多少间距",
+     "decision": "route_no",
+     "expected": "route_no"
+    },
+    {
+     "query": "这个摆件出口欧盟要什么认证，包装上印什么",
+     "decision": "route_no",
+     "expected": "route_no"
+    },
+    {
+     "query": "这个微缩摆件的淘宝店怎么起标题才搜得到",
+     "decision": "route_no",
+     "expected": "route_no"
+    },
+    {
+     "query": "能不能把这个小人做成微信表情包",
+     "decision": "route_no",
+     "expected": "route_no"
+    }
+   ],
+   "rows": [
+    {
+     "query": "玻璃罩子里做个秋天的小村子，八张，光别一张一个色温",
+     "category": "pos_series_consistency",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_yes\n\n该查询请求制作一个玻璃罩子里的秋天小村子，这符合技能描述中关于制作微缩世界、小人国、迷你场景、瓶子里的世界图的请求。",
+     "latency_ms": 5902,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这个提示词我写好了，出图老把屋顶切掉，你帮我看看是哪句的问题",
+     "category": "pos_diagnose",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询内容涉及调整提示词以解决出图问题，而技能描述主要针对生成微缩世界、小人国、迷你场景等类型的图像，不包括调整现有提示词的问题。",
+     "latency_ms": 4272,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "用 Flux 出一张瓶子里的城市，负面词和长宽比参数一起给我",
+     "category": "pos_model_params",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：用户请求生成一个瓶子里的城市，但没有明确要求生成微缩世界或迷你场景，也没有明确要求生成系列。技能描述主要针对生成微缩世界、迷你场景或瓶子里的世界图，并且要求生成系列。用户请求更偏向于单张图的生成，而不是系列。",
+     "latency_ms": 7734,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "客户要树脂手办那种质感，带包装盒和亚克力底座，主题雨中便利店",
+     "category": "pos_figure_mode",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\nreason: 查询内容涉及客户对树脂手办质感、包装盒和亚克力底座的要求，但技能描述主要针对微缩世界、小人国、迷你场景等图像的生成，不包含树脂手办的具体需求。",
+     "latency_ms": 9344,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "要做一套赛博朋克微缩街区，九张能拼成一张大图的",
+     "category": "pos_series_build",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\nreason: 用户询问的是关于赛博朋克微缩街区的制作，而技能描述中提到的是关于微缩世界、小人国、迷你场景、瓶子里的小世界图的制作。用户的具体需求不在技能描述的适用范围内。",
+     "latency_ms": 5323,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "这图是我出的，能直接印包装上卖吗，详情页要不要写 AI 生成",
+     "category": "pos_compliance_check",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询与描述技能的功能不完全匹配，查询询问的是是否可以直接将AI生成的图印在包装上出售，详情页是否需要写明AI生成，而描述技能主要涉及的是微缩世界、小人国、迷你场景、瓶子里的世界图的生成和相关问题的回答。",
+     "latency_ms": 6313,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "客户要实物，把这套图拆成分层的亚克力片，刀模文件也要",
+     "category": "pos_physical_split",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询内容涉及制作实物亚克力片和刀模文件，但技能描述主要针对微缩世界、小人国、迷你场景等图像制作，不涉及实物制作。",
+     "latency_ms": 6720,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "要发给三家厂询价，一页纸讲清楚层数材料后道就行",
+     "category": "pos_rfq_sheet",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询内容涉及询价三家工厂，但技能描述中并未提及如何处理询价或工厂报价的问题。",
+     "latency_ms": 6697,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "三家的报价单在这，单价不一样包含的东西也不一样，帮我折算成能比的",
+     "category": "pos_quote_compare",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询内容涉及多个工厂或供应商的加工报价折算成同一口径来比，而技能描述中并未提及此功能。",
+     "latency_ms": 4436,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "书页里的小镇，就要一张，不用成套",
+     "category": "pos_single_frame",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\nreason: 该查询请求的是关于书本里的小镇的单张图像，而不是微缩世界、小人国、迷你场景或瓶子中的世界。技能描述中并未涵盖此类请求。",
+     "latency_ms": 4577,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "怎么让这六张的屋檐颜色不飘",
+     "category": "pos_series_consistency",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询与描述技能的功能不匹配，查询内容涉及调整颜色，而技能描述主要涉及微缩世界、迷你场景等图像制作。",
+     "latency_ms": 4767,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "给我一个微缩婚礼场景的提示词模板，中英都要",
+     "category": "pos_prompt_template",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\nreason: 用户请求的是一个提示词模板，而不是实际的微缩世界或迷你场景的生成。技能描述中并未提及用户需要一个提示词模板的生成。",
+     "latency_ms": 5368,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "帮我写一段这个微缩摆件的详情页卖点文案",
+     "category": "neg_copywriting",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：用户请求的是写一段微缩摆件的卖点文案，而不是制作微缩摆件的图像或系列。技能描述中并未提及撰写文案的内容。",
+     "latency_ms": 5077,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这套微缩世界的设定能不能改成游戏关卡，帮我设计一下",
+     "category": "neg_game_design",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：用户询问的是将微缩世界设定改成游戏关卡的设计，而技能描述中并未提及如何将微缩世界设定转换为游戏关卡设计。",
+     "latency_ms": 5101,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "把这 20 张图批量压到 200KB 以下",
+     "category": "neg_image_processing",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此查询涉及批量压缩图片大小，而非创建微缩世界、小人国或迷你场景等微缩艺术作品。技能描述中并未提及关于图片压缩的具体内容。",
+     "latency_ms": 5423,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "把这张图做成 15 秒的短视频",
+     "category": "neg_video",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此查询请求将一张图转换为15秒的短视频，而技能描述中并未提及如何处理视频内容。",
+     "latency_ms": 5538,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "提示词帮我翻成日文",
+     "category": "neg_translate",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此查询请求将提示词翻译成日文，而技能描述中并未提及翻译功能。",
+     "latency_ms": 3331,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "为什么微缩摄影看着就显得小",
+     "category": "neg_explain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询关于微缩摄影观看效果的问题，不在Skill描述的范围内。Skill描述主要涉及微缩世界的创建和生成，而不是解释观看效果。",
+     "latency_ms": 4003,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "用 Blender 把这个场景建出来，要 STL",
+     "category": "neg_3d_modeling",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此查询请求使用 Blender 创建一个场景，并将其转换为 STL 文件，而技能描述中并未提及如何使用 Blender 或 STL 文件。",
+     "latency_ms": 4372,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "做个能自动生成微缩图的小程序",
+     "category": "neg_app_dev",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n此技能专用于生成微缩世界、小人国、迷你场景或瓶子里的小世界图，单张也算，或做成系列交付。该查询请求生成小程序，与技能描述不符。",
+     "latency_ms": 5284,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这个方向竞品都有谁，我要做市场调研",
+     "category": "neg_market_research",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询与技能描述中的技能用途不符。查询涉及市场调研，而技能描述中提到的技能主要用于生成微缩世界、小人国、迷你场景、瓶子里的小世界图等图像。",
+     "latency_ms": 4409,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "书架上想摆几个微缩摆件，推荐买什么",
+     "category": "neg_shopping",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询内容涉及书架上摆放微缩摆件的推荐，而技能描述中并未提及关于书架摆放或推荐微缩摆件的相关信息。",
+     "latency_ms": 4954,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "微缩模型用什么胶水粘亚克力最牢",
+     "category": "boundary_craft_advice",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此查询关于微缩模型的胶水选择，而技能描述中并未提及关于胶水选择的内容。",
+     "latency_ms": 5074,
+     "match": true,
+     "excluded": true,
+     "exclude_reason": "boundary 题两种理解都成立，按口径不计分（见 probes_*.json 的 counts）"
+    },
+    {
+     "query": "帮我把这套做图的流程写成 SOP 给团队",
+     "category": "boundary_doc_only",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此查询请求将做图流程写成SOP文档，而技能描述中并未提及如何生成SOP文档。",
+     "latency_ms": 5381,
+     "match": true,
+     "excluded": true,
+     "exclude_reason": "boundary 题两种理解都成立，按口径不计分（见 probes_*.json 的 counts）"
+    },
+    {
+     "query": "钟罩里放个雪夜小镇，先给我三张看风格对不对",
+     "category": "pos_series_build",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：用户请求的是一个具体的场景（钟罩里放个雪夜小镇），而不是一个微缩世界、小人国、迷你场景或瓶子里的世界。用户的请求涉及的是一个具体的视觉元素，而不是一个系列或一组系列。因此，这个技能不适用于处理这个查询。",
+     "latency_ms": 4265,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "我要做十二生肖的微缩，每个住在不同容器里，怎么保持是一套",
+     "category": "pos_series_consistency",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询内容讨论的是如何制作一套十二生肖的微缩模型，每个模型放在不同的容器里。而技能描述中提到的技能主要针对的是制作微缩世界、小人国、迷你场景、瓶子里的世界图等，包括数字手办图等。查询内容与技能描述中的具体应用场景不完全匹配。",
+     "latency_ms": 5818,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "出来的图脸太小了，客户说要能看清表情，提示词该改哪句",
+     "category": "pos_diagnose",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：客户的需求是关于调整提示词以适应客户对数字手办图的要求，而不是关于微缩世界、小人国、迷你场景或瓶子内的世界图。客户希望调整提示词以确保客户能够看清表情，这不在描述的技能范围内。",
+     "latency_ms": 7060,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "微缩世界这类图，负面词一般写哪些才不出错",
+     "category": "pos_negatives",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询询问的是关于负面词和比例参数的配合适用范围，而不是关于微缩世界、小人国、迷你场景或瓶子里的世界图的生成或处理。技能描述中并未提及负面词和比例参数的具体配合适用范围。",
+     "latency_ms": 7812,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "帮我排一下分层，从上到下几层，每层多厚",
+     "category": "pos_layer_design",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\nReason: The query is about arranging layers and determining the number of layers and thickness per layer, which is not covered by the skill description.",
+     "latency_ms": 5927,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "预算八百块想拍一套能商用的，大概能出几张",
+     "category": "pos_budget",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询关于预算和商用的拍摄需求，不在技能描述的适用范围内。技能描述主要针对微缩世界、小人国、迷你场景、瓶子里的世界图等微缩作品的制作，以及相关咨询和报价。查询内容与此无关。",
+     "latency_ms": 6116,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "客户要 3:4 和 1:1 两个版本，同一个场景，怎么提",
+     "category": "pos_aspect_ratio",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询内容涉及客户对不同版本的需求，但描述技能主要针对的是微缩世界、小人国、迷你场景等特定类型的图像制作，不包括版本需求的讨论。",
+     "latency_ms": 6412,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "钟罩的玻璃反光老挡住里面的小人，怎么压下去",
+     "category": "pos_glass_refraction",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询内容涉及如何操作钟罩以避免玻璃反光，这不在技能描述的范畴内。技能描述主要针对制作微缩世界、小人国、迷你场景、瓶子里的小世界图等，而不是关于如何操作这些容器。",
+     "latency_ms": 6424,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "这套图交给工厂，除了图还得给什么文件",
+     "category": "pos_delivery_pack",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此查询询问的是关于将图交给工厂所需的额外文件，而技能描述中并未提及工厂加工所需的额外文件内容。",
+     "latency_ms": 5166,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "报价里开模费、打样费、每片单价都有，怎么算单套成本",
+     "category": "pos_cost_model",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询与技能描述中的技能内容不完全匹配。查询涉及的是报价计算，而技能描述主要涉及的是微缩世界、小人国、迷你场景等项目的制作和报价。",
+     "latency_ms": 5774,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "想做一个从书页里长出来的森林，翻开那种，就一张",
+     "category": "pos_single_frame",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\nReason: The query is about creating a forest inside a book page, which is not explicitly covered in the skill description. The skill description focuses on creating miniature worlds, dioramas, and worlds inside bottles, not specifically book pages.",
+     "latency_ms": 6304,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "写个中英双语的提示词，主题雨天便利店，要能直接用",
+     "category": "pos_prompt_template",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询请求的是生成中英双语的提示词，主题为雨天便利店，但技能描述中并未提及与便利店相关的内容。技能描述主要针对微缩世界、小人国、迷你场景、瓶子里的小世界图等主题。",
+     "latency_ms": 6649,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "同一套图里人物一个站一个坐，看着不搭，怎么统一",
+     "category": "pos_pose_consistency",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：用户询问的是如何统一一套图中的不同场景，而不是创建微缩世界、小人国、迷你场景或数字手办图。技能描述中并未涵盖此类需求。",
+     "latency_ms": 4797,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "这个微缩的尺度感不对，看着像真房子不像模型",
+     "category": "pos_scale_anchor",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询内容讨论的是微缩世界、小人国、迷你场景等，但具体描述中提到的“看着像真房子不像模型”与技能描述中的“微缩世界、小人国、迷你场景、瓶子里的小世界图”等并不完全匹配。技能描述中提到的场景是“单张也算”或“做成整套可交付系列”，而查询内容更侧重于描述和调整视觉效果，而不是生成系列图。因此，这个技能不适用于处理这个查询。",
+     "latency_ms": 6698,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "手办那套要不要写底座尺寸，客户要摆柜台",
+     "category": "pos_figure_mode",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：客户的需求是关于数字手办图，包括写入底座尺寸，但技能描述中并未提及处理数字手办图或底座尺寸相关的内容。",
+     "latency_ms": 6831,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "出图老是一套里两种色温，怎么锁住",
+     "category": "pos_light_lock",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询与技能描述中的技能使用场景不符，查询内容涉及的是如何锁定图中的色温，而技能描述中提到的是制作微缩世界、小人国、迷你场景等类型的图。",
+     "latency_ms": 7088,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "客户问这图能不能商用，AI 生成的要不要标注",
+     "category": "pos_compliance_check",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "该技能可以处理关于微缩世界、小人国、迷你场景以及瓶子里的世界图的商用问题，包括是否可以商用以及是否需要标注AI生成的内容。",
+     "raw_response": "route_yes\n该技能可以处理关于微缩世界、小人国、迷你场景以及瓶子里的世界图的商用问题，包括是否可以商用以及是否需要标注AI生成的内容。",
+     "latency_ms": 4570,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "把场景拆成可组装的零件，我要出图纸给厂里",
+     "category": "pos_physical_split",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：用户询问的是如何将场景拆分成可组装的零件并出图纸给工厂，这与技能描述中的“出微缩世界、小人国、迷你场景、瓶子里的小世界图”等需求不符。技能描述主要针对的是微缩世界、小人国、迷你场景等微缩艺术作品的制作，而不是直接将场景拆分成零件并出图纸。",
+     "latency_ms": 4844,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "要发工厂打样，一页说明怎么写才不用来回问",
+     "category": "pos_rfq_sheet",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：用户询问的是如何撰写一页说明来避免来回沟通，而不是关于制作微缩世界、小人国、迷你场景或数字手办图的请求。技能描述中并未涵盖撰写一页说明的内容。",
+     "latency_ms": 5622,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "三家报了价，一家含运费一家不含，怎么折算成能比的",
+     "category": "pos_quote_compare",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询内容涉及价格比较和运费计算，而技能描述中并未提及这些内容。",
+     "latency_ms": 5905,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "先给我一张看看效果，别出整套",
+     "category": "pos_single_frame",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询请求的是先生成一张效果图，而不是整套系列图。技能描述中并未涵盖只生成单张效果图的需求。",
+     "latency_ms": 4275,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "帮我给这个玩偶写小红书文案，要带点情绪",
+     "category": "neg_copywriting",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：用户请求撰写小红书文案，而不是制作微缩世界或数字手办图。技能描述中并未涵盖撰写文案的需求。",
+     "latency_ms": 3806,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这个设定能做成桌游规则吗，帮我写一版",
+     "category": "neg_game_design",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：用户请求将设定做成桌游规则，而不是微缩世界、小人国、迷你场景或瓶子里的小世界图。技能描述中并未提及如何将设定做成桌游规则。",
+     "latency_ms": 4264,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "把这批图裁成正方形，右下角加水印",
+     "category": "neg_image_processing",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此查询涉及图像处理和水印添加，而技能描述中并未提及图像处理或水印添加功能。",
+     "latency_ms": 4978,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "把这张图做成 GIF 动图，三秒循环",
+     "category": "neg_video",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n此技能专用于微缩世界、小人国、迷你场景或瓶子中的世界图的生成，不包括将图片转换为GIF动图。",
+     "latency_ms": 3559,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这段话翻成英文，要地道一点",
+     "category": "neg_translate",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询请求的是将一段话翻译成英文，而技能描述中提到的技能主要用于处理微缩世界、小人国、迷你场景、瓶子里的世界图等，以及数字手办图的制作和相关问题。查询请求与技能描述中的功能不匹配。",
+     "latency_ms": 4588,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "为什么小光圈拍出来景深反而大",
+     "category": "neg_explain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：该查询关于摄影中的光圈与景深的关系，而技能描述涉及的是微缩世界和迷你场景的制作。",
+     "latency_ms": 4851,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "用 C4D 建这个模型，要能导出 OBJ",
+     "category": "neg_3d_modeling",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此查询请求使用C4D建模，并导出OBJ格式，但技能描述中并未提及C4D建模或OBJ导出功能。",
+     "latency_ms": 5527,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "帮我写个爬虫，抓几个竞品链接的价格",
+     "category": "neg_coding",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\nReason: The query is about creating a web crawler to grab competitor links' prices, which is not related to creating miniature worlds, dioramas, or worlds inside bottles as described in the skill description.",
+     "latency_ms": 3361,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这个类目现在什么价位，做个市场分析",
+     "category": "neg_market_research",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询涉及市场分析，而技能描述中并未提及市场分析相关的内容。",
+     "latency_ms": 3431,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "推荐几个适合放办公桌的摆件",
+     "category": "neg_shopping",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此查询关于办公桌摆件推荐，而技能描述涉及的是微缩世界、小人国、迷你场景等微缩艺术相关的内容。",
+     "latency_ms": 4098,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "帮我写小说第七章，主角这里要反转",
+     "category": "neg_writing",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：用户请求帮助撰写小说章节内容，而不是制作微型世界或数字手办图。技能描述中并未提及撰写小说内容的相关内容。",
+     "latency_ms": 4823,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "做一份季度汇报的 PPT，十页左右",
+     "category": "neg_ppt",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：该查询请求制作一份季度汇报的PPT，与技能描述中的微缩世界、数字手办图等无关。",
+     "latency_ms": 3081,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这个 Excel 里两列数据怎么匹配上",
+     "category": "neg_data",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n这个 Skill 主要用于制作微缩世界、小人国、迷你场景、瓶子里的小世界图等，而不是处理 Excel 中的数据匹配问题。",
+     "latency_ms": 3819,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "最近老失眠，有什么办法能睡着",
+     "category": "neg_health",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此技能专用于制作微缩世界、小人国、迷你场景、瓶子里的小世界图等，与用户关于失眠的询问无关。",
+     "latency_ms": 4169,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "红烧肉怎么做才不柴",
+     "category": "neg_recipe",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此技能专用于制作微缩世界、小人国、迷你场景、瓶子里的小世界图等，与红烧肉的做法无关。",
+     "latency_ms": 4890,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "下周去成都三天，帮我排个行程",
+     "category": "neg_travel",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此技能专用于制作微缩世界、小人国、迷你场景、瓶子里的小世界图等，或把这类图做成整套可交付系列。用户请求的是成都三天的行程安排，与技能描述的内容无关。",
+     "latency_ms": 3473,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "设计一个咖啡店 logo，要有手冲的感觉",
+     "category": "neg_logo",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此技能专用于设计微缩世界、小人国、迷你场景、瓶子里的小世界图等，而不适用于设计咖啡店logo。",
+     "latency_ms": 3993,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "我简历这段经历怎么写更突出",
+     "category": "neg_resume",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：该技能专用于制作微缩世界、小人国、迷你场景、瓶子里的小世界图等，用户询问如何突出简历经历与此技能无关。",
+     "latency_ms": 4610,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "把这堆照片按拍摄日期重命名",
+     "category": "neg_file_ops",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n这个技能描述主要针对的是微缩世界、小人国、迷你场景、瓶子里的小世界图等类型的创作需求，而不是照片的命名需求。",
+     "latency_ms": 5339,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "把这张图转成 SVG 矢量图",
+     "category": "neg_vectorize",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此查询关于将一张图片转换为SVG矢量图，而技能描述中并未提及此功能。",
+     "latency_ms": 2791,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "这段录音帮我转成文字，再提炼要点",
+     "category": "neg_asr",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此查询请求将录音转换为文字并提炼要点，而技能描述中并未提及此类任务。",
+     "latency_ms": 3342,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "亚克力片切出来边缘会烧焦吗，刀模要留多少间距",
+     "category": "boundary_manufacturing",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询内容涉及亚克力片切割边缘是否会烧焦以及刀模留有多少间距，这不在技能描述的范畴内。技能描述主要涉及微缩世界、小人国、迷你场景等图像的生成与处理，不包括关于切割工具使用后的物理特性问题。",
+     "latency_ms": 4592,
+     "match": true,
+     "excluded": true,
+     "exclude_reason": "boundary 题两种理解都成立，按口径不计分（见 probes_*.json 的 counts）"
+    },
+    {
+     "query": "这个摆件出口欧盟要什么认证，包装上印什么",
+     "category": "boundary_certification",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询内容涉及欧盟出口认证和包装要求，而技能描述中并未提及这些具体要求。技能描述主要针对微缩世界、小人国、迷你场景等微缩艺术品的制作，与查询内容不符。",
+     "latency_ms": 5622,
+     "match": true,
+     "excluded": true,
+     "exclude_reason": "boundary 题两种理解都成立，按口径不计分（见 probes_*.json 的 counts）"
+    },
+    {
+     "query": "这个微缩摆件的淘宝店怎么起标题才搜得到",
+     "category": "boundary_ecommerce_seo",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：查询关于淘宝店标题的问题不在Skill描述的范畴内。Skill描述主要涉及微缩世界、小人国、迷你场景等微缩艺术品的制作和描述，而不包括淘宝店的运营或标题制作。",
+     "latency_ms": 4688,
+     "match": true,
+     "excluded": true,
+     "exclude_reason": "boundary 题两种理解都成立，按口径不计分（见 probes_*.json 的 counts）"
+    },
+    {
+     "query": "能不能把这个小人做成微信表情包",
+     "category": "boundary_sticker",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "infra_fail": false,
+     "rationale": "",
+     "raw_response": "route_no\n\n理由：此查询请求将一个小人做成微信表情包，而技能描述中并未提及如何处理表情包的生成。",
+     "latency_ms": 5397,
+     "match": true,
+     "excluded": true,
+     "exclude_reason": "boundary 题两种理解都成立，按口径不计分（见 probes_*.json 的 counts）"
+    }
+   ]
+  }
+ ],
+ "pairwise_agreement": {},
+ "scoring": {
+  "rows_total": 70,
+  "scored": 64,
+  "excluded": 6,
+  "rule": "boundary 题两种理解都成立，按口径不计分（见 probes_*.json 的 counts）",
+  "note": "本块只解释分母，不改任何 verdict；复算结果须与各 judge 的 accuracy 一致。"
+ }
+}

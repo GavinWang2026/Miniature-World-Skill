@@ -1,0 +1,10 @@
+# reportlab：quote_pack 出 PDF 询价单（不可降级；缺了 verify 第 9 项会跳过）
+#   4.x 起要求 Python ≥ 3.10；3.9（macOS 自带）走 3.6 分支，selftest 17/17 已验证可用
+reportlab>=4.0; python_version >= "3.10"
+reportlab>=3.6,<4; python_version < "3.10"
+# numpy / Pillow：layer_split 分层图；scipy 可选（孔洞填充更准）
+numpy>=1.24
+Pillow>=10.0
+# PyYAML：assert_claims 读 SKILL.md frontmatter（缺它会让第 11 项报错，1.16.6 起显式声明）
+PyYAML>=6.0
+# scipy>=1.10  # 可选

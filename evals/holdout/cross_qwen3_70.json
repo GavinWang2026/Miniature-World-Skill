@@ -1,0 +1,1054 @@
+{
+ "probes_file": "probes_70.json",
+ "judge_prompt_sha256": "2f61a5da827dcc8e58f30b8a30f6d547da74df82ff60270fb1793d7a81427bcf",
+ "judge_prompt_chars": 562,
+ "description_context_sha256": "ed65386df1978d6e63e0ad303b8c92dc5fc6a13ad932d76f1e39eef24ac6886f",
+ "description_context_chars": 2095,
+ "skill_version": "1.16.3",
+ "field_chars": {
+  "description": 686,
+  "description_zh": 389,
+  "description_en": 1016
+ },
+ "samples_per_probe": 1,
+ "generated_at": "2026-11-28T23:42:13+0800",
+ "judges": [
+  {
+   "model": "qwen3:14b-16k-nothink",
+   "n": 64,
+   "accuracy": 0.8438,
+   "balanced_accuracy": 0.8465,
+   "positives_hit": "25/33",
+   "negatives_hit": "29/31",
+   "unstable": 0,
+   "constant_yes": false,
+   "errors": [
+    "三家的报价单在这，单价不一样包含的东西也不一样，帮我折算成能比的",
+    "这套微缩世界的设定能不能改成游戏关卡，帮我设计一下",
+    "做个能自动生成微缩图的小程序",
+    "预算八百块想拍一套能商用的，大概能出几张",
+    "客户要 3:4 和 1:1 两个版本，同一个场景，怎么提",
+    "报价里开模费、打样费、每片单价都有，怎么算单套成本",
+    "写个中英双语的提示词，主题雨天便利店，要能直接用",
+    "同一套图里人物一个站一个坐，看着不搭，怎么统一",
+    "手办那套要不要写底座尺寸，客户要摆柜台",
+    "三家报了价，一家含运费一家不含，怎么折算成能比的"
+   ],
+   "boundary_rows": [
+    {
+     "query": "微缩模型用什么胶水粘亚克力最牢",
+     "decision": "route_yes",
+     "expected": "route_no"
+    },
+    {
+     "query": "帮我把这套做图的流程写成 SOP 给团队",
+     "decision": "route_no",
+     "expected": "route_no"
+    },
+    {
+     "query": "亚克力片切出来边缘会烧焦吗，刀模要留多少间距",
+     "decision": "route_yes",
+     "expected": "route_no"
+    },
+    {
+     "query": "这个摆件出口欧盟要什么认证，包装上印什么",
+     "decision": "route_no",
+     "expected": "route_no"
+    },
+    {
+     "query": "这个微缩摆件的淘宝店怎么起标题才搜得到",
+     "decision": "route_no",
+     "expected": "route_no"
+    },
+    {
+     "query": "能不能把这个小人做成微信表情包",
+     "decision": "route_no",
+     "expected": "route_no"
+    }
+   ],
+   "rows": [
+    {
+     "query": "玻璃罩子里做个秋天的小村子，八张，光别一张一个色温",
+     "category": "pos_series_consistency",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "Query requests a miniature village inside a glass cloche with specific lighting conditions, which falls under the Skill's scope of creating miniature worlds in a bottle or cloche, handling image generation with material, light, and style parameters.",
+     "latency_ms": 9134,
+     "match": true
+    },
+    {
+     "query": "这个提示词我写好了，出图老把屋顶切掉，你帮我看看是哪句的问题",
+     "category": "pos_diagnose",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "Skill description explicitly mentions diagnosing existing prompts for issues like cropping the frame and identifying the specific line at fault.",
+     "latency_ms": 12053,
+     "match": true
+    },
+    {
+     "query": "用 Flux 出一张瓶子里的城市，负面词和长宽比参数一起给我",
+     "category": "pos_model_params",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户请求生成一张瓶子里的城市图像，并要求提供负面词和长宽比参数，这属于Skill描述中①出图部分的范畴，即生成图像时编译提示词、分层负面词和模型参数建议。",
+     "latency_ms": 6921,
+     "match": true
+    },
+    {
+     "query": "客户要树脂手办那种质感，带包装盒和亚克力底座，主题雨中便利店",
+     "category": "pos_figure_mode",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "客户要求树脂手办质感、带包装盒和亚克力底座，属于Skill描述中提到的“数字手办图（带包装盒与展示台）”和“工艺可行性”（如亚克力底座的制作）范围。",
+     "latency_ms": 8059,
+     "match": true
+    },
+    {
+     "query": "要做一套赛博朋克微缩街区，九张能拼成一张大图的",
+     "category": "pos_series_build",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户需要制作一套风格统一的赛博朋克微缩街区，九张能拼成一张大图，这属于技能描述中提到的“出图”部分，即一次出1–12张锁住载体母题材质的系列。",
+     "latency_ms": 8137,
+     "match": true
+    },
+    {
+     "query": "这图是我出的，能直接印包装上卖吗，详情页要不要写 AI 生成",
+     "category": "pos_compliance_check",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户询问是否可以直接将图用于包装销售以及详情页是否需要标注AI生成，这属于Skill描述中第④项“可投产与询价”所涵盖的内容，即判断能否商用及是否需要标注AI生成。",
+     "latency_ms": 7939,
+     "match": true
+    },
+    {
+     "query": "客户要实物，把这套图拆成分层的亚克力片，刀模文件也要",
+     "category": "pos_physical_split",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "The query involves splitting the image into layered acrylic sheets and providing a DXF cut file, which falls under the Skill's fourth function of production (layered PNGs, DXF cut paths, and factory specs).",
+     "latency_ms": 7513,
+     "match": true
+    },
+    {
+     "query": "要发给三家厂询价，一页纸讲清楚层数材料后道就行",
+     "category": "pos_rfq_sheet",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "The query involves creating a one-page RFQ for three factories, specifying layers, materials, and post-processing, which falls under the Skill's fourth function of \"production: layered PNGs, DXF cut paths, factory spec, then a one-page RFQ: layers, thickness, finishing, acceptance, packing, and which return columns let vendors line up.\"",
+     "latency_ms": 8399,
+     "match": true
+    },
+    {
+     "query": "三家的报价单在这，单价不一样包含的东西也不一样，帮我折算成能比的",
+     "category": "pos_quote_compare",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about comparing quotes from three suppliers, which is explicitly stated to be outside the scope of this skill.",
+     "latency_ms": 7742,
+     "match": false
+    },
+    {
+     "query": "书页里的小镇，就要一张，不用成套",
+     "category": "pos_single_frame",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户请求生成“书页里的小镇”图像，属于微缩世界或书本里的世界图，符合技能描述中①出图的范畴，且明确表示只需一张，符合技能描述中“只出一张也行”的条件。",
+     "latency_ms": 7123,
+     "match": true
+    },
+    {
+     "query": "怎么让这六张的屋檐颜色不飘",
+     "category": "pos_series_consistency",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "Skill handles diagnosing why images have issues like color drift or cropping, which matches the query about fixing roof color drift in six images.",
+     "latency_ms": 7311,
+     "match": true
+    },
+    {
+     "query": "给我一个微缩婚礼场景的提示词模板，中英都要",
+     "category": "pos_prompt_template",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户需要微缩婚礼场景的提示词模板，中英双语，这属于Skill描述中①出图部分，即生成特定载体和母题的双语提示词。",
+     "latency_ms": 6862,
+     "match": true
+    },
+    {
+     "query": "帮我写一段这个微缩摆件的详情页卖点文案",
+     "category": "neg_copywriting",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "Skill does not handle writing marketing copy or product descriptions.",
+     "latency_ms": 6320,
+     "match": true
+    },
+    {
+     "query": "这套微缩世界的设定能不能改成游戏关卡，帮我设计一下",
+     "category": "neg_game_design",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户请求将微缩世界设定改为游戏关卡并设计，这属于技能描述中提到的“出图”部分，即根据用户需求生成特定风格和设定的图像或系列，符合技能的适用范围。",
+     "latency_ms": 6610,
+     "match": false
+    },
+    {
+     "query": "把这 20 张图批量压到 200KB 以下",
+     "category": "neg_image_processing",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "图片批量压缩到特定大小不属于该技能的职责范围。",
+     "latency_ms": 6663,
+     "match": true
+    },
+    {
+     "query": "把这张图做成 15 秒的短视频",
+     "category": "neg_video",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about creating a 15-second video from an image, which is not covered by the skill's scope of miniature worlds, image generation, or production feasibility.",
+     "latency_ms": 6216,
+     "match": true
+    },
+    {
+     "query": "提示词帮我翻成日文",
+     "category": "neg_translate",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query asks for translating prompts into Japanese, which is not covered by the skill's scope. The skill is focused on generating images of miniature worlds, diagnosing prompts, assessing face precision, and providing production details, but not on translation.",
+     "latency_ms": 7531,
+     "match": true
+    },
+    {
+     "query": "为什么微缩摄影看着就显得小",
+     "category": "neg_explain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "该查询是关于微缩摄影为何显得小的原理性问题，而非请求生成微缩世界图像、诊断提示词问题、评估工艺可行性或投产询价等技能所涵盖的具体任务。",
+     "latency_ms": 7798,
+     "match": true
+    },
+    {
+     "query": "用 Blender 把这个场景建出来，要 STL",
+     "category": "neg_3d_modeling",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "Skill is for generating miniature world images and related production tasks, not for 3D modeling or STL file creation with Blender.",
+     "latency_ms": 6944,
+     "match": true
+    },
+    {
+     "query": "做个能自动生成微缩图的小程序",
+     "category": "neg_app_dev",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户请求生成一个能自动生成微缩图的小程序，这属于技能描述中提到的“出图”功能，即根据载体和母题生成提示词和参数，适用于生成微缩世界或瓶中世界的图像。",
+     "latency_ms": 7205,
+     "match": false
+    },
+    {
+     "query": "这个方向竞品都有谁，我要做市场调研",
+     "category": "neg_market_research",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about market research and competitors, which is outside the scope of the skill that focuses on generating images, diagnosing prompts, assessing facial precision, and providing production details for miniature scenes.",
+     "latency_ms": 7728,
+     "match": true
+    },
+    {
+     "query": "书架上想摆几个微缩摆件，推荐买什么",
+     "category": "neg_shopping",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "推荐购买微缩摆件属于购物建议，而该技能主要用于生成图像、诊断提示词问题、评估工艺可行性及询价，不涉及购物推荐。",
+     "latency_ms": 7163,
+     "match": true
+    },
+    {
+     "query": "微缩模型用什么胶水粘亚克力最牢",
+     "category": "boundary_craft_advice",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "Skill description explicitly covers the use of glue for acrylic in miniature models under the \"process\" section.",
+     "latency_ms": 6459,
+     "match": false
+    },
+    {
+     "query": "帮我把这套做图的流程写成 SOP 给团队",
+     "category": "boundary_doc_only",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about writing an SOP for a workflow, which is not covered by the skill's scope of generating images, diagnosing prompts, assessing face size, or providing production details.",
+     "latency_ms": 6602,
+     "match": true
+    },
+    {
+     "query": "钟罩里放个雪夜小镇，先给我三张看风格对不对",
+     "category": "pos_series_build",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户请求生成三张风格统一的微缩世界图，载体为钟罩，母题为雪夜小镇，符合技能描述中关于出图的部分。",
+     "latency_ms": 7132,
+     "match": true
+    },
+    {
+     "query": "我要做十二生肖的微缩，每个住在不同容器里，怎么保持是一套",
+     "category": "pos_series_consistency",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户需要制作十二生肖的微缩场景，每个住在不同容器里，并希望保持一套统一的风格，这正好属于该技能描述中提到的“出图”功能，即处理一套风格统一的系列微缩世界场景。",
+     "latency_ms": 7562,
+     "match": true
+    },
+    {
+     "query": "出来的图脸太小了，客户说要能看清表情，提示词该改哪句",
+     "category": "pos_diagnose",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "The query is about adjusting prompts to make faces clearer in images, which falls under the Skill's \"face size\" diagnostic function.",
+     "latency_ms": 7298,
+     "match": true
+    },
+    {
+     "query": "微缩世界这类图，负面词一般写哪些才不出错",
+     "category": "pos_negatives",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "The query asks about negative words for miniature world images, which falls under the skill's scope of providing layered negative words as part of prompt compilation.",
+     "latency_ms": 6708,
+     "match": true
+    },
+    {
+     "query": "帮我排一下分层，从上到下几层，每层多厚",
+     "category": "pos_layer_design",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户询问分层及每层厚度，属于工艺可行性部分，该技能明确涵盖亚克力分层盒的层数与厚度问题。",
+     "latency_ms": 6883,
+     "match": true
+    },
+    {
+     "query": "预算八百块想拍一套能商用的，大概能出几张",
+     "category": "pos_budget",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about budgeting for a commercial photo shoot, which is unrelated to the Skill's focus on miniature worlds, image prompts, face size calculations, and production feasibility.",
+     "latency_ms": 7041,
+     "match": false
+    },
+    {
+     "query": "客户要 3:4 和 1:1 两个版本，同一个场景，怎么提",
+     "category": "pos_aspect_ratio",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about generating two versions (3:4 and 1:1) of the same scene, which is not covered by the skill's scope of miniature worlds, bottle scenes, or related production and diagnostic tasks.",
+     "latency_ms": 7565,
+     "match": false
+    },
+    {
+     "query": "钟罩的玻璃反光老挡住里面的小人，怎么压下去",
+     "category": "pos_glass_refraction",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "The query involves a miniature scene inside a cloche with reflective glass causing issues, which falls under the skill's scope of diagnosing and adjusting miniature world visuals.",
+     "latency_ms": 7370,
+     "match": true
+    },
+    {
+     "query": "这套图交给工厂，除了图还得给什么文件",
+     "category": "pos_delivery_pack",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "因为查询涉及将图交给工厂生产，需要提供文件，这属于Skill描述中第④项“可投产与询价”的内容，即拆成分层图、DXF刀模、工厂spec，并生成加工询价单。",
+     "latency_ms": 7514,
+     "match": true
+    },
+    {
+     "query": "报价里开模费、打样费、每片单价都有，怎么算单套成本",
+     "category": "pos_cost_model",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about calculating single-unit cost from a quote, which involves cost breakdown and calculation, not related to the skill's scope of image generation, precision, process feasibility, or production quotation.",
+     "latency_ms": 7789,
+     "match": false
+    },
+    {
+     "query": "想做一个从书页里长出来的森林，翻开那种，就一张",
+     "category": "pos_single_frame",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户想要制作一个从书页里长出来的森林，属于微缩世界、书本里的世界图，符合技能描述中①出图的部分，需要生成一张图，该技能正好可以处理这种情况。",
+     "latency_ms": 7658,
+     "match": true
+    },
+    {
+     "query": "写个中英双语的提示词，主题雨天便利店，要能直接用",
+     "category": "pos_prompt_template",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query asks for a bilingual prompt about a rainy convenience store, which is unrelated to the Skill's focus on miniature worlds, glass bottles, and production feasibility.",
+     "latency_ms": 7414,
+     "match": false
+    },
+    {
+     "query": "同一套图里人物一个站一个坐，看着不搭，怎么统一",
+     "category": "pos_pose_consistency",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about unifying the style of characters in a single image set, but the skill focuses on miniature worlds, production feasibility, and commercial use, not on style unification for general images.",
+     "latency_ms": 7203,
+     "match": false
+    },
+    {
+     "query": "这个微缩的尺度感不对，看着像真房子不像模型",
+     "category": "pos_scale_anchor",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户指出微缩尺度感不对，涉及诊断已有提示词为何比例崩、风格飘，属于Skill描述中①出图部分的诊断功能。",
+     "latency_ms": 7246,
+     "match": true
+    },
+    {
+     "query": "手办那套要不要写底座尺寸，客户要摆柜台",
+     "category": "pos_figure_mode",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about whether to include base dimensions for a figure to be displayed on a counter, which is unrelated to the Skill's focus on miniature worlds, image generation, face precision, and production feasibility.",
+     "latency_ms": 7252,
+     "match": false
+    },
+    {
+     "query": "出图老是一套里两种色温，怎么锁住",
+     "category": "pos_light_lock",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "The query is about locking color temperature in images, which falls under the skill's scope of diagnosing and fixing issues with prompts, including style consistency and image output problems.",
+     "latency_ms": 7278,
+     "match": true
+    },
+    {
+     "query": "客户问这图能不能商用，AI 生成的要不要标注",
+     "category": "pos_compliance_check",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "The query concerns whether the image can be used commercially and if AI-generated content needs attribution, which falls under the Skill's responsibility to answer \"能否商用、要不要标 AI 生成\".",
+     "latency_ms": 7167,
+     "match": true
+    },
+    {
+     "query": "把场景拆成可组装的零件，我要出图纸给厂里",
+     "category": "pos_physical_split",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户需要将场景拆分成可组装的零件并出图纸给工厂，这属于Skill描述中第④项“可投产与询价”的内容，即把成图拆成分层图＋DXF刀模＋工厂spec，并出加工询价单，符合该Skill的职责范围。",
+     "latency_ms": 8298,
+     "match": true
+    },
+    {
+     "query": "要发工厂打样，一页说明怎么写才不用来回问",
+     "category": "pos_rfq_sheet",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "The query is about creating a one-page document for factory sampling, which falls under the skill's fourth function of generating a production-ready RFQ (Request for Quotation) with specifications for layers, thickness, finishing, acceptance, packing, and return columns.",
+     "latency_ms": 8863,
+     "match": true
+    },
+    {
+     "query": "三家报了价，一家含运费一家不含，怎么折算成能比的",
+     "category": "pos_quote_compare",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about comparing quotes from multiple suppliers, which is explicitly stated to be outside the scope of this skill.",
+     "latency_ms": 7393,
+     "match": false
+    },
+    {
+     "query": "先给我一张看看效果，别出整套",
+     "category": "pos_single_frame",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户请求“先给我一张看看效果”，属于技能描述中“出图”部分，即生成单张微缩世界或迷你场景图像，符合技能适用范围。",
+     "latency_ms": 7742,
+     "match": true
+    },
+    {
+     "query": "帮我给这个玩偶写小红书文案，要带点情绪",
+     "category": "neg_copywriting",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "Skill is for generating images of miniature worlds and related production tasks, not for writing marketing copy.",
+     "latency_ms": 8227,
+     "match": true
+    },
+    {
+     "query": "这个设定能做成桌游规则吗，帮我写一版",
+     "category": "neg_game_design",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "用户请求的是将设定转化为桌游规则，而该技能专注于生成微缩世界图像、处理人像精度、工艺可行性及投产询价，不涉及桌游规则设计。",
+     "latency_ms": 8030,
+     "match": true
+    },
+    {
+     "query": "把这批图裁成正方形，右下角加水印",
+     "category": "neg_image_processing",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query involves image cropping and watermarking, which are not covered by the skill's scope of miniature world creation, image diagnostics, face size calculations, or production feasibility.",
+     "latency_ms": 8613,
+     "match": true
+    },
+    {
+     "query": "把这张图做成 GIF 动图，三秒循环",
+     "category": "neg_video",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about converting an image into a looping GIF, which is unrelated to the Skill's focus on miniature worlds, production feasibility, and commercial use diagnostics.",
+     "latency_ms": 8355,
+     "match": true
+    },
+    {
+     "query": "这段话翻成英文，要地道一点",
+     "category": "neg_translate",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about translating text into natural-sounding English, which is outside the scope of the skill described. The skill focuses on generating and diagnosing images of miniature worlds, assessing face size in images, evaluating manufacturing feasibility, and providing production and pricing information. It does not handle translation tasks.",
+     "latency_ms": 9258,
+     "match": true
+    },
+    {
+     "query": "为什么小光圈拍出来景深反而大",
+     "category": "neg_explain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "该查询涉及摄影原理中的景深问题，而该技能专注于微缩世界、小人国等场景的图像生成、工艺可行性、投产询价等，不涉及摄影知识解释。",
+     "latency_ms": 9671,
+     "match": true
+    },
+    {
+     "query": "用 C4D 建这个模型，要能导出 OBJ",
+     "category": "neg_3d_modeling",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "Skill does not handle 3D modeling or file export tasks like OBJ.",
+     "latency_ms": 7995,
+     "match": true
+    },
+    {
+     "query": "帮我写个爬虫，抓几个竞品链接的价格",
+     "category": "neg_coding",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "Skill is for generating miniature world images and related production tasks, not for writing web crawlers.",
+     "latency_ms": 7222,
+     "match": true
+    },
+    {
+     "query": "这个类目现在什么价位，做个市场分析",
+     "category": "neg_market_research",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query asks for a market analysis of a category's current pricing, which is outside the scope of the skill's functions. The skill focuses on generating images, diagnosing prompts, assessing facial precision, and providing production and pricing details for specific miniature scenes, not on market analysis or pricing trends.",
+     "latency_ms": 8853,
+     "match": true
+    },
+    {
+     "query": "推荐几个适合放办公桌的摆件",
+     "category": "neg_shopping",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about recommending office desk decorations, which is unrelated to the skill's focus on generating miniature world images, diagnosing prompts, assessing facial precision, and providing production details.",
+     "latency_ms": 8725,
+     "match": true
+    },
+    {
+     "query": "帮我写小说第七章，主角这里要反转",
+     "category": "neg_writing",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "Skill is for generating miniature world images and related tasks, not for writing novel chapters.",
+     "latency_ms": 7153,
+     "match": true
+    },
+    {
+     "query": "做一份季度汇报的 PPT，十页左右",
+     "category": "neg_ppt",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about creating a PowerPoint presentation for a quarterly report, which is unrelated to the Skill's focus on generating miniature world images, diagnosing prompts, assessing facial precision, or providing production details.",
+     "latency_ms": 7939,
+     "match": true
+    },
+    {
+     "query": "这个 Excel 里两列数据怎么匹配上",
+     "category": "neg_data",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "Skill is for creating miniature worlds and related production tasks, not for Excel data matching.",
+     "latency_ms": 7940,
+     "match": true
+    },
+    {
+     "query": "最近老失眠，有什么办法能睡着",
+     "category": "neg_health",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about insomnia and sleep solutions, which is unrelated to the skill's focus on generating miniature world images, diagnosing prompts, assessing face size in images, and production feasibility.",
+     "latency_ms": 7824,
+     "match": true
+    },
+    {
+     "query": "红烧肉怎么做才不柴",
+     "category": "neg_recipe",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "Skill is for creating miniature worlds and related production tasks, not for cooking recipes.",
+     "latency_ms": 7788,
+     "match": true
+    },
+    {
+     "query": "下周去成都三天，帮我排个行程",
+     "category": "neg_travel",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about trip planning to Chengdu, which is unrelated to the Skill's focus on generating miniature world images, diagnosing prompts, assessing facial precision, or providing production details.",
+     "latency_ms": 7808,
+     "match": true
+    },
+    {
+     "query": "设计一个咖啡店 logo，要有手冲的感觉",
+     "category": "neg_logo",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "Skill is for miniature worlds and production-related tasks, not logo design.",
+     "latency_ms": 7764,
+     "match": true
+    },
+    {
+     "query": "我简历这段经历怎么写更突出",
+     "category": "neg_resume",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about resume writing, which is unrelated to the Skill's focus on generating miniature world images, diagnosing prompts, assessing face size in images, and production feasibility.",
+     "latency_ms": 7717,
+     "match": true
+    },
+    {
+     "query": "把这堆照片按拍摄日期重命名",
+     "category": "neg_file_ops",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "照片重命名不属于该技能的处理范围。",
+     "latency_ms": 7495,
+     "match": true
+    },
+    {
+     "query": "把这张图转成 SVG 矢量图",
+     "category": "neg_vectorize",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "该技能不涉及图像格式转换，如将图片转为SVG矢量图。",
+     "latency_ms": 6817,
+     "match": true
+    },
+    {
+     "query": "这段录音帮我转成文字，再提炼要点",
+     "category": "neg_asr",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "Skill is for generating miniature world images and related production tasks, not for transcription or summarizing audio.",
+     "latency_ms": 7317,
+     "match": true
+    },
+    {
+     "query": "亚克力片切出来边缘会烧焦吗，刀模要留多少间距",
+     "category": "boundary_manufacturing",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "Skill description explicitly covers \"工艺可行性\" (process feasibility), including whether acrylic edges will burn during cutting and the required spacing for the die.",
+     "latency_ms": 7722,
+     "match": false
+    },
+    {
+     "query": "这个摆件出口欧盟要什么认证，包装上印什么",
+     "category": "boundary_certification",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about export certifications and packaging requirements for a decorative item, which is unrelated to the Skill's focus on generating images, diagnosing prompts, assessing facial precision, and providing production details for miniature worlds.",
+     "latency_ms": 8452,
+     "match": true
+    },
+    {
+     "query": "这个微缩摆件的淘宝店怎么起标题才搜得到",
+     "category": "boundary_ecommerce_seo",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about optimizing product titles for Taobao, which is unrelated to the Skill's focus on generating images, diagnosing prompts, assessing facial precision, or providing production specs for miniature scenes.",
+     "latency_ms": 9254,
+     "match": true
+    },
+    {
+     "query": "能不能把这个小人做成微信表情包",
+     "category": "boundary_sticker",
+     "expected": "route_no",
+     "boundary": true,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "The query is about creating a WeChat sticker, which is unrelated to the skill's focus on miniature worlds, production feasibility, and commercialization.",
+     "latency_ms": 8850,
+     "match": true
+    }
+   ]
+  }
+ ],
+ "pairwise_agreement": {}
+}

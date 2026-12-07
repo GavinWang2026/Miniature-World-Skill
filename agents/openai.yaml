@@ -1,0 +1,7 @@
+interface:
+  display_name: "微缩世界出图助手"
+  short_description: "中国名胜微缩与成套图：锁骨架尺度、保一致；成图可拆分层刀模，规格写到让报价对得上款"
+  default_prompt: "Use $miniature-world-forge to compile a style-locked miniature world or Chinese landmark diorama series with layered negatives and model parameters."
+
+policy:
+  allow_implicit_invocation: true

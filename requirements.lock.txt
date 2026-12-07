@@ -1,0 +1,25 @@
+# 锁定依赖：用于「同一份包、同一台机器装出同一环境」
+#
+# 这不是 requirements.txt 的替代品。requirements.txt 只给下限（谁都能装），
+# 这份给确定版本（复现证据时用）。装它：
+#     pip install -r requirements.lock.txt
+#
+# 两组数字来自实际验证过 13/13 门禁的两个环境：
+#   · Python 3.11.9 → reportlab 5.1.2 / numpy 2.4.6 / Pillow 13.0.0 / PyYAML 6.0.4
+#   · Python 3.9.6  → reportlab 3.6.13 / numpy 2.0.2 / Pillow 11.3.0 / PyYAML 6.0.3
+# 环境标记由 pip 自动选，不需要手工切换。
+#
+# 若你想升级其中任何一个，先跑 bash scripts/verify.sh（应 13/13），
+# 再改 requirements.txt 的下限与这里的版本，最后把两处一起提交。
+
+reportlab==5.1.2 ; python_version >= "3.10"
+reportlab==3.6.13 ; python_version < "3.10"
+
+numpy==2.4.6 ; python_version >= "3.10"
+numpy==2.0.2 ; python_version < "3.10"
+
+Pillow==13.0.0 ; python_version >= "3.10"
+Pillow==11.3.0 ; python_version < "3.10"
+
+PyYAML==6.0.4 ; python_version >= "3.10"
+PyYAML==6.0.3 ; python_version < "3.10"

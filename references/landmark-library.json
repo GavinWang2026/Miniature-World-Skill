@@ -1,0 +1,562 @@
+{
+  "library_version": "0.9.0",
+  "updated": "2026-12-05",
+  "note": "中国名胜／城市地标微缩词库。landmark.py 只做确定性拼装：地标的结构化场景规格 + 文章抽出的构图语法 → 中英双语提示词。加地标／加构图骨架只改本 JSON，不改脚本。源想法：爱云画AI《如果把中国的著名景点，缩小成一个精致的微观世界，会是什么样子？》（2026-10-19），其中故宫／西湖／黄鹤楼／苏州园林四段提示词被抽成 layouts + env + terrain 的可复用语法。本库是创意表达词库，不做测绘、不承诺精确复原。",
+  "default_slots": {
+    "vessel": "floating",
+    "material": "architectural",
+    "light": "goldendusk",
+    "lens": "isometric",
+    "mood": "healing",
+    "mode": "diorama",
+    "ratio": "3:4",
+    "model": "doubao",
+    "terrain": "floating_cut"
+  },
+  "disclaimer_zh": "创意表达，非真实景点的精确复原；建筑细节与布局仅供视觉参考。",
+  "disclaimer_en": "Creative interpretation, not an exact restoration of the real site; details are for visual reference only.",
+  "overclaim_zh": ["精确复原", "完全还原", "1:1还原", "测绘级还原", "建筑结构准确无误"],
+  "overclaim_en": ["exact restoration", "pixel perfect restoration", "survey accurate", "structurally exact"],
+  "ip_blocklist": ["迪士尼", "哈利波特", "宫崎骏", "皮卡丘", "星球大战", "Disney", "Harry Potter", "Pokemon", "Studio Ghibli", "Star Wars"],
+  "vessels": [
+    {
+      "id": "floating",
+      "zh": "悬浮于纯净背景中的{hero}立体沙盘",
+      "en": "a floating miniature diorama of {hero} against a clean background",
+      "note": "默认。文章四景用的就是这种：底部地形切面、无容器、干净背景"
+    },
+    {
+      "id": "cloche",
+      "zh": "玻璃钟罩内的{hero}微缩世界",
+      "en": "a miniature world of {hero} inside a glass cloche",
+      "note": "折射与反光撑质感，适合礼品向"
+    },
+    {
+      "id": "snowglobe",
+      "zh": "水晶球内的{hero}微缩景观",
+      "en": "a miniature landscape of {hero} inside a snow globe",
+      "note": "圆形构图，纪念品向"
+    },
+    {
+      "id": "bookcut",
+      "zh": "书页剖面中的{hero}微缩世界",
+      "en": "a miniature world of {hero} inside a cut book",
+      "note": "文创气息强，适合城市文旅系列"
+    },
+    {
+      "id": "suitcase",
+      "zh": "打开的旧行李箱中的{hero}微缩沙盘",
+      "en": "a miniature diorama of {hero} inside an open vintage suitcase",
+      "note": "平面容器，适合俯拍全景与九宫格"
+    },
+    {
+      "id": "petridish",
+      "zh": "玻璃培养皿中的{hero}微缩景观",
+      "en": "a miniature landscape of {hero} inside a glass petri dish",
+      "note": "极简俯拍，适合封面"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "axis",
+      "zh": "中轴式布局",
+      "en": "axial layout",
+      "grammar_zh": "沿中轴线有序铺展，主建筑位于视觉中心，次级建筑左右对称依次排列",
+      "grammar_en": "ordered along a central axis with the main hall at the visual center and secondary halls arranged symmetrically on both sides",
+      "note": "故宫、黄鹤楼：中心主体 + 轴线 + 层层递进"
+    },
+    {
+      "id": "garden",
+      "zh": "院落式布局",
+      "en": "courtyard layout",
+      "grammar_zh": "白墙黛瓦围合出多重院落，月洞门与曲折回廊串联池塘、假山与亭台，移步换景",
+      "grammar_en": "white walls and dark tiles enclosing layered courtyards, moon gates and winding corridors linking ponds, rockeries and pavilions",
+      "note": "苏州园林：空间呼应、层次递进，不做平铺"
+    },
+    {
+      "id": "landscape",
+      "zh": "山水式布局",
+      "en": "landscape layout",
+      "grammar_zh": "主景静立于水畔或山丘之上，堤岸蜿蜒穿水，远山层叠环抱，水面与山体互成框景",
+      "grammar_en": "the landmark rising beside water or on a hill, winding causeways crossing the lake, layered mountains enclosing the scene",
+      "note": "西湖、鼓浪屿：山水关系比建筑细节更重要"
+    },
+    {
+      "id": "linear",
+      "zh": "线式布局",
+      "en": "linear layout",
+      "grammar_zh": "主体沿山脊或道路蜿蜒延展，关隘与节点分段布置，纵深由近及远逐级收束",
+      "grammar_en": "the subject winding along a ridge or road with gates and nodes staged in segments, depth receding step by step",
+      "note": "长城：线性地标必须交代走向，不能拍成一段墙"
+    },
+    {
+      "id": "terraced",
+      "zh": "台地式布局",
+      "en": "terraced layout",
+      "grammar_zh": "依山就势层层抬升，主殿居于高台，白色宫墙与金色屋顶沿等高线逐层展开",
+      "grammar_en": "terraces rising with the hillside, the main hall on the highest platform, white walls and golden roofs stepping along contours",
+      "note": "布达拉宫：高度差是主体，别拉平成一层"
+    },
+    {
+      "id": "skyline",
+      "zh": "天际线式布局",
+      "en": "skyline layout",
+      "grammar_zh": "主塔高耸为视觉中心，周边高楼以高低错落的天际线环绕，江面与桥梁拉开前景层次",
+      "grammar_en": "a tall tower as the visual center surrounded by a stepped skyline, a river and bridges opening up foreground layers",
+      "note": "东方明珠、广州塔：现代地标靠剪影识别，不靠纹样"
+    },
+    {
+      "id": "watertown",
+      "zh": "水乡式布局",
+      "en": "water-town layout",
+      "grammar_zh": "水道穿城，小桥连接两岸民居，石板街沿河铺开，灯笼与扶手点出尺度",
+      "grammar_en": "canals running through the town, small bridges linking banks of houses, stone streets along the water, lanterns marking scale",
+      "note": "丽江古城：水+桥+街的拓扑关系"
+    },
+    {
+      "id": "cliff",
+      "zh": "崖壁式布局",
+      "en": "cliff layout",
+      "grammar_zh": "洞窟沿崖壁错层分布，主楼立于崖前，沙丘与戈壁向远方铺展",
+      "grammar_en": "caves staggered along a cliff face, the main pavilion standing before it, dunes and gobi stretching into the distance",
+      "note": "莫高窟：崖壁剖面是识别点"
+    },
+    {
+      "id": "grid",
+      "zh": "阵列式布局",
+      "en": "grid layout",
+      "grammar_zh": "相等单元按规整阵列排布，通道把阵列切成清楚的区块，参观栈道给出尺度",
+      "grammar_en": "identical units in a regular grid, walkways dividing the grid into clear blocks, viewing paths giving scale",
+      "note": "兵马俑：重复与秩序是主体，别画成人群"
+    }
+  ],
+  "palettes": [
+    {
+      "id": "imperial",
+      "zh": "金黄琉璃瓦、朱红宫墙、汉白玉台基的庄重皇家配色",
+      "en": "imperial palette of golden glazed tiles, vermilion walls and white marble terraces",
+      "note": "故宫、黄鹤楼"
+    },
+    {
+      "id": "jiangnan",
+      "zh": "白墙黛瓦、青绿山水的清新江南配色",
+      "en": "fresh Jiangnan palette of white walls, dark tiles and blue-green landscapes",
+      "note": "西湖、苏州园林"
+    },
+    {
+      "id": "earth",
+      "zh": "青砖夯土、苍松灰石的古朴土石配色",
+      "en": "earthy palette of grey brick, rammed earth, pines and weathered stone",
+      "note": "长城、兵马俑"
+    },
+    {
+      "id": "tibetan",
+      "zh": "白色宫墙、金顶与赭红边饰的高原配色",
+      "en": "highland palette of white walls, golden roofs and ochre-red trim",
+      "note": "布达拉宫"
+    },
+    {
+      "id": "desert",
+      "zh": "土黄崖壁、赭石彩绘与大漠暖沙的敦煌配色",
+      "en": "Dunhuang palette of ochre cliffs, mineral pigments and warm desert sand",
+      "note": "莫高窟"
+    },
+    {
+      "id": "modern",
+      "zh": "银灰钢结构、蓝玻璃幕墙与夜景冷光的现代都市配色",
+      "en": "modern urban palette of silver steel, blue glass curtain walls and cool night lights",
+      "note": "东方明珠、广州塔"
+    },
+    {
+      "id": "timber",
+      "zh": "原木、青瓦与红灯笼的西南民居配色",
+      "en": "southwestern vernacular palette of timber, grey tiles and red lanterns",
+      "note": "丽江古城"
+    },
+    {
+      "id": "coastal",
+      "zh": "红砖、花岗岩、翠绿榕树与海蓝的海岛配色",
+      "en": "island palette of red brick, granite, green banyans and sea blue",
+      "note": "鼓浪屿"
+    },
+    {
+      "id": "temple",
+      "zh": "深黄院墙、灰瓦、朱红格扇与香炉青烟的江南寺院配色（不是皇家金琉璃瓦）",
+      "en": "Jiangnan monastery palette of deep yellow walls, grey tiles, vermilion latticework and incense haze - not imperial golden glazed roofs",
+      "note": "西园寺等江南寺院；灰瓦是识别点，别画成黄琉璃瓦"
+    }
+  ],
+  "terrain": [
+    {
+      "id": "floating_cut",
+      "zh": "模型底部呈现自然的地形切面，仿佛整座景观被浓缩成悬浮于纯净背景中的微缩建筑岛屿",
+      "en": "the base showing a natural terrain cross-section, as if the whole site were condensed into a floating miniature island against a clean background",
+      "note": "文章四景共用的底切写法：既交代尺度，又给干净的边缘"
+    },
+    {
+      "id": "cliff_cut",
+      "zh": "崖壁与洞窟沿侧面剖开，底部呈岩层断面，整座窟群如一块悬浮的岩体",
+      "en": "the cliff and caves cut open on the side, a strata section at the base, the whole grotto complex floating like a rock mass",
+      "note": "莫高窟专用"
+    },
+    {
+      "id": "courtyard_cut",
+      "zh": "院落以剖面方式展开，前后进深的墙体被切开，整座园林像一只精致的立体沙盘",
+      "en": "the courtyards opened in section with walls cut through the depth, the whole garden laid out as an exquisite diorama",
+      "note": "苏州园林专用"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "forbidden-city",
+      "name_zh": "北京故宫",
+      "name_en": "The Forbidden City, Beijing",
+      "city": "北京",
+      "category": "皇家宫殿",
+      "hero_zh": "北京故宫（太和殿为中心）",
+      "hero_en": "the Forbidden City in Beijing with the Hall of Supreme Harmony at the center",
+      "layout": "axis",
+      "palette": "imperial",
+      "terrain": "floating_cut",
+      "env_zh": ["层层递进的宫殿群与宽阔石板广场", "角楼、城墙与庭院", "古树与汉白玉栏杆"],
+      "env_en": ["successive halls and a broad stone courtyard", "corner towers, walls and inner courts", "old trees and white marble balustrades"],
+      "materials_zh": ["金黄色琉璃瓦", "朱红色宫墙", "汉白玉台基"],
+      "materials_en": ["golden glazed roof tiles", "vermilion palace walls", "white marble terraces"],
+      "anchors_zh": ["石狮与宫灯作为尺度参照", "广场上稀疏的游客"],
+      "anchors_en": ["stone lions and palace lanterns as scale references", "a few visitors on the courtyard"],
+      "pitfalls": ["中轴线不能断，否则缩成一座孤殿", "别写具体朝代事件，避免史实错误"]
+    },
+    {
+      "id": "west-lake",
+      "name_zh": "杭州西湖",
+      "name_en": "West Lake, Hangzhou",
+      "city": "杭州",
+      "category": "湖泊山水",
+      "hero_zh": "杭州西湖（雷峰塔静立湖畔）",
+      "hero_en": "West Lake in Hangzhou with Leifeng Pagoda standing by the lake",
+      "layout": "landscape",
+      "palette": "jiangnan",
+      "terrain": "floating_cut",
+      "env_zh": ["苏堤与白堤蜿蜒穿过湖水", "断桥横跨水面与湖中小岛", "远处层叠的青绿山峦与垂柳"],
+      "env_en": ["Su Causeway and Bai Causeway winding across the lake", "Broken Bridge spanning the water and small islets", "layered blue-green hills and willows in the distance"],
+      "materials_zh": ["碧绿清澈的湖面与细腻波纹", "白堤石板与古典亭台", "青绿山体与荷叶"],
+      "materials_en": ["clear green water with fine ripples", "stone causeways and classical pavilions", "blue-green hills and lotus leaves"],
+      "anchors_zh": ["湖中乌篷船与荷叶", "堤上稀疏行人"],
+      "anchors_en": ["small covered boats and lotus leaves on the lake", "a few walkers on the causeway"],
+      "pitfalls": ["只画塔不画堤岸，会丢掉西湖的空间关系", "水面必须写反光与波纹，否则像绿地板"]
+    },
+    {
+      "id": "yellow-crane",
+      "name_zh": "武汉黄鹤楼",
+      "name_en": "Yellow Crane Tower, Wuhan",
+      "city": "武汉",
+      "category": "楼阁名楼",
+      "hero_zh": "武汉黄鹤楼（高台之上的三重飞檐楼阁）",
+      "hero_en": "the Yellow Crane Tower in Wuhan, a triple-eaved pavilion on a high terrace",
+      "layout": "axis",
+      "palette": "imperial",
+      "terrain": "floating_cut",
+      "env_zh": ["高台、石阶与古典园林", "远处蜿蜒流过的长江", "亭廊、苍松与江岸山峦"],
+      "env_en": ["a high terrace, stone steps and a classical garden", "the Yangtze River winding in the distance", "pavilion corridors, pines and riverbank hills"],
+      "materials_zh": ["层层叠起的黄色琉璃瓦飞檐", "红色立柱与精细木构", "灰色石台与江岸"],
+      "materials_en": ["stacked yellow glazed eaves", "red columns and fine timber structure", "grey stone terraces and riverbanks"],
+      "anchors_zh": ["江面微型船只", "石阶上的游客"],
+      "anchors_en": ["tiny boats on the river", "visitors on the stone steps"],
+      "pitfalls": ["楼阁是主体，江水只做环境，别抢构图", "飞檐层数写清，否则会被画成普通宝塔"]
+    },
+    {
+      "id": "suzhou-garden",
+      "name_zh": "苏州古典园林",
+      "name_en": "Classical Gardens of Suzhou",
+      "city": "苏州",
+      "category": "江南园林",
+      "hero_zh": "苏州古典园林（月洞门与中心水池）",
+      "hero_en": "a classical Suzhou garden with a moon gate and a central pond",
+      "layout": "garden",
+      "palette": "jiangnan",
+      "terrain": "courtyard_cut",
+      "env_zh": ["曲折回廊与月洞门", "池塘、拱桥与太湖石假山", "沿水岸分布的古典建筑"],
+      "env_en": ["winding corridors and a moon gate", "a pond, an arch bridge and Taihu rockeries", "classical buildings arranged along the water"],
+      "materials_zh": ["白墙黛瓦与木质廊柱", "窗棂、飞檐与青苔", "水面映照亭台与树木"],
+      "materials_en": ["white walls, dark tiles and timber columns", "lattice windows, upturned eaves and moss", "water reflecting pavilions and trees"],
+      "anchors_zh": ["池中锦鲤与小石桥", "廊下游客"],
+      "anchors_en": ["koi in the pond and a small stone bridge", "visitors under the corridor"],
+      "pitfalls": ["移步换景要写成空间呼应，别列成一排建筑", "太湖石要写形态自然、层次丰富"]
+    },
+    {
+      "id": "humble-administrator-garden",
+      "name_zh": "苏州拙政园",
+      "name_en": "Humble Administrator's Garden, Suzhou",
+      "city": "苏州",
+      "category": "江南园林",
+      "hero_zh": "苏州拙政园（远香堂临水主厅与池中倒影）",
+      "hero_en": "Humble Administrator's Garden in Suzhou with Yuanxiang Hall reflected in the central pond",
+      "layout": "garden",
+      "palette": "jiangnan",
+      "terrain": "courtyard_cut",
+      "env_zh": [
+        "远香堂面水而立，香洲画舫与小飞虹廊桥沿水分布",
+        "曲折水面分隔庭院，假山与花木在视线尽头层层递进",
+        "与谁同坐轩与倒影楼隔水相望"
+      ],
+      "env_en": [
+        "Yuanxiang Hall facing the water, with the Xiangzhou boat pavilion and the Xiaofeihong covered bridge along the shore",
+        "winding water dividing courtyards, rockeries and flowering trees layering the view",
+        "the Who Sits With Us Pavilion and the Reflection Tower facing each other across the pond"
+      ],
+      "materials_zh": ["白墙黛瓦、木格花窗与临水廊柱", "青灰太湖石与青苔石岸", "池水倒映亭台与花木"],
+      "materials_en": ["white walls, dark tiles, lattice windows and waterside timber columns", "grey Taihu rocks and mossy stone banks", "pond water reflecting halls and flowering trees"],
+      "anchors_zh": ["池中锦鲤与浮萍", "廊下撑伞的游客与石桥上的行人"],
+      "anchors_en": ["koi and duckweed in the pond", "visitors with umbrellas under the corridor and walkers on the stone bridge"],
+      "pitfalls": ["拙政园以水为骨架，别写成一排亭台", "廊桥与画舫要临水，不能摆到旱地上"]
+    },
+    {
+      "id": "taohuawu",
+      "name_zh": "苏州桃花坞",
+      "name_en": "Taohuawu, Suzhou",
+      "city": "苏州",
+      "category": "江南民俗街区",
+      "hero_zh": "苏州桃花坞（桃花巷弄与木版年画作坊）",
+      "hero_en": "Taohuawu in Suzhou with peach-blossom lanes and a woodblock New Year print workshop",
+      "layout": "watertown",
+      "palette": "jiangnan",
+      "terrain": "floating_cut",
+      "env_zh": [
+        "沿河白墙黛瓦民居与窄巷",
+        "桃花树夹岸，花瓣落在石板路与河面",
+        "木版年画作坊门口晾晒套色年画，门楣悬旧式招牌"
+      ],
+      "env_en": [
+        "white-walled dark-tiled houses along a narrow canal and lanes",
+        "peach trees lining the bank, petals on stone paving and the water",
+        "a woodblock New Year print workshop with multi-color prints drying at the door under an old shop sign"
+      ],
+      "materials_zh": ["粉墙黛瓦、木门与青石板", "桃花与木版年画的多色套印纸张", "河水、石埠头与乌篷小船"],
+      "materials_en": ["whitewashed walls, dark tiles, wooden doors and blue stone paving", "peach blossoms and multi-color woodblock printed paper", "canal water, stone steps and small covered boats"],
+      "anchors_zh": ["河边淘洗的居民与提篮行人", "晾晒的年画与门前小凳"],
+      "anchors_en": ["locals washing by the canal and passers-by with baskets", "drying prints and a small stool by the door"],
+      "pitfalls": ["桃花坞是民俗街区不是深宅园林，别写成私家花园", "年画要写套色木版质感，别写成现代海报或贴纸"]
+    },
+    {
+      "id": "xiyuan-temple",
+      "name_zh": "苏州西园寺",
+      "name_en": "Xiyuan Temple, Suzhou",
+      "city": "苏州",
+      "category": "江南佛寺",
+      "hero_zh": "苏州西园寺（深黄院墙灰瓦、牌坊山门与放生池湖心亭中轴）",
+      "hero_en": "Xiyuan Temple in Suzhou with deep yellow walls and grey-tiled roofs, a memorial arch and gate, and a pond pavilion on the central axis",
+      "layout": "axis",
+      "palette": "temple",
+      "terrain": "floating_cut",
+      "env_zh": [
+        "寺前两座花岗石桥与题字牌坊之后，深黄院墙灰瓦的山门、天王殿、放生池、大雄宝殿与藏经楼沿中轴由南至北依次展开",
+        "大雄宝殿两侧是五百罗汉堂与观音殿，西花园放生池上架九曲石桥，通向六角重檐湖心亭",
+        "古木参天，曲槛回廊与花木山石夹衬殿宇，梁枋施苏式彩绘"
+      ],
+      "env_en": [
+        "two granite bridges and an inscribed memorial arch leading to deep yellow walls and grey-tiled halls: gate, Heavenly King Hall, liberation pond, Mahavira Hall and scripture tower arranged south to north",
+        "the Five Hundred Arhats Hall and Guanyin Hall flanking the Mahavira Hall, a zigzag stone bridge across the pond to a hexagonal double-eaved pavilion in the west garden",
+        "old trees overhead, winding corridors and rockeries framing the halls, with Suzhou-style painted beamwork"
+      ],
+      "materials_zh": ["深黄色院墙与小青灰瓦（不是金色琉璃瓦）", "朱红格扇、苏式彩绘梁枋与青石阶", "放生池碧水、五色锦鲤与大鼋"],
+      "materials_en": ["deep yellow compound walls and small grey tiles, not golden glazed roofs", "vermilion latticework, Suzhou-style painted beams and bluestone steps", "pond water, five-colour koi and a large softshell turtle"],
+      "anchors_zh": ["天王殿前持香的信众与铜香炉", "九曲桥上喂鱼的游客与池中大鼋"],
+      "anchors_en": ["worshippers with incense and a bronze censer before the Heavenly King Hall", "visitors feeding fish from the zigzag bridge and a large turtle in the pond"],
+      "pitfalls": [
+        "西园寺是黄墙灰瓦的江南寺院，绝不能画成金黄琉璃瓦的皇家宫殿",
+        "放生池、九曲桥与湖心亭是识别点，别省掉或画成普通水池",
+        "五百罗汉堂在大雄宝殿两侧，别画成一排商铺或独立塔楼",
+        "别加入商业招牌、霓虹或现代游乐设施"
+      ]
+    },
+    {
+      "id": "great-wall",
+      "name_zh": "万里长城",
+      "name_en": "The Great Wall",
+      "city": "北京",
+      "category": "线性遗产",
+      "hero_zh": "长城城墙与烽火台沿山脊延展",
+      "hero_en": "the Great Wall and its watchtowers winding along mountain ridges",
+      "layout": "linear",
+      "palette": "earth",
+      "terrain": "floating_cut",
+      "env_zh": ["层叠山脊与关隘", "松林与裸露岩体", "由近及远逐级收束的墙体"],
+      "env_en": ["layered ridges and a mountain pass", "pine forests and exposed rock", "walls receding step by step into the distance"],
+      "materials_zh": ["青砖与夯土质感", "灰石垛口与烽火台", "苍松"],
+      "materials_en": ["grey brick and rammed earth texture", "stone battlements and watchtowers", "weathered pines"],
+      "anchors_zh": ["墙上的游客与旗帜", "山间小路"],
+      "anchors_en": ["visitors and flags on the wall", "a footpath in the hills"],
+      "pitfalls": ["必须写走向与关隘，单独一段墙认不出是长城", "别加现代缆车等违和设施"]
+    },
+    {
+      "id": "potala",
+      "name_zh": "布达拉宫",
+      "name_en": "Potala Palace",
+      "city": "拉萨",
+      "category": "高原宫堡",
+      "hero_zh": "布达拉宫白宫与红宫依山而建",
+      "hero_en": "the Potala Palace with its white and red palaces rising on a hillside",
+      "layout": "terraced",
+      "palette": "tibetan",
+      "terrain": "floating_cut",
+      "env_zh": ["逐级抬升的白色宫墙", "山脚白塔与经幡", "远处高原山峦"],
+      "env_en": ["white palace walls rising in tiers", "a white stupa and prayer flags at the foot", "highland mountains in the distance"],
+      "materials_zh": ["白色宫墙与金顶", "赭红边饰与窗檐", "石砌山基"],
+      "materials_en": ["white walls and golden roofs", "ochre-red trim and window eaves", "stone foundation on the hill"],
+      "anchors_zh": ["转经的信众与牦牛", "台阶与经幡杆"],
+      "anchors_en": ["pilgrims and yaks", "steps and prayer flag poles"],
+      "pitfalls": ["高度差是识别点，别拉平成平面", "经幡只作环境，不写具体宗教仪轨"]
+    },
+    {
+      "id": "terracotta",
+      "name_zh": "秦始皇陵兵马俑",
+      "name_en": "Terracotta Army, Xi'an",
+      "city": "西安",
+      "category": "遗址博物馆",
+      "hero_zh": "兵马俑一号坑陶俑军阵",
+      "hero_en": "the terracotta warrior formation in Pit No.1 near Xi'an",
+      "layout": "grid",
+      "palette": "earth",
+      "terrain": "floating_cut",
+      "env_zh": ["规整排列的陶俑方阵", "坑道隔墙与木质棚架遗迹", "参观栈道"],
+      "env_en": ["regular ranks of terracotta figures", "partition walls and timber roof remnants", "visitor walkways"],
+      "materials_zh": ["陶土质感与青灰色调", "坑道夯土隔墙", "柔和顶光"],
+      "materials_en": ["clay texture in grey-earth tones", "rammed earth partition walls", "soft overhead light"],
+      "anchors_zh": ["栈道上的参观者", "栏杆与说明牌位置（不写字）"],
+      "anchors_en": ["visitors on the walkway", "railings and blank placard shapes with no text"],
+      "pitfalls": ["重复与秩序是主体，别画成真实人群", "坑道剖面要交代，不然像一队雕像摆件"]
+    },
+    {
+      "id": "mogao",
+      "name_zh": "敦煌莫高窟",
+      "name_en": "Mogao Caves, Dunhuang",
+      "city": "敦煌",
+      "category": "崖壁石窟",
+      "hero_zh": "莫高窟九层楼与崖壁洞窟群",
+      "hero_en": "the nine-storey pagoda and cliff caves of Mogao near Dunhuang",
+      "layout": "cliff",
+      "palette": "desert",
+      "terrain": "cliff_cut",
+      "env_zh": ["沿崖壁错层分布的洞窟", "九层楼立于窟前", "沙丘与戈壁向远方铺展"],
+      "env_en": ["caves staggered along the cliff face", "the nine-storey pagoda standing before them", "dunes and gobi stretching into the distance"],
+      "materials_zh": ["土黄崖壁与赭石彩绘", "木构栈道与窟檐", "暖沙与飞天色带"],
+      "materials_en": ["ochre cliff and mineral pigments", "timber galleries and cave eaves", "warm sand and flying apsara color bands"],
+      "anchors_zh": ["崖下骆驼与游客", "栈道栏杆"],
+      "anchors_en": ["camels and visitors below the cliff", "gallery railings"],
+      "pitfalls": ["崖壁剖面是识别点，别画成普通庙宇", "壁画只做色带，不复制具体画作或题字"]
+    },
+    {
+      "id": "oriental-pearl",
+      "name_zh": "上海东方明珠",
+      "name_en": "Oriental Pearl Tower, Shanghai",
+      "city": "上海",
+      "category": "现代地标",
+      "hero_zh": "东方明珠塔高耸为视觉中心",
+      "hero_en": "the Oriental Pearl Tower rising as the visual center",
+      "layout": "skyline",
+      "palette": "modern",
+      "terrain": "floating_cut",
+      "env_zh": ["陆家嘴高低错落的天际线", "黄浦江与跨江桥梁", "滨江绿地与步道"],
+      "env_en": ["the stepped Lujiazui skyline", "the Huangpu River and bridges", "riverside green space and promenades"],
+      "materials_zh": ["银灰钢结构与球形体块", "蓝玻璃幕墙", "夜景冷光与暖窗"],
+      "materials_en": ["silver steel structure and spherical volumes", "blue glass curtain walls", "cool night lighting and warm windows"],
+      "anchors_zh": ["江面游船与滨江行人", "桥梁车辆"],
+      "anchors_en": ["tour boats on the river and walkers along the bank", "vehicles on the bridge"],
+      "pitfalls": ["剪影是识别点，别用古典纹样包装", "球体与塔身比例要写清，否则像普通塔"]
+    },
+    {
+      "id": "canton-tower",
+      "name_zh": "广州塔",
+      "name_en": "Canton Tower, Guangzhou",
+      "city": "广州",
+      "category": "现代地标",
+      "hero_zh": "广州塔纤细扭转的塔身",
+      "hero_en": "the slender twisting body of the Canton Tower",
+      "layout": "skyline",
+      "palette": "modern",
+      "terrain": "floating_cut",
+      "env_zh": ["珠江与沿岸桥梁", "城市天际线与绿地", "江岸步道与码头"],
+      "env_en": ["the Pearl River and its bridges", "the city skyline and green space", "riverside promenades and piers"],
+      "materials_zh": ["镂空钢结构与玻璃", "冷暖渐变夜景灯光", "江面反光"],
+      "materials_en": ["open lattice steel and glass", "gradient cool-to-warm night lighting", "reflections on the river"],
+      "anchors_zh": ["珠江夜游船与行人", "码头渡轮"],
+      "anchors_en": ["night cruise boats and walkers", "ferries at the pier"],
+      "pitfalls": ["扭腰曲线必须写，直筒会被画成普通电视塔", "灯光是气氛不是主体，别堆光柱"]
+    },
+    {
+      "id": "lijiang",
+      "name_zh": "丽江古城",
+      "name_en": "Old Town of Lijiang",
+      "city": "丽江",
+      "category": "民族水乡",
+      "hero_zh": "丽江古城四方街与水系",
+      "hero_en": "the Old Town of Lijiang with its central square and water channels",
+      "layout": "watertown",
+      "palette": "timber",
+      "terrain": "floating_cut",
+      "env_zh": ["小桥连接两岸民居", "石板街沿河铺开", "木府院落与远处雪山"],
+      "env_en": ["small bridges linking houses on both banks", "stone-paved streets running along the water", "the Mu Residence courtyards and distant snow mountains"],
+      "materials_zh": ["原木民居与青瓦", "红灯笼与石桥", "流水与青苔石阶"],
+      "materials_en": ["timber houses and grey tiles", "red lanterns and stone bridges", "flowing water and mossy steps"],
+      "anchors_zh": ["桥上游客与背篓", "河边洗手台"],
+      "anchors_en": ["visitors on bridges with woven baskets", "waterside washing terraces"],
+      "pitfalls": ["水—桥—街的拓扑关系优先，别画成一排房子", "不写具体民族服饰纹样，避免误用"]
+    },
+    {
+      "id": "gulangyu",
+      "name_zh": "鼓浪屿",
+      "name_en": "Gulangyu Island, Xiamen",
+      "city": "厦门",
+      "category": "海岛建筑",
+      "hero_zh": "鼓浪屿日光岩与红顶别墅群",
+      "hero_en": "Sunlight Rock on Gulangyu with its red-roofed villas",
+      "layout": "landscape",
+      "palette": "coastal",
+      "terrain": "floating_cut",
+      "env_zh": ["海岸线与礁石", "红顶别墅错落于绿荫中", "榕树与盘山步道"],
+      "env_en": ["a coastline and reefs", "red-roofed villas scattered among greenery", "banyan trees and winding paths"],
+      "materials_zh": ["红砖与花岗岩", "翠绿榕树与藤蔓", "海蓝与细浪"],
+      "materials_en": ["red brick and granite", "green banyans and vines", "sea blue and fine surf"],
+      "anchors_zh": ["渡船与码头行人", "礁石上海鸟"],
+      "anchors_en": ["a ferry and people at the pier", "seabirds on the rocks"],
+      "pitfalls": ["岛的轮廓要写清，否则像普通街区", "别墅不复制具体名宅立面"]
+    }
+  ],
+  "series_recipes": [
+    {
+      "id": "heritage_four",
+      "zh": "中国名胜四联",
+      "desc": "故宫 / 西湖 / 黄鹤楼 / 苏州园林——文章里的四景，风格统一、可拼九宫格",
+      "landmarks": ["forbidden-city", "west-lake", "yellow-crane", "suzhou-garden"]
+    },
+    {
+      "id": "four_seasons",
+      "zh": "四季名胜",
+      "desc": "同一地标四时：春花、夏绿、秋叶、冬雪；锁载体母题，只换光线与情绪",
+      "landmarks": ["suzhou-garden"],
+      "lights": ["hazeglow", "overcast", "goldendusk", "moonlight"],
+      "moods": ["romantic", "healing", "nostalgic", "lonely"]
+    },
+    {
+      "id": "city_walk",
+      "zh": "城市巡礼",
+      "desc": "同城多地标串成一套，默认按传入 city 取该城市全部地标",
+      "by_city": true
+    },
+    {
+      "id": "day_night",
+      "zh": "晨昏对照",
+      "desc": "同一地标晨、午、昏、夜四张；锁母题与材质，光线轮转",
+      "landmarks": ["west-lake"],
+      "lights": ["hazeglow", "overcast", "goldendusk", "nightbokeh"]
+    },
+    {
+      "id": "suzhou_duo",
+      "zh": "苏州双景",
+      "desc": "拙政园的水院与桃花坞的桃花巷弄——同一座城的园林与市井，风格统一可拼双联",
+      "landmarks": ["humble-administrator-garden", "taohuawu"]
+    }
+  ],
+  "negative_extra_zh": ["文字", "水印", "logo", "现代违和建筑", "塑料感", "廉价玩具质感", "错误朝代服饰", "比例失调", "人物过多拥挤", "血腥"],
+  "negative_extra_en": ["text", "watermark", "logo", "anachronistic modern buildings", "plastic look", "cheap toy texture", "wrong dynasty costumes", "broken scale", "overcrowded figures", "gore"]
+}

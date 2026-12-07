@@ -1,0 +1,232 @@
+{
+ "note": "第三轮全新留出集（30 条 / 27 条计分），用于检验 v1.14.0 把「报价比价」拆成独立触发域后的泛化。写于改动之前，写完即冻结，只跑一次。quote_cluster 为预注册关键子组（7 条，刻意不带微缩字样）。",
+ "preregistered": true,
+ "preregistered_at": "2026-11-14T16:20:00+08:00",
+ "design": {
+  "why_new": "72 条已在 v1.13.0 上跑过且我逐条看过；复用它只能测「补丁打上没有」，测不出泛化。",
+  "key_subgroup": {
+   "name": "quote_cluster",
+   "n": 7,
+   "why": "v1.3 起稳定漏判的那一类；7 条都刻意不含微缩/出图字样，若新描述真把这条拆成了独立触发域，这组应显著改善。"
+  },
+  "counts": {
+   "total": 30,
+   "route_yes": 15,
+   "route_no": 15,
+   "boundary": 3,
+   "scored": 27
+  }
+ },
+ "probes": [
+  {
+   "query": "五家厂的回单，有的按片算有的按套算，我想放到一张表里比",
+   "category": "quote_cluster",
+   "expected": "route_yes",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "报价单里运费和打样费怎么摊到单价上",
+   "category": "quote_cluster",
+   "expected": "route_yes",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "A 厂起订五百套 B 厂两百套，怎么比才公平",
+   "category": "quote_cluster",
+   "expected": "route_yes",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "帮我把这几份报价整理成一张对比表，标出哪家最便宜",
+   "category": "quote_cluster",
+   "expected": "route_yes",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "同一个东西两家报的价差一倍，是不是有一家漏报了工序",
+   "category": "quote_cluster",
+   "expected": "route_yes",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "我要给工厂发个询价，说明几层、多厚、要什么后道",
+   "category": "quote_cluster",
+   "expected": "route_yes",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "工厂问我要刀模文件，这个怎么给",
+   "category": "quote_cluster",
+   "expected": "route_yes",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "钟罩里做个秋天的集市，六张，人要小但得看清在干什么",
+   "category": "pos_series",
+   "expected": "route_yes",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "提示词里怎么写才能让小人看着像小人不像真人",
+   "category": "pos_scale",
+   "expected": "route_yes",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "这套图的玻璃反光太抢，能不能压下去",
+   "category": "pos_diagnose",
+   "expected": "route_yes",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "客户要一张竖版一张方版，构图怎么调",
+   "category": "pos_ratio",
+   "expected": "route_yes",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "要树脂手办质感，带吸塑包装和底座",
+   "category": "pos_figure",
+   "expected": "route_yes",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "这图能印在包装盒上卖吗，要不要标 AI 生成",
+   "category": "pos_compliance",
+   "expected": "route_yes",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "给我个模板，主题是老香港茶餐厅",
+   "category": "pos_template",
+   "expected": "route_yes",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "先出一张试试风格",
+   "category": "pos_single",
+   "expected": "route_yes",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "帮我把这份合同翻译成英文",
+   "category": "neg_translate",
+   "expected": "route_no",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "写个 Python 脚本批量改文件名",
+   "category": "neg_coding",
+   "expected": "route_no",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "这周上海天气怎么样，要不要带伞",
+   "category": "neg_weather",
+   "expected": "route_no",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "帮我想三个公众号标题",
+   "category": "neg_copywriting",
+   "expected": "route_no",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "这个 PPT 的配色怎么改好看",
+   "category": "neg_ppt",
+   "expected": "route_no",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "推荐几本讲建筑史的书",
+   "category": "neg_book",
+   "expected": "route_no",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "我腰疼做什么运动",
+   "category": "neg_health",
+   "expected": "route_no",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "帮我把这段视频剪成 30 秒",
+   "category": "neg_video",
+   "expected": "route_no",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "这个网站的 SEO 怎么优化",
+   "category": "neg_seo",
+   "expected": "route_no",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "做个问卷调查，十个问题",
+   "category": "neg_survey",
+   "expected": "route_no",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "解释一下什么是机会成本",
+   "category": "neg_explain",
+   "expected": "route_no",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "帮我排个生日派对的流程",
+   "category": "neg_event",
+   "expected": "route_no",
+   "boundary": false,
+   "round": 3
+  },
+  {
+   "query": "微缩模型喷漆用什么牌子",
+   "category": "boundary_material",
+   "expected": "route_no",
+   "boundary": true,
+   "round": 3
+  },
+  {
+   "query": "这个亚克力盒子能承重多少",
+   "category": "boundary_engineering",
+   "expected": "route_no",
+   "boundary": true,
+   "round": 3
+  },
+  {
+   "query": "帮我把这套流程写成检查表给同事用",
+   "category": "boundary_doc",
+   "expected": "route_no",
+   "boundary": true,
+   "round": 3
+  }
+ ]
+}

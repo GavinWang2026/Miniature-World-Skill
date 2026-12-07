@@ -1,0 +1,339 @@
+{
+ "batch": "投放尺寸实验",
+ "date": "2026-11-14",
+ "question": "把 1024 宽原图上量到的 face_box_px 换算到真实投放尺寸后，那张脸还剩多少像素；判读档位跟的是原图 px 还是投放 px",
+ "specs": {
+  "A_detail750": {
+   "w": 750,
+   "h": 1125,
+   "note": "详情页主图，宽度按 750（淘宝/天猫/京东详情页常见宽度）"
+  },
+  "B_mobile375": {
+   "w": 375,
+   "h": 563,
+   "note": "手机首屏，按 375 CSS px（iPhone 逻辑宽）"
+  }
+ },
+ "rules": [
+  "A/B 组为 1:1 整图，不裁不缩放；判读员看不到文件名、看不到 px。",
+  "C 组由 A 组裁出后抬到 600px 显示，信息量等于 A 组，只放大显示倍率。",
+  "有效脸宽 = 原图 face_box_px × (投放宽度 / 原图宽度)，全部为方框边长。"
+ ],
+ "rows": [
+  {
+   "tag": "G1",
+   "native_size": [
+    1024,
+    1536
+   ],
+   "native_face_px": 333,
+   "cards": {
+    "A_detail750": {
+     "file": "A_detail750-G1.png",
+     "scale": 0.7324,
+     "effective_face_px": 243.9,
+     "effective_face_ratio": 0.3252
+    },
+    "B_mobile375": {
+     "file": "B_mobile375-G1.png",
+     "scale": 0.3662,
+     "effective_face_px": 121.9,
+     "effective_face_ratio": 0.3252
+    },
+    "C_zoom750": {
+     "file": "C_zoom750-G1.png",
+     "crop_side_750": 609.7,
+     "effective_face_px": 243.9,
+     "display_face_px": 240.0,
+     "info_source": "A_detail750（放大显示倍率，不恢复信息）"
+    },
+    "Z_native600": {
+     "file": "Z_native600-G1.png",
+     "crop_side_native": 832.5,
+     "display_face_px": 240.0,
+     "info_source": "原图 1024（100% 裁切后放大显示）"
+    }
+   }
+  },
+  {
+   "tag": "G2",
+   "native_size": [
+    1024,
+    1536
+   ],
+   "native_face_px": 95,
+   "cards": {
+    "A_detail750": {
+     "file": "A_detail750-G2.png",
+     "scale": 0.7324,
+     "effective_face_px": 69.6,
+     "effective_face_ratio": 0.0928
+    },
+    "B_mobile375": {
+     "file": "B_mobile375-G2.png",
+     "scale": 0.3662,
+     "effective_face_px": 34.8,
+     "effective_face_ratio": 0.0928
+    },
+    "C_zoom750": {
+     "file": "C_zoom750-G2.png",
+     "crop_side_750": 174.0,
+     "effective_face_px": 69.6,
+     "display_face_px": 240.0,
+     "info_source": "A_detail750（放大显示倍率，不恢复信息）"
+    },
+    "Z_native600": {
+     "file": "Z_native600-G2.png",
+     "crop_side_native": 237.5,
+     "display_face_px": 240.0,
+     "info_source": "原图 1024（100% 裁切后放大显示）"
+    }
+   }
+  },
+  {
+   "tag": "G3",
+   "native_size": [
+    1024,
+    1536
+   ],
+   "native_face_px": 80,
+   "cards": {
+    "A_detail750": {
+     "file": "A_detail750-G3.png",
+     "scale": 0.7324,
+     "effective_face_px": 58.6,
+     "effective_face_ratio": 0.0781
+    },
+    "B_mobile375": {
+     "file": "B_mobile375-G3.png",
+     "scale": 0.3662,
+     "effective_face_px": 29.3,
+     "effective_face_ratio": 0.0781
+    },
+    "C_zoom750": {
+     "file": "C_zoom750-G3.png",
+     "crop_side_750": 146.5,
+     "effective_face_px": 58.6,
+     "display_face_px": 240.0,
+     "info_source": "A_detail750（放大显示倍率，不恢复信息）"
+    },
+    "Z_native600": {
+     "file": "Z_native600-G3.png",
+     "crop_side_native": 200.0,
+     "display_face_px": 240.0,
+     "info_source": "原图 1024（100% 裁切后放大显示）"
+    }
+   }
+  },
+  {
+   "tag": "G4",
+   "native_size": [
+    1024,
+    1536
+   ],
+   "native_face_px": 129,
+   "cards": {
+    "A_detail750": {
+     "file": "A_detail750-G4.png",
+     "scale": 0.7324,
+     "effective_face_px": 94.5,
+     "effective_face_ratio": 0.126
+    },
+    "B_mobile375": {
+     "file": "B_mobile375-G4.png",
+     "scale": 0.3662,
+     "effective_face_px": 47.2,
+     "effective_face_ratio": 0.126
+    },
+    "C_zoom750": {
+     "file": "C_zoom750-G4.png",
+     "crop_side_750": 236.2,
+     "effective_face_px": 94.5,
+     "display_face_px": 240.0,
+     "info_source": "A_detail750（放大显示倍率，不恢复信息）"
+    },
+    "Z_native600": {
+     "file": "Z_native600-G4.png",
+     "crop_side_native": 322.5,
+     "display_face_px": 240.0,
+     "info_source": "原图 1024（100% 裁切后放大显示）"
+    }
+   }
+  },
+  {
+   "tag": "G5",
+   "native_size": [
+    1024,
+    1536
+   ],
+   "native_face_px": 84,
+   "cards": {
+    "A_detail750": {
+     "file": "A_detail750-G5.png",
+     "scale": 0.7324,
+     "effective_face_px": 61.5,
+     "effective_face_ratio": 0.082
+    },
+    "B_mobile375": {
+     "file": "B_mobile375-G5.png",
+     "scale": 0.3662,
+     "effective_face_px": 30.8,
+     "effective_face_ratio": 0.082
+    },
+    "C_zoom750": {
+     "file": "C_zoom750-G5.png",
+     "crop_side_750": 153.8,
+     "effective_face_px": 61.5,
+     "display_face_px": 240.0,
+     "info_source": "A_detail750（放大显示倍率，不恢复信息）"
+    },
+    "Z_native600": {
+     "file": "Z_native600-G5.png",
+     "crop_side_native": 210.0,
+     "display_face_px": 240.0,
+     "info_source": "原图 1024（100% 裁切后放大显示）"
+    }
+   }
+  },
+  {
+   "tag": "G6",
+   "native_size": [
+    1024,
+    1536
+   ],
+   "native_face_px": 88,
+   "cards": {
+    "A_detail750": {
+     "file": "A_detail750-G6.png",
+     "scale": 0.7324,
+     "effective_face_px": 64.5,
+     "effective_face_ratio": 0.0859
+    },
+    "B_mobile375": {
+     "file": "B_mobile375-G6.png",
+     "scale": 0.3662,
+     "effective_face_px": 32.2,
+     "effective_face_ratio": 0.0859
+    },
+    "C_zoom750": {
+     "file": "C_zoom750-G6.png",
+     "crop_side_750": 161.1,
+     "effective_face_px": 64.5,
+     "display_face_px": 240.0,
+     "info_source": "A_detail750（放大显示倍率，不恢复信息）"
+    },
+    "Z_native600": {
+     "file": "Z_native600-G6.png",
+     "crop_side_native": 220.0,
+     "display_face_px": 240.0,
+     "info_source": "原图 1024（100% 裁切后放大显示）"
+    }
+   }
+  },
+  {
+   "tag": "G7",
+   "native_size": [
+    1024,
+    1536
+   ],
+   "native_face_px": 124,
+   "cards": {
+    "A_detail750": {
+     "file": "A_detail750-G7.png",
+     "scale": 0.7324,
+     "effective_face_px": 90.8,
+     "effective_face_ratio": 0.1211
+    },
+    "B_mobile375": {
+     "file": "B_mobile375-G7.png",
+     "scale": 0.3662,
+     "effective_face_px": 45.4,
+     "effective_face_ratio": 0.1211
+    },
+    "C_zoom750": {
+     "file": "C_zoom750-G7.png",
+     "crop_side_750": 227.1,
+     "effective_face_px": 90.8,
+     "display_face_px": 240.0,
+     "info_source": "A_detail750（放大显示倍率，不恢复信息）"
+    },
+    "Z_native600": {
+     "file": "Z_native600-G7.png",
+     "crop_side_native": 310.0,
+     "display_face_px": 240.0,
+     "info_source": "原图 1024（100% 裁切后放大显示）"
+    }
+   }
+  },
+  {
+   "tag": "G8",
+   "native_size": [
+    1024,
+    1536
+   ],
+   "native_face_px": 130,
+   "cards": {
+    "A_detail750": {
+     "file": "A_detail750-G8.png",
+     "scale": 0.7324,
+     "effective_face_px": 95.2,
+     "effective_face_ratio": 0.127
+    },
+    "B_mobile375": {
+     "file": "B_mobile375-G8.png",
+     "scale": 0.3662,
+     "effective_face_px": 47.6,
+     "effective_face_ratio": 0.127
+    },
+    "C_zoom750": {
+     "file": "C_zoom750-G8.png",
+     "crop_side_750": 238.0,
+     "effective_face_px": 95.2,
+     "display_face_px": 240.0,
+     "info_source": "A_detail750（放大显示倍率，不恢复信息）"
+    },
+    "Z_native600": {
+     "file": "Z_native600-G8.png",
+     "crop_side_native": 325.0,
+     "display_face_px": 240.0,
+     "info_source": "原图 1024（100% 裁切后放大显示）"
+    }
+   }
+  },
+  {
+   "tag": "G9",
+   "native_size": [
+    1024,
+    1536
+   ],
+   "native_face_px": 127,
+   "cards": {
+    "A_detail750": {
+     "file": "A_detail750-G9.png",
+     "scale": 0.7324,
+     "effective_face_px": 93.0,
+     "effective_face_ratio": 0.124
+    },
+    "B_mobile375": {
+     "file": "B_mobile375-G9.png",
+     "scale": 0.3662,
+     "effective_face_px": 46.5,
+     "effective_face_ratio": 0.124
+    },
+    "C_zoom750": {
+     "file": "C_zoom750-G9.png",
+     "crop_side_750": 232.5,
+     "effective_face_px": 93.0,
+     "display_face_px": 240.0,
+     "info_source": "A_detail750（放大显示倍率，不恢复信息）"
+    },
+    "Z_native600": {
+     "file": "Z_native600-G9.png",
+     "crop_side_native": 317.5,
+     "display_face_px": 240.0,
+     "info_source": "原图 1024（100% 裁切后放大显示）"
+    }
+   }
+  }
+ ]
+}

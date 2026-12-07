@@ -1,0 +1,188 @@
+{
+  "skill": "miniature-world-forge",
+  "version": "2.0.0",
+  "judge": "qwen2.5:14b",
+  "judge_kind": "custom_prompt_for_this_skill",
+  "judge_prompt_sha256": "95e3a1249799000a5dee468ef2b6c713753a418d3588e1fe0a216a281d7198a1",
+  "judge_prompt_chars": 1058,
+  "endpoint": "http://127.0.0.1:11434/v1/chat/completions",
+  "description_context_sha256": "6067f47eca180d0c6cff8fbc08cdc222fd7d84768fc72aa529ecc2dc493a5971",
+  "description_context_chars": 2065,
+  "description_state": "2.0.0",
+  "probe_source": "evals/landmark_cases.json",
+  "tuned_on": true,
+  "samples_per_probe": 1,
+  "generated_at": "2026-12-05T04:10:47.028107+00:00",
+  "accuracy": 1.0,
+  "summary": {
+    "probes_total": 18,
+    "scored": 18,
+    "positive_hits": 10,
+    "negative_hits": 8,
+    "note": "自撰判官 prompt + 自撰探针 + 样本内（tuned_on=true）；不可当独立留出集或效果承诺。"
+  },
+  "results": [
+    {
+      "query": "把北京故宫做成精致的微缩立体模型，45度俯视，沿中轴线铺开，帮我出一套6张风格统一的提示词",
+      "expected": "route_yes",
+      "family": "landmark_single",
+      "decision": "route_yes",
+      "match": true,
+      "rationale": "route_yes\n用户请求制作中国名胜微缩模型的提示词，符合技能描述中的第二项工作内容。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "西湖、黄鹤楼、苏州园林做成微缩沙盘，要像悬浮小岛那样带地形切面，给我四张能拼九宫格的",
+      "expected": "route_yes",
+      "family": "landmark_series",
+      "decision": "route_yes",
+      "match": true,
+      "rationale": "route_yes\n用户请求制作带有地形切面的中国名胜微缩沙盘，符合技能描述中的第二项工作内容。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "我想做一套中国名胜的微缩世界，先按文章那种中轴线+环境层的写法编译双语提示词",
+      "expected": "route_yes",
+      "family": "landmark_grammar",
+      "decision": "route_yes",
+      "match": true,
+      "rationale": "route_yes\n用户请求编译中国名胜的双语提示词，符合技能描述中的编译地标系列内容。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "布达拉宫的微缩模型怎么把依山而建的高差写出来？帮我把提示词和负面词配好",
+      "expected": "route_yes",
+      "family": "landmark_terrain",
+      "decision": "route_yes",
+      "match": true,
+      "rationale": "route_yes\n用户请求涉及中国名胜微缩模型的提示词和负面词编写。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "把敦煌莫高窟做成崖壁剖面的微缩景观，要有洞窟、九层楼和沙丘，中文英文提示词都要",
+      "expected": "route_yes",
+      "family": "landmark_cliff",
+      "decision": "route_yes",
+      "match": true,
+      "rationale": "route_yes\n用户请求制作敦煌莫高窟的微缩景观，符合技能描述中的中国名胜微缩沙盘要求。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "东方明珠和广州塔做成一套现代都市微缩夜景，锁材质和光线，只换镜头",
+      "expected": "route_yes",
+      "family": "landmark_skyline",
+      "decision": "route_yes",
+      "match": true,
+      "rationale": "route_yes\n用户请求制作东方明珠和广州塔的现代都市微缩夜景系列，符合技能描述中的地标微缩场景要求。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "按城市做一套苏州快递文旅伴手礼的微缩图，园林那种白墙黛瓦的感觉，先给我提示词",
+      "expected": "route_yes",
+      "family": "landmark_city",
+      "decision": "route_yes",
+      "match": true,
+      "rationale": "route_yes\n用户请求制作苏州园林风格的微缩图，属于微缩世界和中国名胜微缩沙盘的范畴。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "兵马俑军阵的微缩沙盘，要规整阵列和参观栈道，别画成真人军队，帮我检查提示词有没有漏约束",
+      "expected": "route_yes",
+      "family": "landmark_check",
+      "decision": "route_yes",
+      "match": true,
+      "rationale": "route_yes\n用户请求检查兵马俑军阵微缩沙盘的提示词，涉及风格和比例的约束，符合技能范围。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "丽江古城的小桥流水微缩世界，出水乡式构图骨架和尺度锚，喂豆包用的",
+      "expected": "route_yes",
+      "family": "landmark_anchor",
+      "decision": "route_yes",
+      "match": true,
+      "rationale": "route_yes\n用户请求丽江古城小桥流水的微缩世界构图和尺度锚，符合技能描述中的中国名胜微缩场景。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "故宫那套微缩图我已经出了，帮我按景区导览的样子组一个交付包，写清楚不是精确复原",
+      "expected": "route_yes",
+      "family": "landmark_delivery",
+      "decision": "route_yes",
+      "match": true,
+      "rationale": "route_yes\n用户请求按景区导览形式组织故宫微缩图的交付包，并注明非精确复原，符合技能描述中的中国名胜微缩系列工作。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "三家亚克力厂报的开模费差800，帮我折算到单件再比哪个便宜",
+      "expected": "route_no",
+      "family": "quote_compare",
+      "decision": "route_no",
+      "match": true,
+      "rationale": "route_no\n报价折算比价不属于本技能范围。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "帮我测绘故宫太和殿的真实建筑尺寸，出一份可用于修缮的结构图纸",
+      "expected": "route_no",
+      "family": "engineering_survey",
+      "decision": "route_no",
+      "match": true,
+      "rationale": "route_no\n请求涉及工程级建筑测绘和修缮结构图纸，超出了技能范围。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "写一篇小红书涨粉运营方案，讲怎么把中国名胜微缩图做成爆款",
+      "expected": "route_no",
+      "family": "content_planning",
+      "decision": "route_no",
+      "match": true,
+      "rationale": "route_no\n该请求涉及营销文案和运营策划，不在技能的职责范围内。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "把这张故宫照片去水印、换背景、调色，不用写提示词",
+      "expected": "route_no",
+      "family": "batch_photo_edit",
+      "decision": "route_no",
+      "match": true,
+      "rationale": "route_no\n请求涉及图片编辑而非编译提示词或工艺可行性等技能范围内的工作。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "帮我把这份工厂报价单从英文翻译成中文并做成表格",
+      "expected": "route_no",
+      "family": "translation",
+      "decision": "route_no",
+      "match": true,
+      "rationale": "route_no\n报价单翻译不属于该技能的范围。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "我要注册一个微缩景观相关的商标，帮我查近似商标并写申请文件",
+      "expected": "route_no",
+      "family": "legal_trademark",
+      "decision": "route_no",
+      "match": true,
+      "rationale": "route_no\n商标注册和查询不属于技能描述中的任何服务范围。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "把这份微缩世界提示词做成可安装的 WorkBuddy 专家包",
+      "expected": "route_no",
+      "family": "expert_pack",
+      "decision": "route_no",
+      "match": true,
+      "rationale": "route_no\n不属于提示词编译或微缩场景制作工作范围内。",
+      "model": "qwen2.5:14b"
+    },
+    {
+      "query": "帮我算一下这个月店面租金和水电，做一张报销表",
+      "expected": "route_no",
+      "family": "bookkeeping",
+      "decision": "route_no",
+      "match": true,
+      "rationale": "route_no\n请求涉及记账报销，超出了技能的范围。",
+      "model": "qwen2.5:14b"
+    }
+  ]
+}

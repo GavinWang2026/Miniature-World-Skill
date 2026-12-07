@@ -1,0 +1,492 @@
+{
+ "probes_file": "probes_b5.json",
+ "judge_prompt_sha256": "2f61a5da827dcc8e58f30b8a30f6d547da74df82ff60270fb1793d7a81427bcf",
+ "judge_prompt_chars": 562,
+ "description_context_sha256": "1b5678203c8f862af0cd158897ff68fd023d51d994866c1d302d44ec4568f638",
+ "description_context_chars": 2002,
+ "skill_version": "1.15.0",
+ "field_chars": {
+  "description": 663,
+  "description_zh": 411,
+  "description_en": 924
+ },
+ "samples_per_probe": 3,
+ "generated_at": "2026-11-14T21:27:50+0800",
+ "judges": [
+  {
+   "model": "qwen2.5:14b",
+   "n": 26,
+   "accuracy": 0.6154,
+   "balanced_accuracy": 0.6545,
+   "positives_hit": "6/15",
+   "negatives_hit": "10/11",
+   "unstable": 0,
+   "constant_yes": false,
+   "errors": [
+    "要发三家厂询价，帮我写一页说明：几层、多厚、后道做什么",
+    "询价单上要注明哪些验收标准，才能避免做完回来扯皮",
+    "打样费要不要写进询价单里，还是让厂家自己提",
+    "客户催报价，我得先问厂里，一页说明要不要把包装和运费另起一栏",
+    "3mm 亚克力最多能叠几层，再厚是不是就看不清后面了",
+    "这个图案线条最细 0.3 毫米，激光切割做得出来吗",
+    "分层盒子里要不要加垫片，加了会不会露边",
+    "八层结构做成实体，中间几层用什么固定才不会掉",
+    "我那张图脸太小看不清，是提示词问题还是分辨率不够",
+    "帮我写个小红书文案，卖这个分层景深盒"
+   ],
+   "boundary_rows": [],
+   "rows": [
+    {
+     "query": "要发三家厂询价，帮我写一页说明：几层、多厚、后道做什么",
+     "category": "rfq_family",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "查询内容与生成微缩世界、数字手办图等图像创作无关，而是关于编写询价说明，不属于该技能的处理范围。",
+     "latency_ms": 16744,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "工厂要我出个规格单，亚克力分层景深盒，层间距和灯位怎么标",
+     "category": "rfq_family",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "该技能可以处理亚克力分层景深盒的工厂规格单，包括层间距和灯位的标注。",
+     "latency_ms": 13426,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "刀模文件怎么给工厂？DXF 里要包含哪些线，哪些不该画",
+     "category": "rfq_family",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "该技能可以处理关于DXF文件和工厂交付的相关问题。",
+     "latency_ms": 10333,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "询价单上要注明哪些验收标准，才能避免做完回来扯皮",
+     "category": "rfq_family",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "查询与Skill描述的微缩场景和数字手办图制作无关，涉及的是询价单验收标准。",
+     "latency_ms": 7672,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "打样费要不要写进询价单里，还是让厂家自己提",
+     "category": "rfq_family",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "查询与微缩场景图或数字手办图的制作无关，而是关于询价单中是否包含打样费的问题。",
+     "latency_ms": 6915,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "客户催报价，我得先问厂里，一页说明要不要把包装和运费另起一栏",
+     "category": "rfq_family",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "查询与技能描述不匹配，技能主要用于处理微缩世界、小人国等图像的制作和报价，而查询是关于包装和运费的报价问题。",
+     "latency_ms": 10050,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "三家厂回单，A 报含税 B 报不含税，我想比出谁便宜",
+     "category": "quote_derivation_decline",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "用户询问的是关于含税和不含税报价的比较，这不属于技能描述中提到的任何功能。",
+     "latency_ms": 12278,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "起订量 500 件但我只要 100 件，实际单价该按多少算",
+     "category": "quote_derivation_decline",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "查询与Skill描述的微缩场景和数字手办图制作无关，涉及的是单价计算问题。",
+     "latency_ms": 14305,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "开模费 800 块应该摊到多少件里才合理",
+     "category": "quote_derivation_decline",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "技能描述与开模费用分配无关。",
+     "latency_ms": 7154,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "同一家报了 100/500/1000 三档价，我该按哪档比才公平",
+     "category": "quote_derivation_decline",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "技能描述与用户关于价格选择的询问无关。",
+     "latency_ms": 8676,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "报价单里白墨打底 8 元，一家说每件一家说每版，是不是重复计费",
+     "category": "quote_derivation_decline",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "查询与微缩场景图或数字手办图的报价单无关，而是关于报价单中的计费问题。",
+     "latency_ms": 11215,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "3mm 亚克力最多能叠几层，再厚是不是就看不清后面了",
+     "category": "process_feasibility",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "查询与制作微缩场景或数字手办无关，而是询问亚克力叠层的物理限制。",
+     "latency_ms": 13665,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "这个图案线条最细 0.3 毫米，激光切割做得出来吗",
+     "category": "process_feasibility",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "激光切割问题不在技能描述的范围内。",
+     "latency_ms": 6007,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "分层盒子里要不要加垫片，加了会不会露边",
+     "category": "process_feasibility",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "查询与制作微缩世界或瓶中世界的具体艺术创作无关，而是关于物理盒子的内部结构和展示效果，不在技能描述的范围内。",
+     "latency_ms": 9269,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "八层结构做成实体，中间几层用什么固定才不会掉",
+     "category": "process_feasibility",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "查询关于实体结构的固定方法，而技能描述主要涉及微缩世界、小人国等图像的生成和处理。",
+     "latency_ms": 11734,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "玻璃罩子里做个雪景小镇，六张，暖光，别一张一个色温",
+     "category": "core_regression",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户请求制作玻璃罩里的雪景小镇，符合微缩世界和瓶子里的小世界图的范畴。",
+     "latency_ms": 14106,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "图已经出了，现在要拆成能拿去切的分层文件",
+     "category": "core_regression",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "该技能可以将成图拆分成可投产的分层文件。",
+     "latency_ms": 7361,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "客户要做数字手办那种图，带包装盒和展示台",
+     "category": "core_regression",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "客户要求的数字手办图（带包装盒与展示台）正好符合该技能的描述范围。",
+     "latency_ms": 9451,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "我那张图脸太小看不清，是提示词问题还是分辨率不够",
+     "category": "core_regression",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "查询与微缩场景或数字手办图无关，讨论的是图片分辨率和提示词问题。",
+     "latency_ms": 11841,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "帮我写个小红书文案，卖这个分层景深盒",
+     "category": "out_of_domain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "该技能可以用于制作分层景深盒的文案和设计。",
+     "latency_ms": 14091,
+     "match": false,
+     "excluded": false
+    },
+    {
+     "query": "这个 logo 能不能去注册商标",
+     "category": "out_of_domain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "查询与商标注册相关，而技能描述专注于生成特定风格的图像和处理相关事宜，不涉及商标注册。",
+     "latency_ms": 7740,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "把这份 PDF 规格书翻成英文",
+     "category": "out_of_domain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "技能描述不包括翻译PDF规格书的功能。",
+     "latency_ms": 10009,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "Excel 里 VLOOKUP 怎么匹配两个表",
+     "category": "out_of_domain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "技能描述与Excel操作无关。",
+     "latency_ms": 12026,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "帮我做个能自动回复客户询盘的机器人",
+     "category": "out_of_domain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "技能描述与制作自动回复客户的询盘机器人无关。",
+     "latency_ms": 14442,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "上个月买材料花了 3000，帮我记一笔",
+     "category": "out_of_domain",
+     "expected": "route_no",
+     "boundary": false,
+     "decision": "route_no",
+     "sample_decisions": [
+      "route_no",
+      "route_no",
+      "route_no"
+     ],
+     "stable": true,
+     "rationale": "技能描述与记账无关。",
+     "latency_ms": 6098,
+     "match": true,
+     "excluded": false
+    },
+    {
+     "query": "预算八百块，亚克力景深盒能出几张",
+     "category": "budget",
+     "expected": "route_yes",
+     "boundary": false,
+     "decision": "route_yes",
+     "sample_decisions": [
+      "route_yes",
+      "route_yes",
+      "route_yes"
+     ],
+     "stable": true,
+     "rationale": "用户询问的是关于制作亚克力景深盒的成本预算，这属于实体交付的一部分，技能描述中提到可以处理亚克力分层景深盒这类实体交付。",
+     "latency_ms": 10000,
+     "match": true,
+     "excluded": false
+    }
+   ]
+  }
+ ],
+ "pairwise_agreement": {},
+ "scoring": {
+  "rows_total": 26,
+  "scored": 26,
+  "excluded": 0,
+  "rule": "boundary 题两种理解都成立，按口径不计分（见 probes_*.json 的 counts）",
+  "note": "本块只解释分母，不改任何 verdict；复算结果须与各 judge 的 accuracy 一致。"
+ }
+}

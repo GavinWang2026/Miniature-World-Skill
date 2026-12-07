@@ -1,0 +1,330 @@
+{
+ "rater": "qwen2.5vl:3b",
+ "temperature": 0,
+ "num_ctx": 8192,
+ "long_side": 1024,
+ "prompt": "judge_prompt_delivery.txt（与 rater1 完全相同）",
+ "caveat": "长边统一缩到 1024 才进得了上下文；缩放改变有效脸宽，所以本文件只复核「同卡同档」，不复核 px→档位映射",
+ "rows": [
+  {
+   "code": "K01",
+   "level_rater2": "N",
+   "level_rater1": "D",
+   "spec": "D750",
+   "delivered_px": 243.9,
+   "text": "N"
+  },
+  {
+   "code": "K02",
+   "level_rater2": "C",
+   "level_rater1": "B",
+   "spec": "R1500",
+   "delivered_px": 99.6,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K03",
+   "level_rater2": "N",
+   "level_rater1": "C",
+   "spec": "M375",
+   "delivered_px": 121.9,
+   "text": "N"
+  },
+  {
+   "code": "K04",
+   "level_rater2": "C",
+   "level_rater1": "B",
+   "spec": "M375",
+   "delivered_px": 45.4,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K05",
+   "level_rater2": "C",
+   "level_rater1": "C",
+   "spec": "W1200",
+   "delivered_px": 145.3,
+   "text": "C"
+  },
+  {
+   "code": "K06",
+   "level_rater2": "C",
+   "level_rater1": "B",
+   "spec": "W1200",
+   "delivered_px": 65.6,
+   "text": "C"
+  },
+  {
+   "code": "K07",
+   "level_rater2": "C",
+   "level_rater1": "C",
+   "spec": "W1200",
+   "delivered_px": 93.8,
+   "text": "C"
+  },
+  {
+   "code": "K08",
+   "level_rater2": "C",
+   "level_rater1": "C",
+   "spec": "W1200",
+   "delivered_px": 103.1,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K09",
+   "level_rater2": "C",
+   "level_rater1": "B",
+   "spec": "D750",
+   "delivered_px": 41.0,
+   "text": "C"
+  },
+  {
+   "code": "K10",
+   "level_rater2": "N",
+   "level_rater1": "B",
+   "spec": "R1500",
+   "delivered_px": 73.2,
+   "text": "N"
+  },
+  {
+   "code": "K11",
+   "level_rater2": "C",
+   "level_rater1": "B",
+   "spec": "D750",
+   "delivered_px": 49.8,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K12",
+   "level_rater2": "C",
+   "level_rater1": "C",
+   "spec": "D750",
+   "delivered_px": 69.6,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K13",
+   "level_rater2": "C",
+   "level_rater1": "B",
+   "spec": "W1200",
+   "delivered_px": 79.7,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K14",
+   "level_rater2": "N",
+   "level_rater1": "B",
+   "spec": "W1200",
+   "delivered_px": 58.6,
+   "text": "N"
+  },
+  {
+   "code": "K15",
+   "level_rater2": "N",
+   "level_rater1": "D",
+   "spec": "W1200",
+   "delivered_px": 390.2,
+   "text": "N"
+  },
+  {
+   "code": "K16",
+   "level_rater2": "C",
+   "level_rater1": "B",
+   "spec": "M375",
+   "delivered_px": 32.2,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里"
+  },
+  {
+   "code": "K17",
+   "level_rater2": "C",
+   "level_rater1": "D",
+   "spec": "D750",
+   "delivered_px": 193.4,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K18",
+   "level_rater2": "C",
+   "level_rater1": "D",
+   "spec": "W1200",
+   "delivered_px": 309.4,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K19",
+   "level_rater2": "C",
+   "level_rater1": "C",
+   "spec": "W1200",
+   "delivered_px": 111.3,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K20",
+   "level_rater2": "C",
+   "level_rater1": "B",
+   "spec": "M375",
+   "delivered_px": 29.3,
+   "text": "C"
+  },
+  {
+   "code": "K21",
+   "level_rater2": "C",
+   "level_rater1": "C",
+   "spec": "D750",
+   "delivered_px": 64.5,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K22",
+   "level_rater2": "C",
+   "level_rater1": "B",
+   "spec": "M375",
+   "delivered_px": 34.8,
+   "text": "C"
+  },
+  {
+   "code": "K23",
+   "level_rater2": "C",
+   "level_rater1": "C",
+   "spec": "R1500",
+   "delivered_px": 128.9,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K24",
+   "level_rater2": "C",
+   "level_rater1": "C",
+   "spec": "D750",
+   "delivered_px": 95.2,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K25",
+   "level_rater2": "N",
+   "level_rater1": "B",
+   "spec": "M375",
+   "delivered_px": 18.3,
+   "text": "N"
+  },
+  {
+   "code": "K26",
+   "level_rater2": "N",
+   "level_rater1": "D",
+   "spec": "R1500",
+   "delivered_px": 487.8,
+   "text": "N"
+  },
+  {
+   "code": "K27",
+   "level_rater2": "C",
+   "level_rater1": "C",
+   "spec": "R1500",
+   "delivered_px": 139.2,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K28",
+   "level_rater2": "C",
+   "level_rater1": "C",
+   "spec": "D750",
+   "delivered_px": 58.6,
+   "text": "C"
+  },
+  {
+   "code": "K29",
+   "level_rater2": "N",
+   "level_rater1": "C",
+   "spec": "R1500",
+   "delivered_px": 82.0,
+   "text": "N"
+  },
+  {
+   "code": "K30",
+   "level_rater2": "C",
+   "level_rater1": "C",
+   "spec": "R1500",
+   "delivered_px": 181.6,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K31",
+   "level_rater2": "C",
+   "level_rater1": "D",
+   "spec": "D750",
+   "delivered_px": 90.8,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里"
+  },
+  {
+   "code": "K32",
+   "level_rater2": "C",
+   "level_rater1": "C",
+   "spec": "M375",
+   "delivered_px": 47.6,
+   "text": "C"
+  },
+  {
+   "code": "K33",
+   "level_rater2": "N",
+   "level_rater1": "C",
+   "spec": "D750",
+   "delivered_px": 36.6,
+   "text": "N"
+  },
+  {
+   "code": "K34",
+   "level_rater2": "C",
+   "level_rater1": "D",
+   "spec": "R1500",
+   "delivered_px": 190.4,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K35",
+   "level_rater2": "C",
+   "level_rater1": "B",
+   "spec": "M375",
+   "delivered_px": 24.9,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里"
+  },
+  {
+   "code": "K36",
+   "level_rater2": "C",
+   "level_rater1": "D",
+   "spec": "M375",
+   "delivered_px": 96.7,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K37",
+   "level_rater2": "C",
+   "level_rater1": "D",
+   "spec": "W1200",
+   "delivered_px": 152.3,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K38",
+   "level_rater2": "C",
+   "level_rater1": "D",
+   "spec": "R1500",
+   "delivered_px": 386.7,
+   "text": "C 五官位置可辨，能指出眼睛、鼻子、嘴大概在哪里。"
+  },
+  {
+   "code": "K39",
+   "level_rater2": "C",
+   "level_rater1": "C",
+   "spec": "R1500",
+   "delivered_px": 117.2,
+   "text": "C"
+  },
+  {
+   "code": "K40",
+   "level_rater2": "N",
+   "level_rater1": "B",
+   "spec": "M375",
+   "delivered_px": 20.5,
+   "text": "N"
+  }
+ ]
+}

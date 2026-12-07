@@ -1,0 +1,282 @@
+{
+ "K01": {
+  "tag": "G1",
+  "spec": "D750",
+  "delivered_face_px": 243.9,
+  "native_face_px": 333,
+  "card": "D750-G1.png"
+ },
+ "K02": {
+  "tag": "crosscheck-A1",
+  "spec": "R1500",
+  "delivered_face_px": 99.6,
+  "native_face_px": 68,
+  "card": "R1500-crosscheck-A1.png"
+ },
+ "K03": {
+  "tag": "G1",
+  "spec": "M375",
+  "delivered_face_px": 121.9,
+  "native_face_px": 333,
+  "card": "M375-G1.png"
+ },
+ "K04": {
+  "tag": "G7",
+  "spec": "M375",
+  "delivered_face_px": 45.4,
+  "native_face_px": 124,
+  "card": "M375-G7.png"
+ },
+ "K05": {
+  "tag": "G7",
+  "spec": "W1200",
+  "delivered_face_px": 145.3,
+  "native_face_px": 124,
+  "card": "W1200-G7.png"
+ },
+ "K06": {
+  "tag": "rep-R04",
+  "spec": "W1200",
+  "delivered_face_px": 65.6,
+  "native_face_px": 56,
+  "card": "W1200-rep-R04.png"
+ },
+ "K07": {
+  "tag": "G3",
+  "spec": "W1200",
+  "delivered_face_px": 93.8,
+  "native_face_px": 80,
+  "card": "W1200-G3.png"
+ },
+ "K08": {
+  "tag": "G6",
+  "spec": "W1200",
+  "delivered_face_px": 103.1,
+  "native_face_px": 88,
+  "card": "W1200-G6.png"
+ },
+ "K09": {
+  "tag": "rep-R04",
+  "spec": "D750",
+  "delivered_face_px": 41.0,
+  "native_face_px": 56,
+  "card": "D750-rep-R04.png"
+ },
+ "K10": {
+  "tag": "unt-B2",
+  "spec": "R1500",
+  "delivered_face_px": 73.2,
+  "native_face_px": 50,
+  "card": "R1500-unt-B2.png"
+ },
+ "K11": {
+  "tag": "crosscheck-A1",
+  "spec": "D750",
+  "delivered_face_px": 49.8,
+  "native_face_px": 68,
+  "card": "D750-crosscheck-A1.png"
+ },
+ "K12": {
+  "tag": "G2",
+  "spec": "D750",
+  "delivered_face_px": 69.6,
+  "native_face_px": 95,
+  "card": "D750-G2.png"
+ },
+ "K13": {
+  "tag": "crosscheck-A1",
+  "spec": "W1200",
+  "delivered_face_px": 79.7,
+  "native_face_px": 68,
+  "card": "W1200-crosscheck-A1.png"
+ },
+ "K14": {
+  "tag": "unt-B2",
+  "spec": "W1200",
+  "delivered_face_px": 58.6,
+  "native_face_px": 50,
+  "card": "W1200-unt-B2.png"
+ },
+ "K15": {
+  "tag": "G1",
+  "spec": "W1200",
+  "delivered_face_px": 390.2,
+  "native_face_px": 333,
+  "card": "W1200-G1.png"
+ },
+ "K16": {
+  "tag": "G6",
+  "spec": "M375",
+  "delivered_face_px": 32.2,
+  "native_face_px": 88,
+  "card": "M375-G6.png"
+ },
+ "K17": {
+  "tag": "mid-H1",
+  "spec": "D750",
+  "delivered_face_px": 193.4,
+  "native_face_px": 264,
+  "card": "D750-mid-H1.png"
+ },
+ "K18": {
+  "tag": "mid-H1",
+  "spec": "W1200",
+  "delivered_face_px": 309.4,
+  "native_face_px": 264,
+  "card": "W1200-mid-H1.png"
+ },
+ "K19": {
+  "tag": "G2",
+  "spec": "W1200",
+  "delivered_face_px": 111.3,
+  "native_face_px": 95,
+  "card": "W1200-G2.png"
+ },
+ "K20": {
+  "tag": "G3",
+  "spec": "M375",
+  "delivered_face_px": 29.3,
+  "native_face_px": 80,
+  "card": "M375-G3.png"
+ },
+ "K21": {
+  "tag": "G6",
+  "spec": "D750",
+  "delivered_face_px": 64.5,
+  "native_face_px": 88,
+  "card": "D750-G6.png"
+ },
+ "K22": {
+  "tag": "G2",
+  "spec": "M375",
+  "delivered_face_px": 34.8,
+  "native_face_px": 95,
+  "card": "M375-G2.png"
+ },
+ "K23": {
+  "tag": "G6",
+  "spec": "R1500",
+  "delivered_face_px": 128.9,
+  "native_face_px": 88,
+  "card": "R1500-G6.png"
+ },
+ "K24": {
+  "tag": "G8",
+  "spec": "D750",
+  "delivered_face_px": 95.2,
+  "native_face_px": 130,
+  "card": "D750-G8.png"
+ },
+ "K25": {
+  "tag": "unt-B2",
+  "spec": "M375",
+  "delivered_face_px": 18.3,
+  "native_face_px": 50,
+  "card": "M375-unt-B2.png"
+ },
+ "K26": {
+  "tag": "G1",
+  "spec": "R1500",
+  "delivered_face_px": 487.8,
+  "native_face_px": 333,
+  "card": "R1500-G1.png"
+ },
+ "K27": {
+  "tag": "G2",
+  "spec": "R1500",
+  "delivered_face_px": 139.2,
+  "native_face_px": 95,
+  "card": "R1500-G2.png"
+ },
+ "K28": {
+  "tag": "G3",
+  "spec": "D750",
+  "delivered_face_px": 58.6,
+  "native_face_px": 80,
+  "card": "D750-G3.png"
+ },
+ "K29": {
+  "tag": "rep-R04",
+  "spec": "R1500",
+  "delivered_face_px": 82.0,
+  "native_face_px": 56,
+  "card": "R1500-rep-R04.png"
+ },
+ "K30": {
+  "tag": "G7",
+  "spec": "R1500",
+  "delivered_face_px": 181.6,
+  "native_face_px": 124,
+  "card": "R1500-G7.png"
+ },
+ "K31": {
+  "tag": "G7",
+  "spec": "D750",
+  "delivered_face_px": 90.8,
+  "native_face_px": 124,
+  "card": "D750-G7.png"
+ },
+ "K32": {
+  "tag": "G8",
+  "spec": "M375",
+  "delivered_face_px": 47.6,
+  "native_face_px": 130,
+  "card": "M375-G8.png"
+ },
+ "K33": {
+  "tag": "unt-B2",
+  "spec": "D750",
+  "delivered_face_px": 36.6,
+  "native_face_px": 50,
+  "card": "D750-unt-B2.png"
+ },
+ "K34": {
+  "tag": "G8",
+  "spec": "R1500",
+  "delivered_face_px": 190.4,
+  "native_face_px": 130,
+  "card": "R1500-G8.png"
+ },
+ "K35": {
+  "tag": "crosscheck-A1",
+  "spec": "M375",
+  "delivered_face_px": 24.9,
+  "native_face_px": 68,
+  "card": "M375-crosscheck-A1.png"
+ },
+ "K36": {
+  "tag": "mid-H1",
+  "spec": "M375",
+  "delivered_face_px": 96.7,
+  "native_face_px": 264,
+  "card": "M375-mid-H1.png"
+ },
+ "K37": {
+  "tag": "G8",
+  "spec": "W1200",
+  "delivered_face_px": 152.3,
+  "native_face_px": 130,
+  "card": "W1200-G8.png"
+ },
+ "K38": {
+  "tag": "mid-H1",
+  "spec": "R1500",
+  "delivered_face_px": 386.7,
+  "native_face_px": 264,
+  "card": "R1500-mid-H1.png"
+ },
+ "K39": {
+  "tag": "G3",
+  "spec": "R1500",
+  "delivered_face_px": 117.2,
+  "native_face_px": 80,
+  "card": "R1500-G3.png"
+ },
+ "K40": {
+  "tag": "rep-R04",
+  "spec": "M375",
+  "delivered_face_px": 20.5,
+  "native_face_px": 56,
+  "card": "M375-rep-R04.png"
+ }
+}

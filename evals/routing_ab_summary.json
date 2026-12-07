@@ -1,0 +1,212 @@
+{
+ "superseded_by": "evals/holdout/summary.json（v1.13.0）",
+ "status": "历史记录，只用于回溯当时的取舍过程，不得再引用其准确率",
+ "judge": "qwen2.5:14b (local ollama, 127.0.0.1:11434)",
+ "probe_source": "evals/probes_from_trigger_cases.json",
+ "samples_per_run": 1,
+ "runs": [
+  {
+   "description": "v1（初版，能力罗列式）",
+   "probes": 26,
+   "accuracy": 0.7308,
+   "balanced_accuracy": 0.5451,
+   "positives_hit": "1/7",
+   "negatives_hit": "18/19",
+   "errors": [
+    "6 条该触发的被判 route_no",
+    "1 条专家包请求被误判 route_yes"
+   ]
+  },
+  {
+   "description": "v2（动作前置式）",
+   "probes": 26,
+   "accuracy": 0.9231,
+   "balanced_accuracy": 0.8571,
+   "positives_hit": "5/7",
+   "negatives_hit": "19/19",
+   "errors": [
+    "数字手办图（3）",
+    "商用与 AI 标识咨询（7）"
+   ]
+  },
+  {
+   "description": "v1.1（加实体化/分层产出能力，26 条旧题 + 2 条新题）",
+   "probes": 28,
+   "accuracy": 0.9286,
+   "balanced_accuracy": 0.875,
+   "positives_hit": "6/8",
+   "negatives_hit": "20/20",
+   "errors": [
+    "数字手办图（3）",
+    "商用与 AI 标识咨询（7）"
+   ],
+   "new_probes": {
+    "pos_physical_split": "命中（该触发）",
+    "near_3dprint_figure": "正确拒（3D 打印手办请求不属于本技能）"
+   }
+  },
+  {
+   "description": "v1.2（加询价单能力，28 条旧题 + 2 条询价单新题）",
+   "probes": 30,
+   "accuracy": 0.9333,
+   "balanced_accuracy": 0.9,
+   "positives_hit": "8/10",
+   "negatives_hit": "20/20",
+   "errors": [
+    "数字手办图（3）",
+    "商用与 AI 标识咨询（7）"
+   ],
+   "new_probes": {
+    "pos_rfq_sheet ×2": "双双命中（该触发）"
+   },
+   "context_chars": 1781
+  },
+  {
+   "description": "v1.3 A 组：不提比价（回退到 v1.2 措辞），同一套 32 条探针",
+   "probes": 32,
+   "samples": 3,
+   "stability_wobble": "0/32 (0.0%)",
+   "accuracy": 0.9062,
+   "balanced_accuracy": 0.8636,
+   "minority_accuracy": 0.7273,
+   "context_chars": 1757,
+   "errors": [
+    "数字手办图",
+    "商用与 AI 标识",
+    "亚克力厂报价比价"
+   ]
+  },
+  {
+   "description": "v1.3 B 组：描述里加「比价」能力句（522/336/1014 字符），同一套 32 条探针",
+   "probes": 32,
+   "samples": 3,
+   "stability_wobble": "0/32 (0.0%)",
+   "accuracy": 0.8125,
+   "balanced_accuracy": 0.7706,
+   "minority_accuracy": 0.6364,
+   "context_chars": 1874,
+   "errors": [
+    "数字手办图",
+    "用 Midjourney 出一套微缩世界图（回归）",
+    "商用与 AI 标识",
+    "亚克力厂报价比价",
+    "微缩世界专家包（误触发）",
+    "无领域线索的报价比价（误触发）"
+   ]
+  },
+  {
+   "description": "v1.4 候选 A：把「单张也算／数字手办图（带包装盒与展示台）／也用于回答能不能商用、要不要标 AI」写成触发条件，比价不动",
+   "probes": 32,
+   "samples": 3,
+   "stability_wobble": "0/32 (0.0%)",
+   "accuracy": 0.9375,
+   "context_chars": 2109,
+   "errors": [
+    "用 Midjourney 配负面词与比例参数（新回归）",
+    "亚克力厂报价比价（既有）"
+   ],
+   "verdict": "两条目标漏判（数字手办图、商用与 AI 标识）都修好，但挤掉了原本能过的参数配置题；净 +1 条"
+  },
+  {
+   "description": "v1.4 候选 B：在 A 上补「只求配好负面词与比例参数的也归本技能」",
+   "probes": 32,
+   "samples": 3,
+   "stability_wobble": "0/32 (0.0%)",
+   "accuracy": 0.9688,
+   "context_chars": 2253,
+   "errors": [
+    "亚克力厂报价比价（既有）"
+   ],
+   "verdict": "两条长期漏判修好、回归项修回、无误触发；但 description_en 1335 字符，超平台 1024 上限"
+  },
+  {
+   "description": "v1.4 候选 C：在 B 上再把「亚克力厂加工报价的同口径折算与横向比价」写成触发条件",
+   "probes": 32,
+   "samples": 3,
+   "stability_wobble": "0/32 (0.0%)",
+   "accuracy": 0.9062,
+   "context_chars": 2416,
+   "errors": [
+    "诊断比例崩（回归）",
+    "书本剖面 9 张不同光线（回归）",
+    "分层景深盒加工要求（回归）"
+   ],
+   "verdict": "想连最后一条比价也修，结果三题一起掉；上下文 2416 字符已经越过判官的有效锚点容量"
+  },
+  {
+   "description": "v1.4 候选 D（采纳）：B 的语义 + description_en 压到 1010 字符，合平台上限",
+   "probes": 32,
+   "samples": 3,
+   "stability_wobble": "0/32 (0.0%)",
+   "accuracy": 0.9688,
+   "context_chars": 1928,
+   "errors": [
+    "亚克力厂报价比价（既有，结构性 trade-off）"
+   ],
+   "adopted": true,
+   "note": "与候选 B 等价但长度合规。B 的超长英文版在 ctx 2253 上同样跑出 0.9688（release/forward_routing_v1.4-3x.json），两次独立运行结果一致，说明那不是长度偶然。"
+  }
+ ],
+ "caveat": [
+  "判官是本机 qwen2.5:14b，与线上路由模型不等价。0.9688 只说明「描述改动在这个判官上的方向正确」，不等于线上准确率。",
+  "32 条探针在 v1.1→v1.4 五轮迭代中反复被看过，属样本内（tuned_on）。引用任何一版准确率都必须同时说明这一点；未做独立留出集。",
+  "v1.4 的 A/B/C/D 四组各自只跑 1 轮 ×3 采样，未做跨判官 A/B（--mode ab 多模型），因此「描述越长越差」的拐点位置只对这一判官成立。",
+  "唯一稳定漏判（亚克力厂报价比价）已在 v1.3 与 v1.4 两轮、共 8 次采样中复现，属真实边界而非噪声；解决办法是拆独立触发域，不是继续调措辞。",
+  "数字手办图与商用/AI 标识两条三轮未修的漏判，本轮已修好（candD 3x 稳定通过），根因见 ab_v1_4.diagnosis。"
+ ],
+ "raw_records": [
+  "release/forward_routing_qwen2.5-14b.json",
+  "release/forward_routing_v2_candidate.json",
+  "release/forward_routing_v1.1.json",
+  "release/forward_routing_v1.2.json",
+  "release/forward_routing_v1.3.json",
+  "release/forward_routing_v1.3b.json",
+  "release/forward_routing_v1.3-3x.json",
+  "release/forward_routing_v1.2-on-v13probes.json",
+  "release/forward_routing_candA-3x.json",
+  "release/forward_routing_candB-3x.json",
+  "release/forward_routing_candC-3x.json",
+  "release/forward_routing_candD-3x.json",
+  "release/forward_routing_v1.4-3x.json",
+  "release/desc-candidates/candA.md",
+  "release/desc-candidates/candB.md",
+  "release/desc-candidates/candC.md",
+  "release/desc-candidates/candD.md"
+ ],
+ "ab_v1_3": {
+  "question": "把新能力写进 description 到底有没有用",
+  "design": "同一批 32 条探针、同一判官 qwen2.5:14b、temperature 0、各 3 次采样取多数；只改 description",
+  "result": "不提比价 0.9062 / 平衡 0.8636；提比价 0.8125 / 平衡 0.7706",
+  "verdict": "负结果：加描述没换来该能力的路由（比价探针两组都不触发），反而拉低 9.4 个点，并让「用 Midjourney 出一套微缩世界图」这条核心正例翻成不触发、多进两条误触发。推测是 context 从 1757 涨到 1874 字符后判官注意力被稀释。",
+  "action": "description 回退到不提比价的措辞；能力保留在 SKILL.md 正文与文档里，只在能力级（而非路由级）可见。"
+ },
+ "ab_v1_4": {
+  "question": "长期漏判「数字手办图」与「商用与 AI 标识咨询」能不能靠改描述修掉，代价是什么",
+  "diagnosis": "两条漏判是同一个病根：把能力写成「顺带给的附赠」（原文「按纯场景图／数字手办图／博物馆布景切换收尾描述」「并提供平台商用条款核对法、AI 生成标识义务」），而判官只把「创建／优化／转成可交付产出」认作触发理由，于是「只问一张手办图」「只问能不能商用」都被读成不触发。",
+  "design": "同一 32 条探针、同一判官 qwen2.5:14b、temperature=0、各 3 次采样取多数、逐版带 description_context_sha256 指纹；只改三个 description 字段。",
+  "result": "0.9062 → 0.9375（A）→ 0.9688（B）→ 0.9062（C，加比价后反弹）→ 0.9688（D，压缩英文回合规长度）。",
+  "conclusion": [
+   "把「能力」改写成「用户会这样问的场景」，是这两个漏判的可复用解法；同一手法也让「只求配参数」那题稳住。",
+   "描述不是越长越好：ctx 2109 可行、2253 可行、2416 掉三条。有效容量在这个判官上大约落在 2250 上下。",
+   "最后一条漏判（亚克力厂报价比价）不能靠描述解决：写泛化「比价」→ 无领域线索的报价折算题被误触发（v1.3 B 组已测）；写领域锚「亚克力厂加工报价」→ 上下文超长反噬（本轮 C 组）。它需要独立技能或独立触发域，已列入待决项。"
+  ],
+  "residual": "0.9688 = 31/32，唯一漏判 pos_quote_compare。"
+ },
+ "corrections": [
+  {
+   "what": "v1.3 单次采样的 0.875（28/32）不能作为描述优劣的依据",
+   "why": "探针集在 v1.3 迭代中把「无领域线索的报价折算」从 should_trigger 移到 near_neighbor，但那一跑沿用了移动前的旧标签：同一句 query 在结果里记成 pos_quote_compare/route_yes，而探针集里已是 near_generic_procurement/route_no。该条判分方向被记反，属无效判分。",
+   "evidence": "逐条比对 (query, category, expected) 与 probes_from_trigger_cases.json：forward_routing_v1.3.json 有 1 处不符，forward_routing_v1.3b.json 与 forward_routing_v1.3-3x.json 均为 0 处。",
+   "corrected": "同集可比的干净数字是 forward_routing_v1.2-on-v13probes.json = 0.9062（3x，摇摆 0），而不是 0.875。"
+  },
+  {
+   "what": "「改描述 −9.4 点」的方向成立，但当时引用的分母不可比",
+   "why": "v1.2 的 0.9333 是 30 条探针，v1.3 的 0.8125 是 32 条探针，分母不同不能相减。真正同集对比是 1757 字符版 0.9062 vs 1874 字符版 0.8125，差值 −0.0937 恰好也是 9.4 点。",
+   "corrected": "结论方向不变，但依据应改为同集的两次 3x 记录；跨集相减的说法作废。"
+  },
+  {
+   "what": "前几轮所有单次采样数字（v1/v2/v1.1/v1.2 的 0.7308/0.9231/0.9286/0.9333）都未测判官自稳定性",
+   "why": "本轮补 3x 后，qwen2.5:14b 在本批探针上摇摆 0/32（确定性输出）。因此那些单次数字至少不是判官噪声造成的，但仍属样本内调参结果，不能当泛化证据。"
+  }
+ ]
+}

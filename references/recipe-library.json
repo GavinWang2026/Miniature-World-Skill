@@ -1,0 +1,2605 @@
+{
+ "library_version": "1.11.0",
+ "updated": "2026-11-14",
+ "note": "槽位词库。forge.py 只做确定性拼装，不做创作；扩充词库即可扩展覆盖面，不需要改脚本。1.1.0 新增 slots.figure / near_anchor / shot.figureportrait·figuremid / lens.portraitlens / figure_budget。1.2.0 按实测重标定 figure_budget（头身比 7.5→5.2、脸宽比 0.72→0.58、判读线 24/48/72→12/22/60）。1.3.0 新增 slots.figure.near（20%，唯一稳定落在 22–60px 的档）与 shot.figurenear；figure_budget 增 mid_band_samples（5 个实测锚点）与 composition_lever（构图 > 百分比）；判读线中间两档由外推改实测。 1.4.0 按第六批 9 张真机复现修订：near 档 34px 不可复现（逐字重复给 58px，只换钟罩/茶杯给 75/78px，坐姿单人 90px）；新增 reproducibility / pose_and_count / measurement_error，composition_lever 降为定性规律，near.note 改为区间。",
+ "slots": {
+  "vessel": [
+   {
+    "id": "cloche",
+    "zh": "玻璃钟罩",
+    "en": "glass cloche",
+    "note": "最通用的透明载体，折射与反光撑起质感",
+    "level": 1
+   },
+   {
+    "id": "snowglobe",
+    "zh": "水晶球",
+    "en": "snow globe",
+    "note": "自带圆形构图，适合情感与纪念向",
+    "level": 1
+   },
+   {
+    "id": "teacup",
+    "zh": "白瓷茶杯",
+    "en": "white porcelain teacup",
+    "note": "杯口边缘是天然的构图框，俯拍最好看",
+    "level": 1
+   },
+   {
+    "id": "hourglass",
+    "zh": "黄铜沙漏",
+    "en": "brass hourglass",
+    "note": "上下两段可做时间叙事，适合系列化",
+    "level": 2
+   },
+   {
+    "id": "bookcut",
+    "zh": "书页剖面",
+    "en": "cut-away book pages",
+    "note": "藏在书里的世界，文创气息强",
+    "level": 1
+   },
+   {
+    "id": "suitcase",
+    "zh": "打开的旧行李箱",
+    "en": "open vintage suitcase",
+    "note": "平面容器，适合俯拍全景与九宫格",
+    "level": 1
+   },
+   {
+    "id": "drawer",
+    "zh": "抽出的木抽屉",
+    "en": "pulled-out wooden drawer",
+    "note": "俯拍视角，日常感强，易做成礼物场景",
+    "level": 1
+   },
+   {
+    "id": "pocketwatch",
+    "zh": "打开的怀表",
+    "en": "open pocket watch",
+    "note": "金属齿轮与微缩街景天然冲突，记忆点强",
+    "level": 2
+   },
+   {
+    "id": "fishbowl",
+    "zh": "圆形鱼缸",
+    "en": "round glass fishbowl",
+    "note": "水体折射，适合海洋或雨林母题",
+    "level": 1
+   },
+   {
+    "id": "oldtv",
+    "zh": "老式显像管电视",
+    "en": "retro CRT television",
+    "note": "屏幕内外的时代错位，适合怀旧与赛博",
+    "level": 2
+   },
+   {
+    "id": "terrarium",
+    "zh": "玻璃生态瓶",
+    "en": "glass terrarium",
+    "note": "自带雾气与苔藓层次，治愈系首选",
+    "level": 1
+   },
+   {
+    "id": "treehollow",
+    "zh": "树洞剖面",
+    "en": "hollow tree trunk cross-section",
+    "note": "有机边缘，适合森林与童话母题",
+    "level": 2
+   },
+   {
+    "id": "petridish",
+    "zh": "玻璃培养皿",
+    "en": "glass petri dish",
+    "note": "俯拍、极简，适合做封面图",
+    "level": 1
+   },
+   {
+    "id": "globeantique",
+    "zh": "古董地球仪剖开",
+    "en": "halved antique globe",
+    "note": "地理叙事，适合文旅与教育向",
+    "level": 2
+   }
+  ],
+  "theme": [
+   {
+    "id": "forestvalley",
+    "zh": "迷你森林山谷，有小溪与青苔石块",
+    "en": "a miniature forest valley with a tiny stream and mossy rocks",
+    "tags": [
+     "治愈",
+     "自然"
+    ]
+   },
+   {
+    "id": "fruitkingdom",
+    "zh": "水果王国，果肉建筑与浆果灌木",
+    "en": "a fruit kingdom with fleshy architecture and berry shrubs",
+    "tags": [
+     "甜",
+     "童趣"
+    ]
+   },
+   {
+    "id": "steampunk",
+    "zh": "蒸汽朋克街区，铜管、齿轮与铆钉楼",
+    "en": "a steampunk district with copper pipes, gears and riveted towers",
+    "tags": [
+     "硬核",
+     "复古"
+    ]
+   },
+   {
+    "id": "ruinscene",
+    "zh": "被植被吞没的末日废墟",
+    "en": "post-apocalyptic ruins swallowed by vegetation",
+    "tags": [
+     "叙事",
+     "冷"
+    ]
+   },
+   {
+    "id": "inkmountain",
+    "zh": "东方水墨山水，留白与远山",
+    "en": "an oriental ink-wash landscape with negative space and distant peaks",
+    "tags": [
+     "国风",
+     "静"
+    ]
+   },
+   {
+    "id": "cyberblock",
+    "zh": "赛博街区，湿地面与霓虹招牌",
+    "en": "a cyberpunk block with wet pavement and neon signage",
+    "tags": [
+     "潮",
+     "夜"
+    ]
+   },
+   {
+    "id": "christmas",
+    "zh": "圣诞村落，积雪屋顶与暖黄灯串",
+    "en": "a Christmas village with snow-covered roofs and warm string lights",
+    "tags": [
+     "节日",
+     "暖"
+    ]
+   },
+   {
+    "id": "seaside",
+    "zh": "海边渔村，木栈桥与小渔船",
+    "en": "a seaside fishing village with a wooden pier and tiny boats",
+    "tags": [
+     "松弛",
+     "夏"
+    ]
+   },
+   {
+    "id": "desertruin",
+    "zh": "沙漠遗迹，半埋的石柱与流沙",
+    "en": "desert ruins with half-buried stone columns and drifting sand",
+    "tags": [
+     "史诗",
+     "荒"
+    ]
+   },
+   {
+    "id": "snowstation",
+    "zh": "雪山哨站，缆索与暖光小窗",
+    "en": "a snow mountain outpost with cable lines and warm lit windows",
+    "tags": [
+     "孤",
+     "冷"
+    ]
+   },
+   {
+    "id": "gardentea",
+    "zh": "花园茶会，铁艺桌椅与花丛",
+    "en": "a garden tea party with wrought-iron furniture and flower beds",
+    "tags": [
+     "闲",
+     "少女"
+    ]
+   },
+   {
+    "id": "lighthouse",
+    "zh": "礁石灯塔，浪花与旋转光束",
+    "en": "a lighthouse on the rocks with waves and a rotating beam",
+    "tags": [
+     "希望",
+     "海"
+    ]
+   },
+   {
+    "id": "booktown",
+    "zh": "书页上的小镇，文字化作街道",
+    "en": "a small town on book pages where text becomes streets",
+    "tags": [
+     "文青",
+     "概念"
+    ]
+   },
+   {
+    "id": "spacebase",
+    "zh": "月球科考基地，穹顶与履带车",
+    "en": "a lunar research base with domes and a tracked rover",
+    "tags": [
+     "科幻",
+     "冷"
+    ]
+   },
+   {
+    "id": "nightmarket",
+    "zh": "夜市小摊，蒸汽与灯笼",
+    "en": "a night market with food stalls, steam and paper lanterns",
+    "tags": [
+     "烟火",
+     "暖"
+    ]
+   },
+   {
+    "id": "cloudisland",
+    "zh": "漂浮云岛，瀑布落入虚空",
+    "en": "floating cloud islands with waterfalls dropping into the void",
+    "tags": [
+     "奇幻",
+     "轻"
+    ]
+   }
+  ],
+  "material": [
+   {
+    "id": "handmodel",
+    "zh": "精细手工模型",
+    "en": "finely crafted handmade model"
+   },
+   {
+    "id": "resinfigure",
+    "zh": "树脂手办质感",
+    "en": "resin figure finish"
+   },
+   {
+    "id": "claystopmotion",
+    "zh": "黏土定格动画质感",
+    "en": "claymation stop-motion look"
+   },
+   {
+    "id": "paperlayer",
+    "zh": "纸艺分层拼贴",
+    "en": "layered papercraft"
+   },
+   {
+    "id": "architectural",
+    "zh": "建筑沙盘质感",
+    "en": "architectural scale-model finish"
+   },
+   {
+    "id": "tinytoy",
+    "zh": "搪胶玩具质感",
+    "en": "vinyl toy finish"
+   },
+   {
+    "id": "diorama",
+    "zh": "博物馆立体布景",
+    "en": "museum diorama craft"
+   }
+  ],
+  "light": [
+   {
+    "id": "hazeglow",
+    "zh": "薄雾柔光",
+    "en": "soft hazy glow"
+   },
+   {
+    "id": "goldendusk",
+    "zh": "黄昏暖金色侧光，地面有长阴影",
+    "en": "warm golden dusk side light with long ground shadows"
+   },
+   {
+    "id": "tyndall",
+    "zh": "柔和丁达尔光柱",
+    "en": "soft Tyndall light shafts"
+   },
+   {
+    "id": "nightbokeh",
+    "zh": "夜景散景光斑",
+    "en": "night scene with bokeh light spots"
+   },
+   {
+    "id": "overcast",
+    "zh": "阴天漫射光，无硬阴影",
+    "en": "overcast diffused light with no hard shadows"
+   },
+   {
+    "id": "windowback",
+    "zh": "窗边侧逆光，边缘发亮",
+    "en": "window side backlight with glowing edges"
+   },
+   {
+    "id": "warmlamp",
+    "zh": "室内暖灯单光源",
+    "en": "single warm indoor lamp source"
+   },
+   {
+    "id": "moonlight",
+    "zh": "冷蓝月光顶光",
+    "en": "cool blue moonlight from above"
+   }
+  ],
+  "lens": [
+   {
+    "id": "macroclose",
+    "zh": "微距特写，浅景深",
+    "en": "macro close-up, shallow depth of field"
+   },
+   {
+    "id": "macroaerial",
+    "zh": "微距航拍视角，俯拍四十五度",
+    "en": "macro aerial view, 45-degree top-down"
+   },
+   {
+    "id": "flatlay",
+    "zh": "正俯视平铺构图",
+    "en": "flat-lay overhead composition"
+   },
+   {
+    "id": "lowangle",
+    "zh": "贴近地面的低角度仰拍",
+    "en": "ground-level low angle shot"
+   },
+   {
+    "id": "isometric",
+    "zh": "等距视角，无透视收敛",
+    "en": "isometric view with no perspective convergence"
+   },
+   {
+    "id": "tiltfocus",
+    "zh": "移轴微缩焦点带",
+    "en": "tilt-shift miniature focus band"
+   },
+   {
+    "id": "streetlens",
+    "zh": "视平线高度的人眼视角，等效三十五毫米",
+    "en": "eye-level human viewpoint, 35mm equivalent",
+    "note": "仅配 figure=mid。中景人物要看得见脸就得站在人的高度看；正俯视平铺只剩头顶，微距航拍会把中景压成棋盘。",
+    "only_with_figure": [
+     "mid"
+    ]
+   },
+   {
+    "id": "portraitlens",
+    "zh": "中焦人像镜头，等效五十五毫米",
+    "en": "medium portrait lens, 55mm equivalent",
+    "note": "仅配 figure=portrait/half。俯拍四十五度、等距视角、正俯平铺都不适合人像——那会把人拍成棋盘上的棋子。背景虚化交给收尾词的「浅景深」，不在这里重复一遍。",
+    "only_with_figure": [
+     "portrait",
+     "half"
+    ]
+   }
+  ],
+  "mood": [
+   {
+    "id": "healing",
+    "zh": "治愈安静",
+    "en": "calm and healing"
+   },
+   {
+    "id": "fairytale",
+    "zh": "童话梦幻",
+    "en": "fairytale dreamlike"
+   },
+   {
+    "id": "lonely",
+    "zh": "克制的孤独感",
+    "en": "restrained loneliness"
+   },
+   {
+    "id": "epic",
+    "zh": "史诗壮阔",
+    "en": "epic and grand"
+   },
+   {
+    "id": "eerie",
+    "zh": "温柔中的一丝诡异",
+    "en": "gently eerie"
+   },
+   {
+    "id": "nostalgic",
+    "zh": "旧物怀旧",
+    "en": "nostalgic"
+   },
+   {
+    "id": "romantic",
+    "zh": "浪漫少女心",
+    "en": "romantic and sweet"
+   }
+  ],
+  "scale_anchor": [
+   {
+    "id": "moss_tree",
+    "zh": "苔藓团当树冠，草叶当巨木",
+    "en": "moss clumps read as tree canopies, blades of grass as giant trunks",
+    "strength": "strong"
+   },
+   {
+    "id": "clip_bridge",
+    "zh": "回形针当跨河桥，棉线当吊索",
+    "en": "a paperclip as a river bridge, cotton thread as cables",
+    "strength": "strong"
+   },
+   {
+    "id": "match_lamp",
+    "zh": "火柴当路灯，顶针当邮筒",
+    "en": "matchsticks as street lamps, thimble as a mailbox",
+    "strength": "strong"
+   },
+   {
+    "id": "blot_sculpture",
+    "zh": "墨点堆成小塔，橡皮屑堆成阶梯台基",
+    "en": "ink dots stacked into a small tower, eraser crumbs piled as stepped terraces",
+    "strength": "medium",
+    "strength_note": "两代文案的证据：旧文案「墨点与橡皮屑当雕塑」在 2026-11 三次真机出图中全部失败——墨点被画成散点、树或建筑装饰斑点，从未立成雕塑；改写为「墨点堆成小塔，橡皮屑堆成阶梯台基」后出 1 张即成（塔与阶梯台基都可辨），代价是纸片堆抢了水墨远山的戏。结论：锚物可以无定形，但文案必须给结构动词与目标形态；样本仅 1 次，故标 medium。"
+   },
+   {
+    "id": "crumb_rock",
+    "zh": "面包屑当巨石，糖粒当卵石",
+    "en": "breadcrumbs as boulders, sugar grains as pebbles",
+    "strength": "strong"
+   },
+   {
+    "id": "pencil_column",
+    "zh": "铅笔当立柱，笔帽当穹顶",
+    "en": "pencils as columns, a pen cap as a dome",
+    "strength": "strong"
+   },
+   {
+    "id": "screw_statue",
+    "zh": "螺丝当纪念碑，螺母当基座",
+    "en": "a screw as a monument, a nut as its plinth",
+    "strength": "strong"
+   },
+   {
+    "id": "petal_boat",
+    "zh": "花瓣当小船，叶脉当木纹甲板",
+    "en": "a flower petal as a boat with leaf-vein decking",
+    "strength": "strong"
+   },
+   {
+    "id": "thimble_tower",
+    "zh": "顶针当塔楼，纽扣当转盘",
+    "en": "a thimble as a tower, buttons as turntables",
+    "strength": "strong"
+   },
+   {
+    "id": "coin_plaza",
+    "zh": "硬币当广场地砖，边齿当台阶",
+    "en": "a coin as plaza paving, its reeded edge as steps",
+    "strength": "strong"
+   }
+  ],
+  "shot": [
+   {
+    "id": "establish",
+    "zh": "全景交代整个世界的轮廓",
+    "en": "wide establishing view of the whole world"
+   },
+   {
+    "id": "entrance",
+    "zh": "聚焦入口与通往内部的小路",
+    "en": "focus on the entrance and a path leading inward"
+   },
+   {
+    "id": "mainstreet",
+    "zh": "主街中段，人物与摊位的日常",
+    "en": "mid-block main street with tiny daily activity"
+   },
+   {
+    "id": "roofline",
+    "zh": "屋顶层与天际线剪影",
+    "en": "rooftop layer and skyline silhouette"
+   },
+   {
+    "id": "waterside",
+    "zh": "水岸边缘，倒影与涟漪",
+    "en": "waterside edge with reflections and ripples"
+   },
+   {
+    "id": "distant",
+    "zh": "远景剪影，透过雾气看轮廓",
+    "en": "distant silhouette seen through mist"
+   },
+   {
+    "id": "propmacro",
+    "zh": "道具级特写，看见材质纤维",
+    "en": "prop-level close-up revealing material fibers"
+   },
+   {
+    "id": "figurenear",
+    "zh": "中景，一个人物站在街道中段，身后是整条街的纵深",
+    "en": "medium shot, one figure standing mid-street with the whole street depth behind",
+    "only_with_figure": true
+   },
+   {
+    "id": "figurehalf",
+    "zh": "半身构图，腰线切边",
+    "en": "half-body composition cropped at the waistline",
+    "only_with_figure": true
+   },
+   {
+    "id": "figureportrait",
+    "zh": "一个微缩人物的人像特写，四分之三侧脸",
+    "en": "portrait close-up of one miniature figure at a three-quarter face angle",
+    "only_with_figure": true
+   },
+   {
+    "id": "figuremid",
+    "zh": "几个微缩人物走在街上",
+    "en": "a few miniature figures walking along the street",
+    "only_with_figure": true
+   }
+  ],
+  "figure": [
+   {
+    "id": "none",
+    "zh": "画面中不出现人物",
+    "en": "no human figures in the scene",
+    "occupy": 0.0,
+    "face_level": "na",
+    "note": "默认。纯景最稳，也是现有配方全部实测图的形态——它们里面根本没有能看清的脸"
+   },
+   {
+    "id": "silhouette",
+    "zh": "远处几个小人只作比例参照，剪影处理，不刻画面部",
+    "en": "a few distant tiny figures as pure scale reference, rendered as silhouettes with no facial detail",
+    "occupy": 0.08,
+    "face_level": "none",
+    "note": "占比 8%：3:4 画幅下脸约 14px，只剩色块。交代尺度可以，当主图不行。实测 T3 写满「五官清晰」仍出不来五官——这个档位不要指望脸"
+   },
+   {
+    "id": "mid",
+    "zh": "人物处于中景，占画面高度约三分之一，能看出衣着颜色与身体姿态，面部保持轻微虚焦",
+    "en": "figures at mid distance occupying about one third of the frame height, readable clothing color and body posture, faces kept slightly out of focus",
+    "occupy": 0.33,
+    "face_level": "bare",
+    "note": "占比 33%：**但模型一般不照给**。实测要求三分之一，实得 10%（脸≈17px），得到的是「朝向可辨」而不是预算表上的数字。要稳拿 33% 以上，得靠构图把它们放在前景、只留一条街，而不是在提示词里写百分比"
+   },
+   {
+    "id": "near",
+    "zh": "一个人物站在街道中段，身后是整条街的纵深，占画面高度约五分之一，脸转向镜头，眼睛、鼻子、嘴的轮廓清晰可辨，衣料纹理可见",
+    "en": "one figure standing mid-street with the whole street depth behind, about one fifth of the frame height, face turned toward the camera with clearly readable eyes nose and mouth, fabric texture visible",
+    "occupy": 0.2,
+    "face_level": "readable",
+    "note": "占画面 20%：34px 是 2026-11 第五批的单次实测，不是档位常数。第六批 9 张复现落在 34-78px——逐字相同提示词第二次给 58px，只换钟罩/茶杯给 75/78px，坐姿单人 90px。预算表只定量级，成图后必须按 v1.8.0 统一口径量脸验收（face_box_px：42–80px 五官可辨稳定区、80–124px 口径分叉带、124–216px 主图级、≥216px 高把握主图；见 unified_caliber.current_thresholds），不得向客户承诺固定值。"
+   },
+   {
+    "id": "half",
+    "zh": "一个人物的半身像，占画面高度约一半，脸转向镜头且眼鼻口轮廓清晰，衣料织纹可见",
+    "en": "a half-body portrait of one figure filling about half the frame height, face turned toward the camera with clearly readable eyes nose and mouth, fabric weave visible",
+    "occupy": 0.5,
+    "face_level": "readable",
+    "note": "占画面 50%：实测给到 45-50%，脸约 120-130px——这是主图级下沿，不是中间档。头不出画框、能看到睫毛与皮肤质感。"
+   },
+   {
+    "id": "portrait",
+    "zh": "人物占画面高度约三分之二，眼睛、鼻子、嘴的轮廓清晰，表情可读，手的动作具体",
+    "en": "the figure fills about two thirds of the frame height, with clearly resolved eyes nose and mouth, a readable expression, and a specific hand gesture",
+    "occupy": 0.66,
+    "face_level": "detail",
+    "note": "占比 66%：实测模型会主动靠近画框，给成半身像、脸≈200px（预算表算 113px）。必须单独一张，不能塞进全景组混排。写「轻微虚焦」比硬求五官更讨巧——但若目标是看清脸，就别写虚焦，直接写「眼睛鼻子嘴轮廓清晰」"
+   }
+  ],
+  "near_anchor": [
+   {
+    "id": "thread_hawser",
+    "zh": "背景里一根棉线粗如缆绳",
+    "en": "a cotton thread as thick as a hawser in the background",
+    "note": "近场锚：只在人像特写里用。全景锚（花瓣当船）在人像里等于塞无关道具，会抢脸的戏"
+   },
+   {
+    "id": "coin_edge_wall",
+    "zh": "身后那堵墙其实是一枚硬币的侧边齿，一排竖纹大如石柱",
+    "en": "the wall behind is the reeded edge of a coin, its vertical ridges as large as stone columns"
+   },
+   {
+    "id": "paper_fiber_beam",
+    "zh": "头顶悬着一片纸，纸纤维粗如房梁",
+    "en": "a sheet of paper hangs overhead with fibers as thick as roof beams"
+   },
+   {
+    "id": "clip_arch",
+    "zh": "肩后一枚回形针弯成拱门，钢丝表面有拉丝痕",
+    "en": "a paperclip bent into an archway behind the shoulder, with brushed steel marks"
+   },
+   {
+    "id": "sugar_boulder",
+    "zh": "脚下一块方糖，晶粒大如石块，边缘半透明",
+    "en": "a sugar cube underfoot whose crystals read as boulders, its edges translucent"
+   }
+  ]
+ },
+ "figure_budget": {
+  "constants": {
+   "head_ratio": 5.2,
+   "face_width_ratio": 0.58,
+   "formula": "体高 = 画面高 × 占比；头高 = 体高 / 5.2；脸宽 = 头高 × 0.58",
+   "calibration_note": "2026-11 实测校准：原用真人比例 7.5 头身 / 脸宽 0.72 头高，把脸算小了 35%。微缩人偶是风格化比例——头大身短。T4 那张平视中景里，人物体高 154px、头高 30px、脸宽 17.5px，头身比 5.1；换算式后预测头高 29.6 / 脸宽 17.2，与实测吻合。"
+  },
+  "thresholds": [
+   {
+    "face_px_lt": 12,
+    "verdict": "色块",
+    "meaning": "只有发际线与一块肤色平面。加多少「高清五官」都不会长出眼鼻口。实测锚点：T3 脸≈10-12px",
+    "measured": "T3-人像8%-强求五官.png（1024x1536，占比约 8%）",
+    "caliber": "budget_only：forge.py 预算公式量纲，仅用于下单前量级判断；v1.8.0 起禁止用于出图后验收或报价，判读线见 unified_caliber.recalibrated_thresholds"
+   },
+   {
+    "face_px_lt": 22,
+    "verdict": "朝向可辨",
+    "meaning": "能看出脸朝哪边、眼睛大概在哪、鼻梁有一道影；正面像有眉骨与颊部两层明暗。不耐放大，做远景或陪衬够用。实测锚点：T4 脸 17px",
+    "measured": "T4-人像中景-33%请求.png（脸 17.5px）",
+    "caliber": "budget_only：forge.py 预算公式量纲，仅用于下单前量级判断；v1.8.0 起禁止用于出图后验收或报价，判读线见 unified_caliber.recalibrated_thresholds"
+   },
+   {
+    "face_px_lt": 60,
+    "verdict": "五官可辨",
+    "meaning": "眼鼻口位置正确、能看出表情倾向；脸 34px 时无毛孔睫毛，56px 时能看出胡茬与皮肤斑驳。放大到 2 倍开始糊。内容图/详情页可用，不做商品主图 第六批：near 档 9 张复现落在 34-78px，判读线用于出图后验收，不是下单前的预测值。",
+    "measured": "T7 脸 23px（临界）、T8 脸 34px、T9 脸 56px —— 2026-11 实测三点，22-60 这个区间不再靠外推",
+    "caliber": "budget_only：forge.py 预算公式量纲，仅用于下单前量级判断；v1.8.0 起禁止用于出图后验收或报价，判读线见 unified_caliber.recalibrated_thresholds"
+   },
+   {
+    "face_px_lt": 1000000000.0,
+    "verdict": "预算够大",
+    "meaning": "预算公式算出的脸宽到了这一档，意味着画面上脸约占画面四成以上，够放大做物料。但这是公式估算、不是验收结论：near 预算 34.3px 对实测 42.0px、half／portrait 曾低估 2×，同一提示词出图可差 2.08×。能不能当商品主图，按 unified_caliber 的判读线 + A/B/C 三项判，**不按本行**。旧表述「≥60px 商用主图级」已在 v1.8.0 被证伪（60–85px 的 6 张全部只判五官可辨）。",
+    "measured": "T1 脸≈200px、T6 脸≈100px、H1/H2 脸≈125px",
+    "caliber": "budget_only：forge.py 预算公式量纲，仅用于下单前量级判断；v1.10.0 起明确「本行不是主图级判据」——主图级需按统一口径判读线 + A/B/C 三项，且所有阈值按 ±8% 区间读。"
+   }
+  ],
+  "measured_baseline": {
+   "file": "release/real-gen/gen3-怀表-赛博-树脂手办.png",
+   "canvas": "1024x1536",
+   "figure_px": 107,
+   "head_px": 14,
+   "face_px": "10x14",
+   "verdict": "色块",
+   "evidence": "裁 26x24 像素头部区域最近邻放大 14 倍后，整颗头由 1px 色块构成：发际线 + 一块肤色平面，没有任何眼鼻口结构。这是像素预算不足，不是模型没画细。"
+  },
+  "occupancy_drift": {
+   "claim": "占比数字是软约束，模型按「这样构图是否合理」自己定尺度，不按字面给大小",
+   "measured": [
+    {
+     "asked": "0.33",
+     "actual": "0.10",
+     "sample": "T4（几个人走在街上 + 35mm 视平线）",
+     "detail": "要求占画面高度三分之一，实测体高 154px / 画面 1536px = 10%。人物仍画得有模有样，只是远小于要求",
+     "actual_frac": 0.1
+    },
+    {
+     "asked": "0.66",
+     "actual": "约 1.0",
+     "sample": "T1（人像特写）",
+     "detail": "要求三分之二，实际给成半身像、头部溢出画框，脸≈200px，是公式预测 113px 的 1.8 倍",
+     "actual_frac": 1.0
+    }
+   ],
+   "implication": "想要脸够大，不能只在提示词里写百分比，必须靠构图本身：单独一张、只放人像、视平线高度。数字只用来事后判读，不用来下单。"
+  },
+  "levers": [
+   {
+    "lever": "提高占比（换档位/换构图）",
+    "8pct_to_66pct": "实测 10px → 200px，约 20x",
+    "note": "唯一稳定有效。且实际增益比写出来的比例更大——模型在「只放人像」时会主动靠近画框"
+   },
+   {
+    "lever": "提高分辨率",
+    "1536_to_4096": "2.67x（理论）",
+    "note": "单独用无效：4096 长边配 8% 占比仍只有 21px 脸。而且本出图通道根本给不了：2048x3072 不支持，2048x2048 在 high/medium 下超 5MB 上限，只有 low 档能出——low 档本身又削细节，等于没有这个杠杆"
+   },
+   {
+    "lever": "堆细节形容词",
+    "effect": "接近 0",
+    "note": "「超精细五官/8K 面部」在脸只有 10px 时是空指令，模型只能画色块。T3 就是明证：写满「每个人物眼睛鼻子嘴清晰」，出的全是色块"
+   }
+  ],
+  "mid_band_samples": [
+   {
+    "file": "T7",
+    "asked": "占画面 1/6",
+    "actual_occupy": "约 15%",
+    "head_px": 44,
+    "face_px": 23,
+    "verdict": "五官位置可辨（临界）",
+    "note": "眼鼻口位置对，表情方向能读，但没有任何质感"
+   },
+   {
+    "file": "T8",
+    "asked": "占画面 1/5",
+    "actual_occupy": "约 25%",
+    "head_px": 64,
+    "face_px": 34,
+    "verdict": "五官可辨",
+    "note": "表情可读，皮肤是一整片色，没有毛孔"
+   },
+   {
+    "file": "T9",
+    "asked": "占画面 1/4 + 35mm",
+    "actual_occupy": "约 36%",
+    "head_px": 90,
+    "face_px": 56,
+    "verdict": "五官可辨（上沿）",
+    "note": "开始出现胡茬与皮肤斑驳，仍看不清睫毛"
+   },
+   {
+    "file": "T6",
+    "asked": "占画面 1/4 + 55mm",
+    "actual_occupy": "约 41%",
+    "head_px": 156,
+    "face_px": 100,
+    "verdict": "商用主图级",
+    "note": "胡茬、皮肤高低不平清楚，睫毛仍偏软"
+   },
+   {
+    "file": "H1/H2",
+    "asked": "half 档（占画面 1/2）",
+    "actual_occupy": "约 45-50%",
+    "head_px": 220,
+    "face_px": 125,
+    "verdict": "商用主图级",
+    "note": "睫毛单根与毛孔可见；头不出画框，是可控的主图档"
+   }
+  ],
+  "composition_lever": {
+   "claim": "决定脸大小的第一变量不是百分比，是构图里「几个人、有没有纵深」。同样写三分之一：四个人走在街上 → 实得 10%（脸 17px）；一个人站在街中段、身后留整条街 → 写五分之一实得 25%（脸 34px）。",
+   "measured": [
+    {
+     "composition": "四个人走在街上",
+     "asked": "1/3",
+     "actual": "10%",
+     "face_px": 17
+    },
+    {
+     "composition": "一个人站街中段＋纵深",
+     "asked": "1/6",
+     "actual": "15%",
+     "face_px": 23
+    },
+    {
+     "composition": "一个人站街中段＋纵深",
+     "asked": "1/5",
+     "actual": "25%",
+     "face_px": 34
+    },
+    {
+     "composition": "一个人近景，身后只有街",
+     "asked": "1/4",
+     "actual": "41%",
+     "face_px": 100
+    },
+    {
+     "composition": "半身，腰线切边",
+     "asked": "1/2",
+     "actual": "45-50%",
+     "face_px": 125
+    },
+    {
+     "composition": "人像特写，四分之三侧脸",
+     "asked": "2/3",
+     "actual": "约 100%（头出画框）",
+     "face_px": 200
+    }
+   ],
+   "implication": "想要落在 42-80px 两口径都认的五官可辨稳定区，用「一个人＋身后有纵深」并写 1/6~1/5；想要 ≥124px（两口径都判主图级）就换构图词：七分身稳定在 80-95px，半身 124-264px 会跳 2 倍，胸像 333px 但容易把人物画到容器外。80-124px 是口径分叉带（宽判主图、严判五官），报价取保守侧。第六批起就写明这条只作定性方向——调用间方差在近景段达 2.08×（第九批 H1/G9 同提示词 264 vs 127px），任何「换 X 得 Y px」的定量承诺都不成立，成图后必须按统一口径量脸验收。",
+   "caliber": "claim / measured 里的 face_px 均为旧人工口径历史读数，只表示方向；v1.8.0 起验收一律按 unified_caliber.recalibrated_thresholds（face_box_px）"
+  },
+  "measurement_error": {
+   "absolute_px": 8,
+   "old_claim": "±2%（网格量取）",
+   "why_wrong": "不同网格图在界面里被缩放的比例不同，按显示坐标数格子会差 10px 以上；头部边界本身也要人工判断",
+   "method": "裁 240x240 原图框、最近邻放大 4 倍、叠 10px 网格与数字刻度；脸宽=脸部含耳不含蓬松头发；相对大小以等大对照图为准",
+   "evidence": "release/real-gen/figure-pass/crosscheck/README.md",
+   "calibration_warning": "±8px 只是读数误差；口径不统一会带来 +23.8px / 1.503x 的系统偏差，量级更大"
+  },
+  "reproducibility": {
+   "claim": "near 档的 34px 是单次样本，不是跨配方常数；该出图通道无 seed 参数，同一提示词重复调用也会漂移",
+   "same_prompt_repeat": {
+    "prompt_files": [
+     "midband/T8-提示词.txt",
+     "crosscheck/A0r-提示词.txt"
+    ],
+    "identical": true,
+    "chars": 298,
+    "first_face_px": 34,
+    "repeat_face_px": 58,
+    "delta_pct": 70.6
+   },
+   "cross_recipe": [
+    {
+     "tag": "A1",
+     "variable": "只换载体→玻璃钟罩",
+     "face_px": 75,
+     "verdict": "商用主图级"
+    },
+    {
+     "tag": "A2",
+     "variable": "只换载体→白瓷茶杯",
+     "face_px": 78,
+     "verdict": "商用主图级"
+    },
+    {
+     "tag": "A3",
+     "variable": "完整配方 钟罩×森林×手工模型",
+     "face_px": 36,
+     "verdict": "五官可辨"
+    },
+    {
+     "tag": "A4",
+     "variable": "完整配方 茶杯×水墨×纸艺",
+     "face_px": 38,
+     "verdict": "五官可辨"
+    }
+   ],
+   "observed_range_px": [
+    34,
+    90
+   ],
+   "attribution_limit": "调用间方差本身达 70%，与换载体/换配方造成的差异同量级，本批数据不足以把差异干净归因给任一自变量；composition_lever 只作定性规律",
+   "implication": "预算表只用于决定值不值得出这一张（独立量纲）；成图后必须按 v1.8.0 统一口径判读线验收，不达档就换构图重出。不得向客户承诺固定像素值或固定档位。",
+   "evidence": "release/real-gen/figure-pass/crosscheck/README.md",
+   "same_prompt_repeat_2x": {
+    "prompt_files": [
+     "midband/H1-提示词.txt",
+     "第九批/G9-提示词.txt"
+    ],
+    "identical_sha256_prefix": "7c771fdb67969bd1",
+    "chars": 824,
+    "first_face_box_px": 264.0,
+    "repeat_face_box_px": 127.0,
+    "ratio": 2.08,
+    "finding": "同一提示词第二次出图直接换了构图（半身 → 全身），不是像素读数漂移；读数通道 A/B 比 1.003±0.025 是稳的",
+    "implication": "「写半身就得到半身」不成立；主图级不能靠单次出图或固定档位承诺"
+   }
+  },
+  "pose_and_count": {
+   "claim": "姿态与人数会把 near 档推出 22-60px；人数不是单调变量",
+   "measured": [
+    {
+     "tag": "P1",
+     "composition": "坐姿单人",
+     "face_px": 90,
+     "verdict": "商用主图级"
+    },
+    {
+     "tag": "P2",
+     "composition": "双人并肩站立",
+     "face_px": 75,
+     "verdict": "商用主图级（每人）"
+    },
+    {
+     "tag": "P3",
+     "composition": "双人并肩坐姿",
+     "face_px": 48,
+     "verdict": "五官可辨（每人）"
+    }
+   ],
+   "correction": "旧版「人多→人变小」来自四个人走在街上给 10%（脸 17px）；两人时每人反而 75px，该结论只适用于四人以上群像；第七批三人并肩每人约 49px（自动检测口径），进一步确认人数不是单调变量",
+   "no_pose_slot": "刻意不加 --pose 编译槽位：方差与自变量同量级，做成确定性档位会制造虚假精度。四种可用写法见 visual-qa.md 实测记录六与 SKILL.md",
+   "evidence": "release/real-gen/figure-pass/crosscheck/README.md",
+   "three_figures": {
+    "tag": "B2",
+    "vision_faces": 3,
+    "widths_px": [
+     48.7,
+     48.7,
+     49.3
+    ],
+    "note": "三人每人约 49px"
+   }
+  },
+  "error_band": {
+   "claim": "同一提示词独立重复出图的落点是区间而非单点；该通道无 seed 参数，只能测调用间方差",
+   "same_prompt_n": 11,
+   "combined_from": [
+    "repeat/R01-R08",
+    "untested/F55a-F55c"
+   ],
+   "prompt": "midband/T8-提示词.txt（逐字相同，298 字）",
+   "channel": "macOS Vision 检出框宽（裁切 4x 后送检），折回原图像素；与旧人工口径不同，不可直接套 12/22/60",
+   "stats": {
+    "mean": 45.5,
+    "sd": 7.8,
+    "min": 29.8,
+    "max": 57.2,
+    "range": 27.4,
+    "cv_pct": 17.1
+   },
+   "per_condition": {
+    "R_T8_n8": {
+     "mean": 44.4,
+     "sd": 8.6,
+     "cv_pct": 19.3
+    },
+    "V_cloche_n4": {
+     "mean": 63.6,
+     "sd": 15.2,
+     "cv_pct": 23.9
+    }
+   },
+   "RV_significance": {
+    "mannwhitney_p": 0.01616,
+    "welch_p": 0.07931,
+    "note": "n=8 vs 4，一显著一不显著，不能断言钟罩一定让人变大"
+   },
+   "evidence": "release/real-gen/figure-pass/repeat/测量记录-误差带.json"
+  },
+  "measurement_calibration": {
+   "finding": "独立人工盲标注与自动检测排序一致，但绝对值系统性差 1.503 倍；口径边界定义是比读数误差更大的误差源",
+   "pearson_r": 0.8745,
+   "spearman_rho": 0.7236,
+   "human_over_vision_mean": 1.503,
+   "human_over_vision_sd": 0.299,
+   "human_minus_vision_mean_px": 23.8,
+   "human_cv_pct": 19.0,
+   "vision_cv_pct": 19.3,
+   "human_null": [
+    "R02（判定头部被裁，按口径弃权）"
+   ],
+   "outlier": "R08 比值 2.35（戴帽遮眉使检测框缩到 29.8px）",
+   "root_cause": "人工把头发外沿量进脸宽；口径文字写了「不含蓬松头发」仍不够，必须配示意框",
+   "implication": "本条是第七批当时的状态；判读线已在 v1.8.0 按统一口径整条重标定（见 unified_caliber.recalibrated_thresholds）。跨口径数字仍禁止直接比较，同一批图固定一种量法",
+   "evidence": "release/real-gen/figure-pass/repeat/calibrate/组1-3.png、ruler/盲标注C.json"
+  },
+  "detector_usage": {
+   "recall": {
+    "original": "4/12",
+    "whole_image_2x": "4/12",
+    "crop_4x": "12/12"
+   },
+   "falsified_claim": "「原图检不出 = 风格域偏移，检测器不适用」被裁切实验推翻；真因是脸在全图占比太小 + 霓虹背景干扰",
+   "rule": "必须先把脸部区域裁出来放大 4x 再送检测器；整图放大不改变相对占比，无效",
+   "output_usage": "检测器输出 face_box_px，正是 v1.8.0 判读线的量纲；配示意框后人工读数与它差约 1.078x。第七批写的「只能比排序与人数」是未重标定时的状态，已作废",
+   "platform": "macOS Vision VNDetectFaceRectanglesRequest；平台专用工具未进发布包，避免脆弱依赖",
+   "evidence": "release/real-gen/figure-pass/repeat/vision-原图.json / vision-2x.json / vision-裁切4x.json / face_detect.swift"
+  },
+  "focal_isolation": {
+   "claim": "严格只改焦距时，35mm 与 55mm 的脸宽差异被调用间方差完全淹没",
+   "prompt_diff": "仅「等效五十五毫米」→「等效三十五毫米」一处，其余逐字相同",
+   "F35": {
+    "n": 3,
+    "mean": 46.8,
+    "sd": 7.4,
+    "values": [
+     49.7,
+     52.3,
+     38.3
+    ]
+   },
+   "F55": {
+    "n": 3,
+    "mean": 48.5,
+    "sd": 5.4,
+    "values": [
+     42.3,
+     52.3,
+     51.0
+    ]
+   },
+   "mean_diff_px": 1.77,
+   "mannwhitney_p": 0.8248,
+   "welch_p": 0.7581,
+   "falsified": "旧文档「35mm 与 55mm 同写 1/4 差 2.6 倍」是构图混杂造成的假象，不能归因给焦距",
+   "evidence": "release/real-gen/figure-pass/untested/测量记录-未测构图.json"
+  },
+  "untested_compositions": {
+   "B1_backview": {
+    "vision_faces": 0,
+    "note": "背影，自动检测 0 检出，客观验证「不出现面孔」；不适用脸宽判读线"
+   },
+   "B2_three_figures": {
+    "vision_faces": 3,
+    "widths_px": [
+     48.7,
+     48.7,
+     49.3
+    ],
+    "note": "三人每人约 49px，三张脸宽度几乎一致；双人 75px / 四人 17px，人数不是单调变量"
+   },
+   "B3_hand_closeup": {
+    "vision_faces": 0,
+    "note": "尺度歧义：模型把「双手捧提灯」画成前景巨手捧着整个怀表，中间另画戴帽人物捧灯，凭空多出一层尺度关系；必须显式写明是谁的手、相对谁特写"
+   }
+  },
+  "caliber_note": {
+   "warning": "thresholds（12/22/60）是 forge.py budget 公式自己的量纲，属「下单前的粗略量级」，v1.8.0 起不得用于出图后验收或报价",
+   "why": "预算公式 体高/5.2×0.58 的输出与统一口径 face_box_px 存在系统性偏差（near 档预算 34.3 vs 实测 42.0；half/portrait 因构图漂移低估 2x 以上），尚未重新标定",
+   "use": "验收一律按 unified_caliber.recalibrated_thresholds（face_box_px），并先看 references/口径示意框.png",
+   "source": "release/real-gen/figure-pass/第八批-README.md"
+  },
+  "mid_band_samples_caliber": "以下 face_px 为旧人工口径历史锚点，不可直接套 v1.8.0 判读线；统一实测见 unified_caliber.semantic_judgement",
+  "composition_lever_measured": {
+   "batch": "第九批，2026-11-14，1024x1536 / quality=high",
+   "channel": "B（512 裁框 3× → Vision Rev3 → /3 → IoU-NMS）",
+   "rows": [
+    {
+     "composition": "中景 + 一个人 + 身后整条街纵深 + 1/5",
+     "samples": "R01–R08 / F55a-c（11 次重复）",
+     "face_box_px": [
+      29.8,
+      57.2
+     ],
+     "level": "五官可辨"
+    },
+    {
+     "composition": "中近景 + 腰以上 + 1/4",
+     "samples": "T9 64.7 / T6 82.7",
+     "face_box_px": [
+      64.7,
+      82.7
+     ],
+     "level": "五官可辨（T6 两人同判主图级）"
+    },
+    {
+     "composition": "七分身 + 膝盖以上 + 四成",
+     "samples": "G2 95 / G5 84",
+     "face_box_px": [
+      84,
+      95
+     ],
+     "level": "主图级"
+    },
+    {
+     "composition": "七分身 + 大腿以上 + 四成五",
+     "samples": "G3 80 / G6 88",
+     "face_box_px": [
+      80,
+      88
+     ],
+     "level": "主图级"
+    },
+    {
+     "composition": "半身 + 腰线 + 四成五～五成五",
+     "samples": "G4 129 / G7 124 / G8 130",
+     "face_box_px": [
+      124,
+      130
+     ],
+     "level": "主图级"
+    },
+    {
+     "composition": "半身 + 腰线 + 一半",
+     "samples": "H1 264 / G9 127（同提示词 sha 相同）",
+     "face_box_px": [
+      127,
+      264
+     ],
+     "level": "主图级",
+     "note": "同提示词差 2.08×"
+    },
+    {
+     "composition": "胸像 + 胸口切边 + 三成五",
+     "samples": "G1 333",
+     "face_box_px": [
+      333,
+      333
+     ],
+     "level": "主图级",
+     "note": "人物被画到容器外，悬在怀表上方"
+    }
+   ],
+   "implication": "构图词能定档、定不了数：七分身稳定在 80–95px，半身会在 124–264px 之间跳 2 倍。想要半身必须接受重出，或改「胸像 + 明确写人物在容器内」。",
+   "hit_rate": "写「半身／腰线／一半以上」共 6 张（H1、G4、G7、G8、G9 与 H2 记 5 张半身措辞），只有 H1 真正给出半身构图；命中率约 1/5–1/3"
+  }
+ },
+ "negative_conditional": {
+  "note": "按 figure 档位切换的负面词。原 content 层那条「真人面孔特写」是 2026-11 的实测元凶：它字面禁止画脸特写，与人像精度需求直接对立，已改成「真人摄影肖像」——保留「别滑向真人摄影」的风格护栏，同时不再封杀人脸。",
+  "no_face": [
+   "无脸人偶",
+   "空白脸",
+   "五官糊成一团",
+   "面部涂抹"
+  ],
+  "no_face_en": [
+   "faceless mannequin",
+   "blank featureless face",
+   "smeared facial features",
+   "painted-over face"
+  ],
+  "apply_when": {
+   "portrait": "追加 no_face（此时要脸，得防止模型交无脸人偶）",
+   "mid": "不追加：中景本就轻微虚焦，加 no_face 会把人画成塑料模特",
+   "silhouette": "不追加：剪影本就不要脸",
+   "none": "不追加"
+  }
+ },
+ "negative_layers": {
+  "quality": [
+   "低分辨率",
+   "模糊",
+   "噪点",
+   "过曝",
+   "死黑",
+   "低饱和度泥灰",
+   "AI 涂抹感"
+  ],
+  "structure": [
+   "变形人偶",
+   "扭曲建筑",
+   "透视错乱",
+   "多余肢体",
+   "穿模",
+   "悬空无阴影",
+   "比例失真成大场景"
+  ],
+  "content": [
+   "水印",
+   "文字",
+   "logo",
+   "边框",
+   "多余物体",
+   "杂乱的背景杂物",
+   "真人摄影肖像"
+  ],
+  "style": [
+   "水彩画",
+   "厚涂油画",
+   "过度饱和",
+   "塑料廉价感",
+   "卡通大眼",
+   "游戏 CG 感过强"
+  ]
+ },
+ "models": {
+  "doubao": {
+   "label": "豆包 / 即梦（字节）",
+   "negative_support": "prompt_inline",
+   "param_hint": "在提示词末尾以「负面词：」形式内联；比例在对话框或生成面板选择",
+   "default_ratio": "3:4",
+   "commercial_note": "商用条款口径以官方协议最新章节为准，上线前须复核；详见 references/platform-terms.md"
+  },
+  "seedream": {
+   "label": "Seedream / 即梦绘画",
+   "negative_support": "prompt_inline",
+   "param_hint": "中文提示词语义理解好，负面词内联即可；可用智能画布做局部重绘补细节",
+   "default_ratio": "3:4",
+   "commercial_note": "同上，须复核官方协议"
+  },
+  "midjourney": {
+   "label": "Midjourney",
+   "negative_support": "param_no",
+   "param_hint": "负面词改用 --no 参数；追加 --ar 比例 --style raw --s 100",
+   "default_ratio": "3:4",
+   "commercial_note": "付费版可商用，公司主体商用需更高档订阅；详见 references/platform-terms.md"
+  },
+  "sdxl": {
+   "label": "Stable Diffusion / SDXL",
+   "negative_support": "separate_field",
+   "param_hint": "负面词填独立 negative prompt 输入框；建议 CFG 5-7、步数 30-40",
+   "default_ratio": "3:4",
+   "commercial_note": "基础模型可商用，社区 LoRA 多为非商用，逐个核 license"
+  }
+ },
+ "ratios": {
+  "3:4": "小红书 / 手机壁纸 / 商品主图竖版",
+  "1:1": "头像 / 方版封面",
+  "16:9": "横版 Banner / 视频封面",
+  "9:16": "短视频全屏 / 竖屏故事"
+ },
+ "delivery_modes": {
+  "scene": {
+   "zh_suffix": "胶片质感，浅景深，高清细节，氛围感",
+   "en_suffix": "film grain, shallow depth of field, high detail, cinematic atmosphere",
+   "desc": "纯场景图：适合内容流量、壁纸、封面"
+  },
+  "figure": {
+   "zh_suffix": "收藏级数字手办产品图，亚克力展示台，透明包装盒，产品级布光，高清细节",
+   "en_suffix": "collectible digital figurine product shot, acrylic display base, clear packaging box, studio product lighting, high detail",
+   "desc": "数字手办图：带包装与展示台，可直接做礼物/定制类目主图"
+  },
+  "diorama": {
+   "zh_suffix": "博物馆立体布景，可看见容器边缘与外部真实环境，高清细节",
+   "en_suffix": "museum diorama, container edges and surrounding real environment visible, high detail",
+   "desc": "布景图：容器边缘入画，真实桌面环境做对比，尺度感最强"
+  }
+ },
+ "negative_layers_en": {
+  "quality": [
+   "low resolution",
+   "blurry",
+   "noise",
+   "overexposed",
+   "crushed blacks",
+   "muddy desaturated colors",
+   "AI smearing"
+  ],
+  "structure": [
+   "deformed figures",
+   "warped architecture",
+   "broken perspective",
+   "extra limbs",
+   "clipping",
+   "floating objects without shadow",
+   "scale reading as a full-size scene"
+  ],
+  "content": [
+   "watermark",
+   "text",
+   "logo",
+   "border",
+   "extra objects",
+   "cluttered background",
+   "photographic portrait of a real person"
+  ],
+  "style": [
+   "watercolor painting",
+   "thick oil painting",
+   "oversaturated",
+   "cheap plastic look",
+   "cartoon big eyes",
+   "overdone game CG"
+  ]
+ },
+ "note_en_layers": "negative_layers_en 与 negative_layers 逐位对应（同层同序）。中文提示词内联中文负面词，英文提示词与 Midjourney 的 --no 用本表，避免把中文负面词塞进英文提示词。",
+ "unified_caliber": {
+  "version": "1.16.3",
+  "primary_quantity": "face_box_px：macOS Vision 面部矩形宽（可复算）",
+  "definition_image": "references/口径示意框.png",
+  "channel_B": "B：512x512 原图裁框（以脸中心）→ LANCZOS 3x → macOS Vision VNDetectFaceRectanglesRequest Rev3 → 框宽 /3 折回原图；IoU>0.30 或近邻且宽比>0.55 做 NMS",
+  "channel_A": "A：320x320 裁框 4x，同一 Vision Rev3 + 同一 NMS",
+  "AB_agreement": {
+   "n": 36,
+   "mean_B_over_A": 1.003,
+   "sd": 0.025,
+   "min": 0.93,
+   "max": 1.08,
+   "conclusion": "裁框尺寸与放大倍率对读数影响 <7%，通道稳健"
+  },
+  "coverage": "41 张样本，B 检出 38；未检出 3 张为 T5（极小人物）、B1（背影）、B3（手部无脸），均不适用脸宽判读线",
+  "NMS_fix": "第七批用「中心距+宽差」去重，T1/T2/H2 同一张脸被重复检出 2-3 次、H2 还出现只套半张脸的局部误检；本批改 IoU-NMS 后全部收敛为 1 张脸",
+  "caliber_definition": {
+   "face_px": "人工主口径：脸部左右边界（含耳廓／脸颊外缘，不含蓬松头发、帽子、头饰）之间的水平宽度；定义图 口径示意框.png",
+   "head_px_wrong": "含蓬松头发的头部最宽处，第七批独立标注员误量到这里",
+   "face_box_px": "自动检测面部矩形宽，可复算但与 face_px 不是同一个量",
+   "human_to_box": {
+    "n": 7,
+    "mean": 1.078,
+    "sd": 0.1,
+    "min": 0.952,
+    "max": 1.222,
+    "cv_pct": 9.2,
+    "null": [
+     "T4（三人戴兜帽、脸在阴影里，边界无法判断，按口径弃权）"
+    ],
+    "previous_without_diagram": {
+     "mean": 1.503,
+     "sd": 0.299,
+     "source": "第七批 repeat/ruler/盲标注C.json"
+    },
+    "finding": "配示意框后人工读数从 +50.3% 系统性偏差收敛到 +7.8%（sd 10%）；口径差主要来自边界定义缺失，不是人眼精度"
+   },
+   "rule": "同一批图只准用一种量法；跨口径数字禁止直接比较；人工读数误差 ±8px，且 <20px 的小脸人工无法可靠量边界"
+  },
+  "human_to_box": {
+   "n": 7,
+   "mean": 1.078,
+   "sd": 0.1,
+   "min": 0.952,
+   "max": 1.222,
+   "cv_pct": 9.2,
+   "null": [
+    "T4（三人戴兜帽、脸在阴影里，边界无法判断，按口径弃权）"
+   ],
+   "previous_without_diagram": {
+    "mean": 1.503,
+    "sd": 0.299,
+    "source": "第七批 repeat/ruler/盲标注C.json"
+   },
+   "finding": "配示意框后人工读数从 +50.3% 系统性偏差收敛到 +7.8%（sd 10%）；口径差主要来自边界定义缺失，不是人眼精度"
+  },
+  "semantic_judgement": {
+   "method": "24 张样本按 B 通道裁框统一缩到 600x600 等大格子；独立判读员在不知任何读数和旧结论的前提下四选一；主判读者抽查 12 格，12/12 一致",
+   "levels": {
+    "色块": {
+     "n": 1,
+     "detected": 0,
+     "undetected": 1,
+     "min": null,
+     "max": null,
+     "median": null
+    },
+    "朝向可辨": {
+     "n": 6,
+     "detected": 6,
+     "undetected": 0,
+     "min": 16.3,
+     "max": 64.3,
+     "median": 31.0
+    },
+    "五官可辨": {
+     "n": 13,
+     "detected": 13,
+     "undetected": 0,
+     "min": 37.3,
+     "max": 84.7,
+     "median": 55.7
+    },
+    "主图级": {
+     "n": 4,
+     "detected": 4,
+     "undetected": 0,
+     "min": 216.0,
+     "max": 303.7,
+     "median": 267.0
+    }
+   },
+   "transition_band": {
+    "px": "31–42",
+    "note": "A0 37.3px 判五官可辨、A3 38.0px 判朝向可辨；同一读数可落两级，禁止硬阈值"
+   },
+   "outliers": {
+    "V02": "64.3px 仍判朝向可辨（双眼暗点、鼻梁一道影）",
+    "R08": "31.0px 因墨镜遮眼判朝向可辨"
+   },
+   "gap": {
+    "px": "85–216",
+    "note": "完全无样本。旧「>=60px 可做主图」把这段当主图级，但本批 60–85px 的 6 张（A0r/A1/T9/P1/T6/V01）全部只判五官可辨"
+   },
+   "batch_1.9.0": {
+    "cells": 33,
+    "method": "匿名 K 码 + 随机打乱 + 600x600 等大格子，两名判读员互不知情、均不知读数",
+    "note": "取代 v1.8.0 的「1 名独立判读员全量 + 主判读者抽查 12 格」，后者标题里的「12/12 一致」不能当全量一致性"
+   },
+   "historical": true,
+   "historical_note": "v1.11.0 的 24 张样本与 42–85/85–216/216 只作历史记录；当前阈值见 current_thresholds / SKILL.md。"
+  },
+  "falsified": [
+   "旧判读线 12／22／60 是在无法复算的旧人工口径下标定的，锚点数字本身与图片对应不上（H1 旧标 125px、统一实测 263.3px；T3 旧标 11px、统一实测 28.7px）",
+   "旧「≥60px 可做主图」：60–85px 的 6 张全部只判五官可辨，主图级最早出现在 216px",
+   "旧「22–60px 五官可辨」：新口径下五官可辨稳定区是 42–85px，且 31–42px 是重叠过渡带",
+   "第七批「人工/自动恒为 1.503×」：配示意框后收敛到 1.078×，说明那是口径定义问题而非人眼精度",
+   "v1.8.0「85–216px 完全无样本、禁止外推」：第九批补齐 124／127／129／130px 四点，均判主图级",
+   "v1.8.0「主图级 ≥216」被本批宽口径下移到 124px：同一批判读员把 124–130px 全判主图级，与 216 相差 1.7 倍，属判读宽严而非感知突变",
+   "「主图级是像素的函数」：同为 82.7px，T6 判主图级、P1 判五官可辨；档位是（像素 × 清晰度 × 朝向遮挡）的函数",
+   "「82.7px 同像素可落两级」：关键点重测为 89.4 vs 82.9px，是矩形框 8.1% 的量测误差，不是感知突变（v1.9.0 结论收回一半）",
+   "「用自动关键点／检测器可以判人眼可辨性」：Vision 在 IOD 3.9px（脸 16.3px）上仍输出完整双眼 6 点，关键点由先验补全（v1.10.0）",
+   "「清晰度指标能判主图级」：raw 与归一化共 6 个指标 AUC 0.057–0.507，方向不一致且被内容混杂（v1.10.0）",
+   "「主图级＝A∧B∧C 三项与运算」（v1.10.0）：两位盲勾选员回测 acc 0.793／0.724，均低于单一 px≥80 的 0.966；分叉带 7/7 全过（v1.11.0）",
+   "「B 材质质感可辨」作为主图门槛：33 格上两位勾选员全判可辨，因为措辞含衣料褶皱，与脸无关（v1.11.0）",
+   "「A 五官四件全可辨」作为主图门槛：侧脸只露一只眼，必然不成立，把 T1 303.7px、T2 270.7px 两张主图级误杀（v1.11.0）",
+   "「把判断拆成可勾选清单会更客观、更可复现」：四档三人 κ 0.796–0.845、28/33 全同；拆成七项后 eyes κ 0.45、smudge κ 0.28（v1.11.0）",
+   "「原图 face_box_px ≥124 就是主图级」——v1.13.0 投放实验推翻：投到 750 宽详情页后这批只剩 91–95px，9 张里 8 张判「五官可辨」，没有一张到「五官清楚」。≥124 只在原图 1:1 或更大投放上成立。"
+  ],
+  "remaining": [
+   "px≥80 的两个反例尚未被任何变量解释：P1 82.7px 三人全判五官可辨、A1 64.3px 三人中两人判主图级，二者差异不在尺寸、不在材质、不在轴向",
+   "判读刻度仍无金标准：三人 κ 0.80–0.85 只证明可复现，不证明刻度对；三人都可能整体偏宽或偏严",
+   "矩形框误差 sd 3.92% 只在 32 格上量过；关键点框在 <20px 脸上可能由模型先验补全（T4 已见）",
+   "预算公式（体高/5.2×0.58）仍未在统一口径下重标定，仅供下单前量级参考",
+   "检测通道是 macOS Vision 平台专用，未做跨平台复现；ImageGen 无 seed，量到的只能是调用间方差",
+   "本轮未做「同一人先勾清单再判档位」的组内对照，因此无法区分「清单无效」与「清单在别人手里无效」",
+   "80–124px 分叉带在投放口径下不再分叉：投放 750 后 58.6–95.2px 全落「五官可辨」，无一到「五官清楚」。分叉带是原图口径的产物；按投放口径判档即可绕开，但它仍未解释 P1 82.7 / A1 64.3 这两个反例。",
+   "投放口径的门槛（96–122px）只在一个视觉后端、9 张图上定过，没有跨判读员复核。"
+  ],
+  "evidence": "release/real-gen/figure-pass/recalibrate/判读线标定表.json + 第八批-README.md + 第十批/（测量汇总：关键点原始.json｜客观指标.json｜回测.json｜锐度比.json｜脸内对比度.json） + 第十一批/（judgeC.json｜judgeE-勾选.json｜judgeD-档位.json｜回测-清单.json｜回测-补充.json）",
+  "recalibrated_thresholds_v180": {
+   "note": "v1.8.0 单判读员口径，2026-11 第九批双人盲判读后降为「严口径」，仅作历史与保守报价用",
+   "rows": [
+    {
+     "level": "色块",
+     "face_box_px": "检测不召回／<~16",
+     "face_px_approx": "无法人工量",
+     "evidence": "T5、B1、B3；T4 16.3px 是能检出的最小样本"
+    },
+    {
+     "level": "朝向可辨",
+     "face_box_px": "16–~35",
+     "face_px_approx": "≈17–38",
+     "evidence": "T4 16.3 / T3 28.7 / R08 31.0 / T7 31.0"
+    },
+    {
+     "level": "过渡带（朝向↔五官）",
+     "face_box_px": "31–42",
+     "face_px_approx": "≈33–45",
+     "evidence": "A0 37.3 五官 / A3 38.0 朝向，重叠"
+    },
+    {
+     "level": "五官可辨",
+     "face_box_px": "~42–85（稳定）",
+     "face_px_approx": "≈45–92",
+     "evidence": "13 张，median 55.7；V02 64.3 为保守例外"
+    },
+    {
+     "level": "未测空档",
+     "face_box_px": "85–216",
+     "face_px_approx": "≈92–233",
+     "evidence": "无样本，禁止外推，不得据此定价"
+    },
+    {
+     "level": "主图级",
+     "face_box_px": "≥216（有证据）",
+     "face_px_approx": "≈≥233",
+     "evidence": "H2 216 / H1 263 / T2 270.7 / T1 303.7，均为 high 把握"
+    }
+   ]
+  },
+  "recalibrated_thresholds": [
+   {
+    "level": "色块",
+    "face_box_px": "检测不召回／<~16",
+    "strict": "色块",
+    "loose": "色块",
+    "evidence": "T5、B1、B3；T4 16.3 是能检出的最小样本"
+   },
+   {
+    "level": "朝向可辨",
+    "face_box_px": "16–~31",
+    "strict": "朝向可辨",
+    "loose": "朝向可辨",
+    "evidence": "T4 16.3 / R08 31.0 / T7 31.0（T7 宽口径一票五官、一票朝向）"
+   },
+   {
+    "level": "过渡带",
+    "face_box_px": "28.7–42",
+    "strict": "朝向可辨",
+    "loose": "五官可辨",
+    "evidence": "T3 28.7、A0 37.3、A3 38.0：同一读数落两级"
+   },
+   {
+    "level": "五官可辨",
+    "face_box_px": "~42–80",
+    "strict": "五官可辨",
+    "loose": "五官可辨",
+    "evidence": "13 张，median 55.7；两口径在此段一致"
+   },
+   {
+    "level": "口径分叉带",
+    "face_box_px": "80–124",
+    "strict": "五官可辨",
+    "loose": "主图级",
+    "evidence": "同为 82.7px：T6 两人同判主图级、P1 两人同判五官可辨；64.3px 的 A1 也出现一票主图"
+   },
+   {
+    "level": "主图级",
+    "face_box_px": "124–216（第九批补齐）",
+    "strict": "主图级",
+    "loose": "主图级",
+    "evidence": "G7 124 / G9 127 / G4 129 / G8 130，两名判读员全部判主图级"
+   },
+   {
+    "level": "主图级（宽裕）",
+    "face_box_px": "≥216",
+    "strict": "主图级",
+    "loose": "主图级",
+    "evidence": "H2 216 / H1 263 / T2 271 / T1 304，三批判读员一致"
+   }
+  ],
+  "judge_consistency": {
+   "batch": "第九批",
+   "date": "2026-11-14",
+   "design": "33 格（第八批 24 格 + 本批 9 格）匿名 K 码、随机打乱、600x600 等大格子；两名互不知情的判读员各自全量四选一，均不知读数与旧结论",
+   "cells": 33,
+   "new_cells": 9,
+   "judges": 2,
+   "agreement": {
+    "agree": 29,
+    "rate": 0.879,
+    "cohen_kappa": 0.796,
+    "linear_weighted_kappa": 0.932
+   },
+   "distribution": {
+    "judge_A": {
+     "五官可辨": 16,
+     "主图级": 14,
+     "朝向可辨": 3
+    },
+    "judge_B": {
+     "五官可辨": 13,
+     "主图级": 16,
+     "朝向可辨": 3,
+     "色块": 1
+    },
+    "judge_v180_same24cells": {
+     "五官可辨": 13,
+     "朝向可辨": 6,
+     "主图级": 4,
+     "色块": 1
+    }
+   },
+   "disagreements": [
+    "A1 64.3px：A 判五官可辨 / B 判主图级",
+    "V01 84.7px：A 判五官可辨 / B 判主图级",
+    "T7 31.0px：A 判五官可辨 / B 判朝向可辨",
+    "T5（无脸）：A 判朝向可辨 / B 判色块"
+   ],
+   "cross_round_24_cells": {
+    "agree_judge_A": 18,
+    "agree_judge_B": 18,
+    "shifted_up": 8,
+    "shifted_down": 0,
+    "conclusion": "两名新判读员系统性比 v1.8.0 更宽（8 格上移、0 格下移）。kappa 0.796 只证明同一套指令下可复现，**不能证明刻度本身有效**——没有金标准。"
+   },
+   "same_px_two_levels": [
+    {
+     "px": 82.7,
+     "T6": "主图级（两人一致）",
+     "P1": "五官可辨（两人一致）"
+    },
+    {
+     "px": 64.3,
+     "V02": "五官可辨（两人一致）",
+     "A1": "A 五官 / B 主图"
+    }
+   ],
+   "instruction_effect": "本批判读指令把「五官可辨」定义成「能认出眼鼻嘴的位置或形状，哪怕只是暗点、唇线」，措辞比 v1.8.0 宽，是漂移的可能来源之一，无法排除",
+   "product_rule": "报价按严口径（124 与 216 之间取保守），宣传按宽口径；引用判读线必须说明用的是哪一列"
+  },
+  "box_measurement_error": {
+   "batch": "第十批",
+   "n": 32,
+   "primary": "face_landmarks_bin（VNDetectFaceLandmarksRequest Rev3，1536 裁框 /3）",
+   "compare": "face_box_px（VNDetectFaceRectanglesRequest Rev3，通道 B）",
+   "relative_bias_pct": {
+    "mean": 1.42,
+    "sd": 3.92,
+    "min": -6.3,
+    "max": 14.7
+   },
+   "within_3pct": 0.75,
+   "worst_cells": [
+    {
+     "tag": "T4",
+     "rect": 16.3,
+     "landmark": 18.7,
+     "delta_pct": 14.7
+    },
+    {
+     "tag": "A1",
+     "rect": 64.3,
+     "landmark": 70.0,
+     "delta_pct": 8.9
+    },
+    {
+     "tag": "T6",
+     "rect": 82.7,
+     "landmark": 89.4,
+     "delta_pct": 8.1
+    },
+    {
+     "tag": "R08",
+     "rect": 31.0,
+     "landmark": 32.9,
+     "delta_pct": 6.1
+    },
+    {
+     "tag": "T1",
+     "rect": 303.7,
+     "landmark": 321.5,
+     "delta_pct": 5.9
+    }
+   ],
+   "by_band": {
+    "0-60px": {
+     "n": 13,
+     "mean": 1.13,
+     "sd": 4.98
+    },
+    "60-100px": {
+     "n": 10,
+     "mean": 1.99,
+     "sd": 3.55
+    },
+    "100-200px": {
+     "n": 4,
+     "mean": -0.29,
+     "sd": 1.17
+    },
+    "200-400px": {
+     "n": 5,
+     "mean": 2.38,
+     "sd": 3.14
+    }
+   },
+   "implication": "矩形框比关键点框系统性小约 1.4%，2σ 约 ±8%。所有阈值必须当 ±8% 区间读；80 与 86px 不许当分档依据。v1.9.0 的「82.7px 同像素两级」前提即此误差所致：T6 实为 89.4px。"
+  },
+  "landmark_geometry": {
+   "batch": "第十批",
+   "note": "关键点几何量彼此高度共线，都是脸宽的另一种写法，不能当独立判据。",
+   "collinearity": [
+    {
+     "metric": "iod_px",
+     "r_vs_face_width": 0.9708,
+     "slope": 0.317,
+     "intercept": 4.52
+    },
+    {
+     "metric": "eye_w_px",
+     "r_vs_face_width": 0.9804,
+     "slope": 0.147,
+     "intercept": 1.09
+    },
+    {
+     "metric": "mouth_w_px",
+     "r_vs_face_width": 0.9894,
+     "slope": 0.254,
+     "intercept": 2.16
+    },
+    {
+     "metric": "eye_open_px",
+     "r_vs_face_width": 0.976,
+     "slope": 0.065,
+     "intercept": -0.78
+    },
+    {
+     "metric": "nose_h_px",
+     "r_vs_face_width": 0.9883,
+     "slope": 0.261,
+     "intercept": -2.15
+    }
+   ],
+   "rect_vs_landmark_box": {
+    "r": 0.9991,
+    "slope": 1.026
+   }
+  },
+  "objective_criteria_trials": {
+   "batch": "第十批",
+   "date": "2026-11-14",
+   "question": "能不能用一个客观可测量替代人眼判「主图级」？",
+   "answer": "不能。三类共 24 个指标在 29 格一致判读上全部失败，无一条可作为独立判级器。",
+   "design": "以第九批 29 格双人一致判读为 ground truth（主图级 14 / 其余 15），算 Mann–Whitney AUC 与最大化 balanced accuracy 的阈值。",
+   "attempts": [
+    {
+     "name": "几何量（IOD / 眼宽 / 嘴宽）",
+     "auc": {
+      "iod_px": 1.0,
+      "eye_w_px": 1.0,
+      "mouth_w_px": 1.0,
+      "face_box_px": 0.993
+     },
+     "verdict": "假成功：与脸宽 r=0.971–0.989，实质是同一变量换单位。AUC 上限就是脸宽自己的 0.993，多出的 0.007 来自 29 格里 1 格的落点差。"
+    },
+    {
+     "name": "朝向代理（IOD / 框宽）",
+     "auc": {
+      "iod_ratio": 0.512
+     },
+     "verdict": "无效：同像素反例的 iod_ratio 几乎相同（P1 0.374 / T6 0.373），Vision 关键点不反映肉眼可见的转头。"
+    },
+    {
+     "name": "清晰度（raw Laplacian / 梯度 / 归一化）",
+     "auc": {
+      "lap_var": 0.067,
+      "grad_mean": 0.057,
+      "lap_var_norm": 0.071
+     },
+     "verdict": "方向反转且被内容混杂：小脸待在高纹理全景里，大脸是光滑皮肤，能量低反而更像主图。"
+    },
+    {
+     "name": "内容归一化清晰度（脸 / 环带）与脸内对比度",
+     "auc": {
+      "lap_ratio": 0.4,
+      "grad_ratio": 0.381,
+      "contrast_ratio": 0.507,
+      "span": 0.39,
+      "znorm": 0.393
+     },
+     "verdict": "仍然无效。但在反例对上有效：P1 lap_ratio 0.644 / span 0.075，均为 29 格最低；T6 1.787 / 0.218。只能当复核触发器，不能当判级器（单例 n=1）。"
+    }
+   ],
+   "key_warning": "Vision 关键点在 IOD 仅 3.9px 的脸（T4，16.3px）上照样输出完整双眼 6 点轮廓、眼裂 0.81px。关键点存在只说明模型见过脸，不说明像素里有结构——任何「用检测器判可辨性」的方案都是伪方案。"
+  },
+  "main_image_rule": {
+   "batch": "第十批",
+   "derivation": "对 33 格 judgeA/judgeB 的 detail 字段做词频统计反推，不是先验设计。",
+   "gates": [
+    {
+     "code": "A",
+     "name": "五官结构成立",
+     "words": "眉、双眼、鼻梁/鼻翼、唇线「逐个可辨」",
+     "cited": "鼻 28/24 次、唇线 31/31 次（A/B）"
+    },
+    {
+     "code": "B",
+     "name": "材质质感可辨",
+     "words": "皮肤质感、皮衣褶皱、兜帽缝线、脸颊污渍",
+     "cited": "11–12 / 15–16 次（A/B）"
+    },
+    {
+     "code": "C",
+     "name": "尺寸够",
+     "words": "「脸偏小」「指甲盖大小」「只剩几像素」",
+     "cited": "仅作否决语出现"
+    }
+   ],
+   "rule": "A ∧ B ∧ C 全成立才是主图级，缺一项掉一档。",
+   "worked_examples": [
+    {
+     "tag": "P1",
+     "px": 82.7,
+     "missing": "C",
+     "judge_B_quote": "湿亮皮肤质感可见但脸偏小",
+     "level": "五官可辨"
+    },
+    {
+     "tag": "T7",
+     "px": 31.0,
+     "missing": "A",
+     "judge_B_quote": "眼鼻嘴仅剩模糊暗影、不能逐个认出",
+     "level": "朝向可辨"
+    },
+    {
+     "tag": "T6",
+     "px": 82.7,
+     "missing": null,
+     "level": "主图级"
+    }
+   ],
+   "disagreement_cause": "4 处分歧里 2 处（A1 64.3px、V01 84.7px）是判读员 B 把 B 项算进主图门槛、A 不算：同一张图描述几乎一致，档位差一级。T5 是「能否辨朝向」，T7 是「暗影算不算五官」。",
+   "validated": false,
+   "validation_plan": "让第三个人按 A/B/C 逐项勾完 33 格，算与像素判读的一致率与 κ。回测完成前，此规则是解释模型，不是判级器。",
+   "status_v1110": "回测失败，已降为描述清单；勿用作判级器（见 checklist_backtest）",
+   "backtest": {
+    "batch": "第十一批",
+    "result": "acc 0.793／κ 0.588（C）、0.724／0.458（E）；对照 px≥80 为 0.966／0.931",
+    "reasons": [
+     "B 项 33/33 恒真",
+     "A 项误杀侧脸（T1/T2）",
+     "C 项是尺寸读数改写且一致率最低",
+     "分叉带 7/7 全过，零分辨力"
+    ]
+   }
+  },
+  "evidence_note": "第十批、第十一批均零新出图、零 credits，全部在第九批 cropB 与第八批 uniform_crop_b 的 1536 裁框上复算；analyze_checklist.py 与 supp_check.py 可独立重跑。",
+  "checklist_backtest": {
+   "batch": "第十一批",
+   "date": "2026-11-14",
+   "question": "v1.10.0 的「主图级＝A 五官结构 ∧ B 材质质感 ∧ C 尺寸够」能不能当判级器？",
+   "answer": "不能。两名互不知情的勾选员 + 一名只判档位的第三人，33 格回测：规则准确率 0.79／κ 0.59，低于单一阈值 face_box_px ≥ 80 的 0.97／κ 0.93。",
+   "design": {
+    "checklist_C": "只勾七项（眉/双眼/鼻/唇线/材质/涂抹/尺寸），不知规则、不知读数、不给档位",
+    "checklist_E": "同指令第二人，用于测清单本身的可复现性",
+    "levels_D": "只判四档，四档原文与 v1.9.0 完全一致，用于测档位跨人复现",
+    "ground_truth": "第九批 A/B 共识 29 格（主图 14 / 其余 15）；另以三人多数票 33 格做敏感性检验",
+    "cost": "零新出图、零 credits；全部在已有 33 格裁框上复算"
+   },
+   "item_reliability": {
+    "brow": {
+     "agree": 32,
+     "rate": 0.9697,
+     "kappa_raw": 0.8429,
+     "kappa_binarized": 0.8406,
+     "dist_C": {
+      "可辨": 30,
+      "不可辨": 3
+     },
+     "dist_E": {
+      "不确定": 1,
+      "可辨": 29,
+      "不可辨": 3
+     }
+    },
+    "eyes": {
+     "agree": 27,
+     "rate": 0.8182,
+     "kappa_raw": 0.4545,
+     "kappa_binarized": 0.5217,
+     "dist_C": {
+      "可辨": 27,
+      "不可辨": 6
+     },
+     "dist_E": {
+      "不可辨": 4,
+      "可辨": 26,
+      "不确定": 3
+     }
+    },
+    "nose": {
+     "agree": 33,
+     "rate": 1.0,
+     "kappa_raw": 1.0,
+     "kappa_binarized": 1.0,
+     "dist_C": {
+      "可辨": 31,
+      "不可辨": 2
+     },
+     "dist_E": {
+      "可辨": 31,
+      "不可辨": 2
+     }
+    },
+    "lip": {
+     "agree": 30,
+     "rate": 0.9091,
+     "kappa_raw": 0.5438,
+     "kappa_binarized": 0.5308,
+     "dist_C": {
+      "可辨": 31,
+      "不可辨": 2
+     },
+     "dist_E": {
+      "不确定": 3,
+      "可辨": 28,
+      "不可辨": 2
+     }
+    },
+    "texture": {
+     "agree": 33,
+     "rate": 1.0,
+     "kappa_raw": null,
+     "kappa_binarized": null,
+     "dist_C": {
+      "可辨": 33
+     },
+     "dist_E": {
+      "可辨": 33
+     }
+    },
+    "smudge": {
+     "agree": 26,
+     "rate": 0.7879,
+     "kappa_raw": 0.2781,
+     "kappa_binarized": 0.5217,
+     "dist_C": {
+      "轻度": 26,
+      "无": 3,
+      "明显": 4
+     },
+     "dist_E": {
+      "明显": 3,
+      "轻度": 29,
+      "无": 1
+     }
+    },
+    "size": {
+     "agree": 23,
+     "rate": 0.697,
+     "kappa_raw": 0.551,
+     "kappa_binarized": 0.6405,
+     "dist_C": {
+      "小": 12,
+      "大": 9,
+      "中": 12
+     },
+     "dist_E": {
+      "小": 7,
+      "大": 14,
+      "中": 12
+     }
+    }
+   },
+   "rule_as_classifier": {
+    "C: A∧B∧C": {
+     "n": 29,
+     "tp": 12,
+     "fp": 4,
+     "fn": 2,
+     "tn": 11,
+     "acc": 0.7931,
+     "sens": 0.8571,
+     "spec": 0.7333,
+     "kappa": 0.5877
+    },
+    "C: A∧C（去 B）": {
+     "n": 29,
+     "tp": 12,
+     "fp": 4,
+     "fn": 2,
+     "tn": 11,
+     "acc": 0.7931,
+     "sens": 0.8571,
+     "spec": 0.7333,
+     "kappa": 0.5877
+    },
+    "C: A∧B（去 C）": {
+     "n": 29,
+     "tp": 12,
+     "fp": 12,
+     "fn": 2,
+     "tn": 3,
+     "acc": 0.5172,
+     "sens": 0.8571,
+     "spec": 0.2,
+     "kappa": 0.0558
+    },
+    "C: A 单独": {
+     "n": 29,
+     "tp": 12,
+     "fp": 12,
+     "fn": 2,
+     "tn": 3,
+     "acc": 0.5172,
+     "sens": 0.8571,
+     "spec": 0.2,
+     "kappa": 0.0558
+    },
+    "C: A(≥3/4)∧C": {
+     "n": 29,
+     "tp": 14,
+     "fp": 5,
+     "fn": 0,
+     "tn": 10,
+     "acc": 0.8276,
+     "sens": 1.0,
+     "spec": 0.6667,
+     "kappa": 0.6588
+    },
+    "C: 双眼可辨∧C": {
+     "n": 29,
+     "tp": 12,
+     "fp": 4,
+     "fn": 2,
+     "tn": 11,
+     "acc": 0.7931,
+     "sens": 0.8571,
+     "spec": 0.7333,
+     "kappa": 0.5877
+    },
+    "C: C 单独": {
+     "n": 29,
+     "tp": 14,
+     "fp": 5,
+     "fn": 0,
+     "tn": 10,
+     "acc": 0.8276,
+     "sens": 1.0,
+     "spec": 0.6667,
+     "kappa": 0.6588
+    },
+    "C: 涂抹不严重∧C": {
+     "n": 29,
+     "tp": 14,
+     "fp": 5,
+     "fn": 0,
+     "tn": 10,
+     "acc": 0.8276,
+     "sens": 1.0,
+     "spec": 0.6667,
+     "kappa": 0.6588
+    },
+    "E: A∧B∧C": {
+     "n": 29,
+     "tp": 14,
+     "fp": 8,
+     "fn": 0,
+     "tn": 7,
+     "acc": 0.7241,
+     "sens": 1.0,
+     "spec": 0.4667,
+     "kappa": 0.4579
+    },
+    "E: A∧C（去 B）": {
+     "n": 29,
+     "tp": 14,
+     "fp": 8,
+     "fn": 0,
+     "tn": 7,
+     "acc": 0.7241,
+     "sens": 1.0,
+     "spec": 0.4667,
+     "kappa": 0.4579
+    },
+    "E: A∧B（去 C）": {
+     "n": 29,
+     "tp": 14,
+     "fp": 10,
+     "fn": 0,
+     "tn": 5,
+     "acc": 0.6552,
+     "sens": 1.0,
+     "spec": 0.3333,
+     "kappa": 0.3256
+    },
+    "E: A 单独": {
+     "n": 29,
+     "tp": 14,
+     "fp": 10,
+     "fn": 0,
+     "tn": 5,
+     "acc": 0.6552,
+     "sens": 1.0,
+     "spec": 0.3333,
+     "kappa": 0.3256
+    },
+    "E: A(≥3/4)∧C": {
+     "n": 29,
+     "tp": 14,
+     "fp": 9,
+     "fn": 0,
+     "tn": 6,
+     "acc": 0.6897,
+     "sens": 1.0,
+     "spec": 0.4,
+     "kappa": 0.3916
+    },
+    "E: 双眼可辨∧C": {
+     "n": 29,
+     "tp": 14,
+     "fp": 8,
+     "fn": 0,
+     "tn": 7,
+     "acc": 0.7241,
+     "sens": 1.0,
+     "spec": 0.4667,
+     "kappa": 0.4579
+    },
+    "E: C 单独": {
+     "n": 29,
+     "tp": 14,
+     "fp": 10,
+     "fn": 0,
+     "tn": 5,
+     "acc": 0.6552,
+     "sens": 1.0,
+     "spec": 0.3333,
+     "kappa": 0.3256
+    },
+    "E: 涂抹不严重∧C": {
+     "n": 29,
+     "tp": 14,
+     "fp": 10,
+     "fn": 0,
+     "tn": 5,
+     "acc": 0.6552,
+     "sens": 1.0,
+     "spec": 0.3333,
+     "kappa": 0.3256
+    },
+    "px ≥ 124": {
+     "n": 29,
+     "tp": 9,
+     "fp": 0,
+     "fn": 5,
+     "tn": 15,
+     "acc": 0.8276,
+     "sens": 0.6429,
+     "spec": 1.0,
+     "kappa": 0.6506
+    },
+    "px ≥ 80": {
+     "n": 29,
+     "tp": 14,
+     "fp": 1,
+     "fn": 0,
+     "tn": 14,
+     "acc": 0.9655,
+     "sens": 1.0,
+     "spec": 0.9333,
+     "kappa": 0.9311
+    }
+   },
+   "vs_three_rater_majority": {
+    "px >= 80": {
+     "acc": 0.9091,
+     "sens": 0.9333,
+     "spec": 0.8889,
+     "tp": 14,
+     "fp": 2,
+     "fn": 1,
+     "tn": 16,
+     "kappa": 0.8177
+    },
+    "px >= 124": {
+     "acc": 0.8182,
+     "sens": 0.6,
+     "spec": 1.0,
+     "tp": 9,
+     "fp": 0,
+     "fn": 6,
+     "tn": 18,
+     "kappa": 0.6207
+    },
+    "C: A∧B∧C": {
+     "acc": 0.7879,
+     "sens": 0.8667,
+     "spec": 0.7222,
+     "tp": 13,
+     "fp": 5,
+     "fn": 2,
+     "tn": 13,
+     "kappa": 0.5792
+    },
+    "E: A∧B∧C": {
+     "acc": 0.7273,
+     "sens": 1.0,
+     "spec": 0.5,
+     "tp": 15,
+     "fp": 9,
+     "fn": 0,
+     "tn": 9,
+     "kappa": 0.4762
+    },
+    "C: size=大": {
+     "acc": 0.8182,
+     "sens": 0.6,
+     "spec": 1.0,
+     "tp": 9,
+     "fp": 0,
+     "fn": 6,
+     "tn": 18,
+     "kappa": 0.6207
+    },
+    "E: size=大": {
+     "acc": 0.9091,
+     "sens": 0.8667,
+     "spec": 0.9444,
+     "tp": 13,
+     "fp": 1,
+     "fn": 2,
+     "tn": 17,
+     "kappa": 0.8156
+    }
+   },
+   "three_rater_levels": {
+    "n": 33,
+    "kappa_A_B": 0.7963,
+    "kappa_A_D": 0.8403,
+    "kappa_B_D": 0.8446,
+    "agree_A_D": 30,
+    "agree_B_D": 30,
+    "agree_all3": 28,
+    "D_dist": {
+     "五官可辨": 16,
+     "主图级": 15,
+     "朝向可辨": 1,
+     "色块": 1
+    },
+    "D_vs_A_up": [
+     "R08",
+     "A1"
+    ],
+    "D_vs_A_down": [
+     "T5"
+    ],
+    "D_vs_B_up": [
+     "R08",
+     "T7"
+    ],
+    "D_vs_B_down": [
+     "V01"
+    ],
+    "disputed_cells": [
+     {
+      "tag": "A1",
+      "code": "K23",
+      "px": 64.3,
+      "A": "五官可辨",
+      "B": "主图级",
+      "D": "主图级",
+      "D_conf": "medium",
+      "D_detail": "半身近景，眼眶内虹膜与眼白清楚、唇线成立，鼻与颊上有脏点颗粒质感"
+     },
+     {
+      "tag": "V01",
+      "code": "K32",
+      "px": 84.7,
+      "A": "五官可辨",
+      "B": "主图级",
+      "D": "五官可辨",
+      "D_conf": "medium",
+      "D_detail": "正面站立，眼睛有瞳孔高光、鼻翼与上下唇线可辨，但整体偏软、面积小"
+     },
+     {
+      "tag": "T7",
+      "code": "K33",
+      "px": 31.0,
+      "A": "五官可辨",
+      "B": "朝向可辨",
+      "D": "五官可辨",
+      "D_conf": "medium",
+      "D_detail": "全身站在街心，脸部小而正，可辨双眼暗点、眉、鼻头与下抿的唇线"
+     },
+     {
+      "tag": "T5",
+      "code": "K24",
+      "px": null,
+      "A": "朝向可辨",
+      "B": "色块",
+      "D": "色块",
+      "D_conf": "medium",
+      "D_detail": "无脸：运河两岸与叶舟上全是模糊小人，头部只有发团和一小片色块，看不出任何五官与明确朝向"
+     }
+    ]
+   },
+   "failure_modes": [
+    {
+     "item": "B 材质质感",
+     "problem": "退化",
+     "evidence": "两位勾选员在 33 格上全部判「可辨」（33/33、33/33），零方差；κ 无法计算",
+     "cause": "我给的措辞是「皮肤光泽…衣料褶皱…任一种可辨即算」，衣服永远可见，这一项与脸无关"
+    },
+    {
+     "item": "A 五官结构",
+     "problem": "误杀侧脸 + 近恒真",
+     "evidence": "勾选员 C 在 T1（303.7px）、T2（270.7px）判 A 不成立（侧脸只露一只眼），而三人一致判这两张主图级；A 单独做判级器 acc 仅 0.517、κ 0.056",
+     "cause": "「四部件全可辨」在侧脸上不可能成立；同时绝大多数格都能过，方差极小"
+    },
+    {
+     "item": "C 尺寸",
+     "problem": "独扛信号且最不稳",
+     "evidence": "去掉 C，C 的规则 0.793→0.517；只用 C 一项 0.828。而 size 是七项里原始一致率最低的（69.7%、κ 0.55）",
+     "cause": "「大/中/小」三档把分叉带里的差异抹平了：P1 与 T6 都被判「中」（C）"
+    },
+    {
+     "item": "整体",
+     "problem": "不如一个数字",
+     "evidence": "29 格：C 规则 0.793/κ0.588、E 规则 0.724/κ0.458；px≥80 是 0.966/κ0.931。33 格多数票：C 规则 0.788、E 规则 0.727、px≥80 0.909",
+     "cause": "三个二值项相乘，每一项都带噪声，误差被放大"
+    },
+    {
+     "item": "分叉带",
+     "problem": "零分辨力",
+     "evidence": "80–124px 七格，两位勾选员 7/7 全过；三档判读在这一段是 A 5/7、B 6/7、D 5/7 主图级",
+     "cause": "规则设计出来就是为了解决这一段，实测在这一段完全平了"
+    }
+   ],
+   "positive_finding": {
+    "claim": "主观四档比客观清单更可复现",
+    "evidence": {
+     "kappa_A_B": 0.7963,
+     "kappa_A_D": 0.8403,
+     "kappa_B_D": 0.8446,
+     "agree_pairwise": "30/33",
+     "agree_all_three": "28/33"
+    },
+    "contrast": "同一批图拆成七项勾选后，最关键的 eyes κ 0.45、smudge κ 0.28、size 原始一致率 69.7%",
+    "implication": "拆成清单不等于更客观；把整体判断拆碎，常只是把噪声摊到更多格子里。"
+   },
+   "px80_residuals": [
+    {
+     "tag": "P1",
+     "px": 82.7,
+     "three_raters": "五官可辨",
+     "error": "误报（阈值说主图级）"
+    },
+    {
+     "tag": "A1",
+     "px": 64.3,
+     "three_raters": "两人判主图级",
+     "error": "漏报（阈值说非主图级）"
+    }
+   ],
+   "conclusion": "三项降为描述性复核清单：写验收单时说明「这张脸哪里清楚」，不用来决定能否按主图报价。报价与验收回到单一 face_box_px 阈值 + 保守侧 + ±8% 区间。"
+  },
+  "delivery_caliber_ref": "见顶层 delivery_caliber：原图口径与投放口径是两把尺，跨口径直接比较会系统性高估",
+  "current_thresholds": {
+   "version": "1.16.3",
+   "face_box_px": {
+    "color_block": "<~16",
+    "orientation": "16–~31",
+    "transition": "28.7–42",
+    "readable": "42–80",
+    "split": "80–124",
+    "main": "124–216",
+    "main_high": ">=216"
+   },
+   "note": "当前对外口径；semantic_judgement 的 42–85/85–216/216 是 v1.11.0 的历史样本，不得再当当前阈值引用。"
+  }
+ },
+ "delivery_caliber": {
+  "version": "1.15.0",
+  "claim": "识别档由「投放后的实际脸宽」决定，不由原图脸宽决定。同一条线，但必须量在投放图上。",
+  "why": "face_box_px 一直在 1024×1536 原图上量，客户看到的却不是这个尺寸。原图 127px 的脸投到 750 宽的详情页只剩 93px——按原图口径是主图级，按客户看到的口径只是五官可辨。",
+  "specs": {
+   "mobile375": {
+    "label": "手机首屏 375 宽",
+    "scale_from_1024": 0.3662
+   },
+   "detail750": {
+    "label": "详情页 750 宽",
+    "scale_from_1024": 0.7324
+   },
+   "wide1200": {
+    "label": "大图详情页 1200 宽",
+    "scale_from_1024": 1.1719
+   },
+   "retina1500": {
+    "label": "750 显示宽的 2 倍图",
+    "scale_from_1024": 1.4648
+   }
+  },
+  "design": {
+   "images": "第九批 9 张（G1–G9），原生 face_box_px 80–333",
+   "cards": "四组：A 750 整图 1:1 / B 375 整图 1:1 / C 750 裁脸抬到 600 显示 / Z 原图裁脸抬到 600 显示",
+   "raters": "一名盲判读员（不告知组别、px、文件名），四档：A 认不出人脸 / B 朝向可辨 / C 五官可辨 / D 五官清楚",
+   "why_four_groups": "A→B 测投放宽度效应，A→C 测显示倍率能否补回，C→Z 测下采样损失"
+  },
+  "thresholds": [
+   {
+    "face_px_lt": 32,
+    "verdict": "朝向可辨",
+    "evidence": "≤31 带 4/4 判 B；<16 仍按色块处理"
+   },
+   {
+    "face_px_lt": 47,
+    "verdict": "朝向可辨，偶到五官可辨",
+    "evidence": "5 张里 4B / 1C"
+   },
+   {
+    "face_px_lt": 93,
+    "verdict": "B/C 混区，不能当确定档",
+    "evidence": "11 张里 C5 / B5 / D1"
+   },
+   {
+    "face_px_lt": 122,
+    "verdict": "五官可辨为主",
+    "evidence": "8 张里 C6，尚未到五官清楚"
+   },
+   {
+    "face_px_lt": 100000000,
+    "verdict": "五官清楚为主",
+    "evidence": "12 张里 D8；4 张 C 均为暗部/逆光"
+   }
+  ],
+  "main_image_floor_delivered_px": 122,
+  "native_floor_needed": {
+   "detail750": {
+    "native_face_px": 166,
+    "note": "121.5 / 0.7324"
+   },
+   "square800": {
+    "native_face_px": 156,
+    "note": "121.5 / 0.7812"
+   },
+   "mobile375": {
+    "native_face_px": 332,
+    "note": "121.5 / 0.3662，手机首屏基本只有胸像级够"
+   }
+  },
+  "measurement": {
+   "A_detail750": {
+    "px_range": [
+     58.6,
+     243.9
+    ],
+    "levels": {
+     "C": 8,
+     "D": 1
+    }
+   },
+   "B_mobile375": {
+    "px_range": [
+     29.3,
+     121.9
+    ],
+    "levels": {
+     "B": 5,
+     "C": 3,
+     "D": 1
+    }
+   },
+   "C_zoom750": {
+    "px_range": [
+     58.6,
+     243.9
+    ],
+    "display_px": 240.0,
+    "levels": {
+     "D": 9
+    }
+   },
+   "Z_native600": {
+    "px_range": [
+     80,
+     333
+    ],
+    "display_px": 240.0,
+    "levels": {
+     "D": 8,
+     "C": 1
+    }
+   },
+   "paired_delta": {
+    "750→375": {
+     "mean": -0.56,
+     "up": 0,
+     "same": 4,
+     "down": 5
+    },
+    "整图→放大显示": {
+     "mean": 0.89,
+     "up": 8,
+     "same": 1,
+     "down": 0
+    },
+    "投放信息→原图信息": {
+     "mean": -0.11,
+     "up": 0,
+     "same": 8,
+     "down": 1
+    },
+    "整图→原图裁放": {
+     "mean": 0.78,
+     "up": 7,
+     "same": 2,
+     "down": 0
+    }
+   }
+  },
+  "findings": [
+   "算术结论（无条件成立、可复算）：投放后脸宽 = 原图 face_box_px × 投放宽/原图宽。原图 124–130px 投到 750 宽只剩 91–95px，比判它「主图级」所依据的数字低 25%。",
+   "算术后果：按原图口径判「主图级」、按投放尺寸交付，是两把尺混用。这批 91–95px 的脸，两遍判读没有一次同时判到「五官清楚」。",
+   "唯一两遍一致的「五官清楚」出现在 121.9px 与 243.9px；投 750 宽要够 122px，原图得 ≥167px。",
+   "「点开放大能救」成立：A→C（整图→放大显示）第一遍均升 0.89 档、9 张里 8 张升。",
+   "投放到 750 几乎没毁信息：C→Z（投放图放大 vs 原图放大）第一遍只差 0.11 档、9 张里 8 张同档。丢的是「不点开时的观感」，不是数据。",
+   "手机首屏 375 才是真掉档：第一遍均降 0.56 档，29–35px 只剩朝向可辨。",
+   "但以上判读层结论都被 7/18 的一致率限制：只能当方向，不能当门槛。"
+  ],
+  "rule_for_quoting": "报价判级前先问投放宽度。给了投放宽度就按投放口径判档；没给就按最窄的投放算（通常手机 375）。在原图上量完直接套 ≥124，会把 91–95px 的投放脸当主图级——实测这批全部只到五官可辨。",
+  "limitations": [
+   "「2 倍图有没有用」至今没有被检验过：现有素材一律 1024 宽，放大只是插值。判断通道上限（1024–1280）不构成对它的回答。要回答必须原生 ≥2048 渲染同一构图，再做 1024-原生@1500 与 2048-原生@1500 的配对判读。",
+   "原生 <42px 的图 Vision 不召回，量不到 px 就乘不出投放后脸宽；所以投放 ≤31px 带那 4 张全部来自原生 50–80px 的图（靠 375 档缩下去），**低端代表性缺失**，判读线下界至今只有「检测不到」这一个间接证据。",
+   "25 张里 47–93px 带占 12 张、93–122px 带只有 3 张，带内代表性不均。",
+   "v1 的「两遍只一致 7/18」仍然成立：四档判断本身不稳，任何单格读数都只能当方向。",
+   "跨后端复核三次全失败（moondream 自相矛盾、qwen2.5vl:3b 塌成 C/N 两档 κ=0.000、同一后端第二遍系统性偏宽）。",
+   "1200/1500 的结论只覆盖判读通道与这批 1024 宽素材，不覆盖人眼在真实屏幕上的观感，也不覆盖真 2 倍素材。"
+  ],
+  "evidence": "release/real-gen/delivery-size-v2/（measure_all.py、render_v2.py、make_blind.py、judge_prompt_delivery.txt、judge_blind_1.json、blind_key.json、analyze_v2.py、inventory.json、render_manifest.json、delivery_result_v2.json、cards/、blind/）",
+  "consensus_only": true,
+  "consensus_evidence": {
+   "both_B": [
+    29.3,
+    30.8
+   ],
+   "both_C": [
+    47.2,
+    58.6,
+    61.5,
+    64.5,
+    69.6,
+    93.0
+   ],
+   "both_D": [
+    121.9,
+    243.9
+   ],
+   "split": [
+    32.2,
+    34.8,
+    45.4,
+    46.5,
+    47.6,
+    90.8,
+    94.5,
+    95.2
+   ],
+   "note": "只把两遍都同档的点当证据；不一致的 8 个点（18 格里 44%）一律记为未定，不插值。"
+  },
+  "reliability": {
+   "design": "同一批 18 张卡（A/B 两组）发出两次独立盲判读，第二次不知道第一次结果",
+   "agreement": "7/18 = 0.389（A 组 4/9、B 组 3/9）",
+   "direction": "第二遍系统性偏宽：A 组 1 D → 5 D，B 组 1 D → 4 D",
+   "same_as_v190": "与 v1.9.0 人类判读「跨轮 18/24、8 上移 0 下移」同型：偏的不是噪声，是系统性宽松漂移",
+   "consequence": "投放口径的四档判读不能定验收线，只能取两遍共识区间"
+  },
+  "v2_evidence": {
+   "design": "v1 每档只有 1 张图，分不清「像素够了」与「这张图本身画得清」。v2 把仓库里全部 1024×1536 整图（49 张）重测，得到 25 张可测；按 750 宽投放后的脸宽分带，每带 ≥3 张；4 档规格 × 25 = 100 张卡；抽 40 张（10 图 × 4 档）做匿名盲判读（K01–K40，判完才解 key）。",
+   "band_coverage": {
+    "≤31": 0,
+    "31–47": 5,
+    "47–93": 12,
+    "93–122": 3,
+    "≥122": 5
+   },
+   "by_spec": {
+    "M375": {
+     "n": 10,
+     "levels": {
+      "B": 7,
+      "C": 2,
+      "D": 1
+     },
+     "mean_score": 2.4
+    },
+    "D750": {
+     "n": 10,
+     "levels": {
+      "C": 5,
+      "B": 2,
+      "D": 3
+     },
+     "mean_score": 3.1
+    },
+    "W1200": {
+     "n": 10,
+     "levels": {
+      "B": 3,
+      "C": 4,
+      "D": 3
+     },
+     "mean_score": 3.0
+    },
+    "R1500": {
+     "n": 10,
+     "levels": {
+      "B": 2,
+      "C": 5,
+      "D": 3
+     },
+     "mean_score": 3.1
+    }
+   },
+   "paired": {
+    "375→750": {
+     "mean": 0.7,
+     "up": 6,
+     "same": 4,
+     "down": 0
+    },
+    "750→1200": {
+     "mean": -0.1,
+     "up": 1,
+     "same": 7,
+     "down": 2
+    },
+    "750→1500": {
+     "mean": 0.0,
+     "up": 2,
+     "same": 6,
+     "down": 2
+    },
+    "1200→1500": {
+     "mean": 0.1,
+     "up": 1,
+     "same": 9,
+     "down": 0
+    }
+   },
+   "channel_ceiling": {
+    "finding": "750 / 1200 / 1500 三档判读无差别，尽管后两档脸在画面上大 1.6–2 倍。原因是判读通道会把 >768px 的输入等比缩到自己的画布，而等比缩放不改变脸占画面的比例。按判读有效脸宽重算：1200 与 1500 都是 38–250px，与 750 的 37–244px 几乎重合。",
+    "consequence": "这个通道测不到 1200 与 2 倍图的收益，因此**不能**用「判读员说没差别」论证二倍图无用。"
+   },
+   "band_correction": {
+    "v1_claim": "47–93px 两遍一致判「五官可辨」",
+    "v2_result": "同一带扩到 11 张后为 C5 / B5 / D1——是 B/C 混区，不是确定档",
+    "why": "v1 的 6 个点恰好落在 C 侧；与小样本整齐即运气的旧毛病同型",
+    "≥122px": "12 张里 8 张 D、4 张 C；4 张 C 中 3 张是暗部重/逆光，说明像素必要不充分"
+   },
+   "verdicts": [
+    "375 手机首屏该判死刑：配对 +0.70、6 升 4 同 0 降，10 张里 7 张只到朝向可辨。",
+    "750 是分水岭：同一批图从 375 换到 750，无一降档。",
+    "1200 与 1500：算术上脸变大，判读通道上测不出，结论悬置——不要引用，也不要反驳。",
+    "≤31px：至今没有直接证据，只有「检测器不召回」这一间接线索。"
+   ],
+   "basis_note": "两个基准必须分清，否则会看成自相矛盾：①`band_coverage` 按 **750 宽投放后**的脸宽分层（原生 ≥42px 才能被检出，×0.7324 后最小 30.8px，所以 ≤31 带天然为 0，这是分层用的基准，不是样本缺失）；②`thresholds` 里的证据按 **该卡实际投放后的脸宽**汇总，四档规格混在一起（375 档能到 18.3px，所以 ≤31 带里有 4 张）。两处都对，问的是两个问题：前者用于抽样分层，后者用于定档。",
+   "finding_original": "",
+   "finding": "750 / 1200 / 1500 三档判读无差别，尽管后两档脸在画面上大 1.6–2 倍。v1.14.0 曾归因为「通道把 >768px 缩到 768」，v1.15.0 用字号标尺把这条量了：通道上限是 1024–1280（不是 768），而 1200 落在上限以下、通道拿到完整像素仍无差别 —— 因此主因改为「源图只有 1024 宽，放大只是插值」。结论一致，机制归因被推翻；「2 倍图有没有用」仍未测。",
+   "correction_v1_15_0": "改正两处：①画布上限 768 → 1024–1280；②打平的主因从「通道降采样」改为「源图 1024 宽、放大是插值」。原结论「这个通道测不出 2 倍图」保留但收窄为「这批素材不是 2 倍素材」。"
+  },
+  "main_image_floor_note": "122 仍是「多数到 D」的下沿，不是「必然到 D」；按此报价需同时满足「非暗部逆光」这一条件。",
+  "cross_backend": {
+   "attempts": 3,
+   "results": [
+    {
+     "backend": "moondream",
+     "verdict": "不可用",
+     "why": "首行写 A、正文写「五官清楚」，自相矛盾"
+    },
+    {
+     "backend": "qwen2.5vl:3b",
+     "verdict": "无区分能力",
+     "why": "40 张只给 C(30)／N(10)，从不给 B 或 D；与主判读逐张一致 13/40=0.325，线性加权 κ=0.000；把 K01/K15/K26 三张 D 级胸像判成「没有人」"
+    },
+    {
+     "backend": "同一后端第二遍（v1.9）",
+     "verdict": "系统性偏宽",
+     "why": "18 张里 D 从 1 张变 5 张，只一致 7/18"
+    }
+   ],
+   "conclusion": "跨后端复核在本地算力下做不到，三次三种失败模式。判读线是「一个人两遍看不矛盾」的经验线，不是金标准；报价冲突按保守侧取值。"
+  },
+  "channel_canvas": {
+   "measured": "1024–1280px（拟合最优 1280）",
+   "was_claimed": 768,
+   "how": "同字号标尺（40/32/24/20/16/12/10/8px 四字母单词×8 行）放在 1024/1280/1536/2048/3072 五种画布上，看还能读出几行；另加「2048 画布 + 2 倍字号」对照组。",
+   "readings": {
+    "1024": "8/8",
+    "1280": "8/8",
+    "1536": "5/8",
+    "2048": "5/8",
+    "3072": "5/8",
+    "2048x2": "8/8"
+   },
+   "falsified": "768 这个数被否：若上限真是 768，1024 画布的 8px 那行会缩成 6px 而读不出，实测 8 行全读出，2 倍字号对照组也全读出。",
+   "but_not_the_cause": "上限解释不了 1200 档：1200 < 上限，通道拿到完整 149px（127px 原图），比 750 档 93px 多 60%，判读却无变化。主因是源图只有 1024 宽——放大是插值，细节在 1024 就用完了。",
+   "evidence": "evals/delivery/channel_ladder.json（含六张图读数与三种上限假设的预测对照）、real-gen/channel-ladder/charts/*.png"
+  }
+ }
+}

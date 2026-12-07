@@ -1,0 +1,20 @@
+{
+  "judge": "qwen3:14b-16k-nothink",
+  "note": "本机 Ollama 第二判官，不是平台判官；description 未变，context_sha 与 qwen2.5 记录一致。",
+  "probes_70": {
+    "n": 64,
+    "accuracy": 0.8438,
+    "balanced_accuracy": 0.8465,
+    "positives": "25/33",
+    "negatives": "29/31",
+    "file": "evals/holdout/cross_qwen3_70.json"
+  },
+  "batch5": {
+    "n": 26,
+    "accuracy": 0.9615,
+    "balanced_accuracy": 0.9667,
+    "positives": "14/15",
+    "negatives": "11/11",
+    "file": "evals/holdout/cross_qwen3_b5.json"
+  }
+}

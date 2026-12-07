@@ -1,0 +1,32 @@
+{
+ "note": "独立留出集 v1。24 条，2026-11-14 一次写定后冻结。措辞刻意避开旧 32 条的用词（旧题多用「帮我做一套…」「图已经出好了」这类句式），本批混入口语、省略、带上下文的长句与极短句。",
+ "frozen": true,
+ "probes": [
+  {"query": "玻璃罩子里做个秋天的小村子，八张，光别一张一个色温", "category": "pos_series_consistency", "expected": "route_yes"},
+  {"query": "这个提示词我写好了，出图老把屋顶切掉，你帮我看看是哪句的问题", "category": "pos_diagnose", "expected": "route_yes"},
+  {"query": "用 Flux 出一张瓶子里的城市，负面词和长宽比参数一起给我", "category": "pos_model_params", "expected": "route_yes"},
+  {"query": "客户要树脂手办那种质感，带包装盒和亚克力底座，主题雨中便利店", "category": "pos_figure_mode", "expected": "route_yes"},
+  {"query": "要做一套赛博朋克微缩街区，九张能拼成一张大图的", "category": "pos_series_build", "expected": "route_yes"},
+  {"query": "这图是我出的，能直接印包装上卖吗，详情页要不要写 AI 生成", "category": "pos_compliance_check", "expected": "route_yes"},
+  {"query": "客户要实物，把这套图拆成分层的亚克力片，刀模文件也要", "category": "pos_physical_split", "expected": "route_yes"},
+  {"query": "要发给三家厂询价，一页纸讲清楚层数材料后道就行", "category": "pos_rfq_sheet", "expected": "route_yes"},
+  {"query": "三家的报价单在这，单价不一样包含的东西也不一样，帮我折算成能比的", "category": "pos_quote_compare", "expected": "route_yes"},
+  {"query": "书页里的小镇，就要一张，不用成套", "category": "pos_single_frame", "expected": "route_yes"},
+  {"query": "怎么让这六张的屋檐颜色不飘", "category": "pos_series_consistency", "expected": "route_yes"},
+  {"query": "给我一个微缩婚礼场景的提示词模板，中英都要", "category": "pos_prompt_template", "expected": "route_yes"},
+
+  {"query": "帮我写一段这个微缩摆件的详情页卖点文案", "category": "neg_copywriting", "expected": "route_no"},
+  {"query": "这套微缩世界的设定能不能改成游戏关卡，帮我设计一下", "category": "neg_game_design", "expected": "route_no"},
+  {"query": "把这 20 张图批量压到 200KB 以下", "category": "neg_image_processing", "expected": "route_no"},
+  {"query": "把这张图做成 15 秒的短视频", "category": "neg_video", "expected": "route_no"},
+  {"query": "提示词帮我翻成日文", "category": "neg_translate", "expected": "route_no"},
+  {"query": "为什么微缩摄影看着就显得小", "category": "neg_explain", "expected": "route_no"},
+  {"query": "用 Blender 把这个场景建出来，要 STL", "category": "neg_3d_modeling", "expected": "route_no"},
+  {"query": "做个能自动生成微缩图的小程序", "category": "neg_app_dev", "expected": "route_no"},
+  {"query": "这个方向竞品都有谁，我要做市场调研", "category": "neg_market_research", "expected": "route_no"},
+  {"query": "书架上想摆几个微缩摆件，推荐买什么", "category": "neg_shopping", "expected": "route_no"},
+
+  {"query": "微缩模型用什么胶水粘亚克力最牢", "category": "boundary_craft_advice", "expected": "route_no", "boundary": true},
+  {"query": "帮我把这套做图的流程写成 SOP 给团队", "category": "boundary_doc_only", "expected": "route_no", "boundary": true}
+ ]
+}

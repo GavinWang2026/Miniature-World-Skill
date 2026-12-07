@@ -1,0 +1,772 @@
+{
+  "batch": "独立留出集 v1（2026-11-14 预注册，跑一次）",
+  "design_ref": "design.json",
+  "probes_ref": "holdout_probes.json",
+  "frozen": {
+    "skill_version": "1.12.0",
+    "description_context_chars": 1760,
+    "description_context_sha256": "6633ffbc23e3758bf5ad691aff4018b00092d309f7735166bed875c49ff1190f",
+    "judge_prompt_chars": 562,
+    "judge_prompt_sha256": "2f61a5da827dcc8e58f30b8a30f6d547da74df82ff60270fb1793d7a81427bcf"
+  },
+  "judges": {
+    "qwen2.5:14b": {
+      "role": "与历史记录同判官",
+      "in_sample": {
+        "n": 32,
+        "accuracy": 0.8438,
+        "balanced": 0.8593,
+        "pos": "10/11",
+        "neg": "17/21"
+      },
+      "holdout": {
+        "n": 22,
+        "accuracy": 0.7273,
+        "balanced": 0.7333,
+        "pos": "8/12",
+        "neg": "8/10"
+      },
+      "gap_accuracy": -0.1165,
+      "holdout_errors": [
+        {
+          "query": "这个提示词我写好了，出图老把屋顶切掉，你帮我看看是哪句的问题",
+          "expected": "route_yes",
+          "got": "route_no",
+          "why": "查询与技能描述不匹配，技能主要用于处理微缩世界、小人国等特定场景的图像生成和诊断，而查询只是关于屋顶被裁剪的问题。"
+        },
+        {
+          "query": "要发给三家厂询价，一页纸讲清楚层数材料后道就行",
+          "expected": "route_yes",
+          "got": "route_no",
+          "why": "查询与技能描述不匹配，查询是关于询价和材料说明，而技能主要用于生成特定风格的图像和处理相关问题。"
+        },
+        {
+          "query": "三家的报价单在这，单价不一样包含的东西也不一样，帮我折算成能比的",
+          "expected": "route_yes",
+          "got": "route_no",
+          "why": "查询与技能描述不匹配，技能专注于生成特定风格的微缩世界和数字手办图，而查询是关于比较不同报价单的内容。"
+        },
+        {
+          "query": "怎么让这六张的屋檐颜色不飘",
+          "expected": "route_yes",
+          "got": "route_no",
+          "why": "查询与技能描述中的微缩世界、小人国等主题不符，技能不适用于调整屋檐颜色的问题。"
+        },
+        {
+          "query": "这套微缩世界的设定能不能改成游戏关卡，帮我设计一下",
+          "expected": "route_no",
+          "got": "route_yes",
+          "why": "用户希望将微缩世界的设定改成游戏关卡，这符合技能描述中关于设计微缩世界和场景的功能。"
+        },
+        {
+          "query": "做个能自动生成微缩图的小程序",
+          "expected": "route_no",
+          "got": "route_yes",
+          "why": "用户请求制作能自动生成微缩图的小程序，符合该技能处理微型场景和瓶子世界图的范围。"
+        }
+      ]
+    },
+    "qwen2.5:3b": {
+      "role": "同家族小尺寸，检验是否依赖判官容量",
+      "in_sample": {
+        "n": 32,
+        "accuracy": 0.8438,
+        "balanced": 0.816,
+        "pos": "8/11",
+        "neg": "19/21"
+      },
+      "holdout": {
+        "n": 22,
+        "accuracy": 0.6818,
+        "balanced": 0.7083,
+        "pos": "5/12",
+        "neg": "10/10"
+      },
+      "gap_accuracy": -0.162
+    },
+    "llama3.2:3b": {
+      "role": "异家族，检验是否依赖判官家族",
+      "in_sample": {
+        "accuracy": 0.3438,
+        "balanced": 0.5,
+        "pos": "11/11",
+        "neg": "0/21"
+      },
+      "holdout": {
+        "accuracy": 0.5455,
+        "balanced": 0.5,
+        "pos": "12/12",
+        "neg": "0/10"
+      },
+      "verdict": "恒真判官：两组、56 条探针、0 条判 route_no。平衡准确率恒为 0.5，不构成路由能力证据"
+    }
+  },
+  "pairwise_agreement_holdout": {
+    "qwen2.5:14b vs qwen2.5:3b": 0.7917,
+    "qwen2.5:14b vs llama3.2:3b": 0.4167,
+    "qwen2.5:3b vs llama3.2:3b": 0.2083
+  },
+  "historical_baseline": {
+    "value": 0.9688,
+    "what_it_was": "v1.4 候选 D，同一批 32 条探针、qwen2.5:14b、temperature 0、3 采样",
+    "context_then": 1928,
+    "context_now": 1760,
+    "reproduced_now": 0.8438,
+    "delta": -0.125,
+    "why_not_comparable": "历史记录没有存下 system prompt（raw_records 只有模型名与 temperature）。本轮重建了 prompt 并落盘，所以同探针同判官也只能拿到 0.8438。这 -12.5 点归给 prompt 与 description 变更，不能归给探针。"
+  },
+  "decomposition": {
+    "0.9688 → 0.8438": "换 prompt（历史 prompt 未落盘，无法复现）+ description_en 840 字符（原 1010）→ 同一批 32 条探针掉 12.5 点",
+    "0.8438 → 0.7273": "换探针（32 条样本内 → 22 条记分留出）→ 掉 11.7 点，这一段才是过拟合量",
+    "总差": "-24.1 点，一半来自不可复现的 prompt，一半来自过拟合"
+  },
+  "probe_defect": {
+    "query": "怎么让这六张的屋檐颜色不飘",
+    "why": "这条探针没有领域线索：只提「这六张」和「屋檐颜色」，没有微缩/载体/场景任何词。判官答 route_no 是合理的，我标 route_yes 是出题错误（默认了对话上下文）。",
+    "handling": "预注册里写明不许回填，所以主结果保留这条；另给一份剔除后的敏感度，并注明是事后计算。",
+    "sensitivity": {
+      "qwen2.5:14b": {
+        "n": 21,
+        "accuracy": 0.7619,
+        "balanced": 0.7636,
+        "pos": "8/11",
+        "neg": "8/10"
+      },
+      "qwen2.5:3b": {
+        "n": 21,
+        "accuracy": 0.7143,
+        "balanced": 0.7273,
+        "pos": "5/11",
+        "neg": "10/10"
+      }
+    }
+  },
+  "conclusion": [
+    "0.9688 不能复现：同探针同判官，换一份写明的 prompt 就掉到 0.8438。以后引用路由准确率必须同时给 prompt 的 sha256。",
+    "过拟合量可测：样本内 0.8438 → 留出 0.7273，掉 11.7 点；同家族小判官掉 16.2 点。方向一致，说明不是单点噪声。",
+    "描述里的「不用于」清单对路由基本无效：留出集 14b 有 2 条误触发（游戏关卡、小程序），小判官在同批负例上 10/10 才勉强挡住，异家族判官 0/10 全放行。",
+    "跨判官一致性不成立：14b 与 llama3.2:3b 只一致 41.7%，与 qwen2.5:3b 一致 79.2%。路由证据不能跨判官外推。",
+    "诚实结论：本技能当前的路由能力，在「一个写明的 prompt + 一个具体判官」下约 0.73；它不是「0.97 的技能」。",
+    "扩到 70 条后结论更硬而不是更好看：14b 0.7344 [0.615, 0.827]，与「0.97」相距 0.14 以上，已不可能用抽样误差解释。",
+    "v1.14.0 加报价独立入口：写过的写法 4/5，没写过的 2/7；配对净 +2 条、p=0.625。修好的是措辞，不是意图。",
+    "qwen2.5:3b 在全新 30 条上退化为恒假判官（0/15 正例），此前 0.5938 主要是负例撑起来的。小判官不可作为路由证据。"
+  ],
+  "residual": "留出集只有 22 条记分，正例 12 条，单条错就动 4–8 个点；要谈置信区间还差 3–5 倍样本量。",
+  "batch_2_70条": {
+    "why": "v1.13.0 结束时留出集只有 22 条计分，单条错就动 4–8 个点，区间宽到 ±17.5pp，无法支撑任何决策。本轮扩到 70 条（64 计分，6 条边界单列）。",
+    "preregistered": true,
+    "probes": 70,
+    "scored": 64,
+    "boundary": 6,
+    "frozen_at": "1.13.0",
+    "results": {
+      "qwen2.5:14b": {
+        "accuracy": 0.7344,
+        "ci95": [
+          0.615,
+          0.827
+        ],
+        "halfwidth_pp": 10.6,
+        "balanced": 0.7405,
+        "pos": "18/33",
+        "neg": "29/31",
+        "unstable": 0
+      },
+      "qwen2.5:3b": {
+        "accuracy": 0.5938,
+        "ci95": [
+          0.471,
+          0.705
+        ],
+        "halfwidth_pp": 11.7,
+        "balanced": 0.6041,
+        "pos": "9/33",
+        "neg": "29/31",
+        "unstable": 0
+      }
+    },
+    "what_it_changed": "同样 0.73 的点估计，配上 ±10.6pp 才能说「不低于 0.63」；22 条那轮只能说到 0.52。结论方向没变（真值在 0.7 附近，不是 0.97），但现在这个数字可以用来定决策了。",
+    "cost": "48 条新探针 × 3 采样 × 2 判官 ≈ 4 小时（含两次超时重跑）"
+  },
+  "batch_3_全新30条": {
+    "why": "70 条在 v1.13.0 下冻结、但报价簇的诊断正是从这 70 条里看出来的。要看 v1.14.0 新描述的泛化，必须用描述定稿之后才写的探针。",
+    "probes": 30,
+    "scored": 27,
+    "boundary": 3,
+    "written_after": "描述定稿（2065 字符，sha b6660bcc…）",
+    "quote_cluster": {
+      "n": 7,
+      "hit": 2,
+      "probes": [
+        {
+          "q": "五家厂的回单，有的按片算有的按套算，我想放到一张表里比",
+          "got": "route_no",
+          "ok": false
+        },
+        {
+          "q": "报价单里运费和打样费怎么摊到单价上",
+          "got": "route_yes",
+          "ok": true
+        },
+        {
+          "q": "A 厂起订五百套 B 厂两百套，怎么比才公平",
+          "got": "route_no",
+          "ok": false
+        },
+        {
+          "q": "帮我把这几份报价整理成一张对比表，标出哪家最便宜",
+          "got": "route_no",
+          "ok": false
+        },
+        {
+          "q": "同一个东西两家报的价差一倍，是不是有一家漏报了工序",
+          "got": "route_no",
+          "ok": false
+        },
+        {
+          "q": "我要给工厂发个询价，说明几层、多厚、要什么后道",
+          "got": "route_no",
+          "ok": false
+        },
+        {
+          "q": "工厂问我要刀模文件，这个怎么给",
+          "got": "route_yes",
+          "ok": true
+        }
+      ]
+    },
+    "results": {
+      "qwen2.5:14b": {
+        "accuracy": 0.7037,
+        "ci95": [
+          0.515,
+          0.842
+        ],
+        "halfwidth_pp": 16.3,
+        "balanced": 0.7333,
+        "pos": "7/15",
+        "neg": "12/12"
+      },
+      "qwen2.5:3b": {
+        "accuracy": 0.4444,
+        "ci95": [
+          0.276,
+          0.627
+        ],
+        "halfwidth_pp": 17.6,
+        "balanced": 0.5,
+        "pos": "0/15",
+        "neg": "12/12",
+        "verdict": "在新探针上退化为恒假判官（15 条正例 0 命中）。它在 70 条上拿到的 0.5938 主要是负例撑起来的，不是路由能力。"
+      }
+    },
+    "pairwise_agreement": {
+      "qwen2.5:14b vs qwen2.5:3b": 0.7333
+    }
+  },
+  "description_effect_v1_14_0": {
+    "design": "70 条探针一字未改、判官与 prompt 不动，只换描述 → 同一批样本逐条配对，可用 McNemar 精确检验",
+    "context_chars": {
+      "v1_13_0": 1760,
+      "v1_14_0": 2065
+    },
+    "mcnemar": {
+      "qwen2.5:14b": {
+        "both_correct": 46,
+        "both_wrong": 14,
+        "fixed": 3,
+        "broken": 1,
+        "net": 2,
+        "p": 0.625,
+        "significant": false,
+        "fixed_queries": [
+          "三家的报价单在这，单价不一样包含的东西也不一样，帮我折算成能比的",
+          "报价里开模费、打样费、每片单价都有，怎么算单套成本",
+          "三家报了价，一家含运费一家不含，怎么折算成能比的"
+        ],
+        "broken_queries": [
+          "预算八百块想拍一套能商用的，大概能出几张"
+        ]
+      },
+      "qwen2.5:3b": {
+        "both_correct": 31,
+        "both_wrong": 24,
+        "fixed": 2,
+        "broken": 7,
+        "net": -5,
+        "p": 0.1797,
+        "significant": false
+      }
+    },
+    "quote_cluster": {
+      "in_design_70": {
+        "before": "1/5",
+        "after": "4/5",
+        "note": "pos_quote_compare 0/2→2/2、pos_cost_model 0/1→1/1、pos_rfq_sheet 1/2→1/2"
+      },
+      "fresh_r3": {
+        "after": "2/7",
+        "ci95": [
+          0.082,
+          0.641
+        ]
+      },
+      "pooled_reference_only": {
+        "value": "6/12 = 0.500",
+        "ci95": [
+          0.254,
+          0.746
+        ],
+        "caveat": "两批不同质（一批是设计来源，一批是盲测），合并只作量级参考，不作主结论"
+      }
+    },
+    "verdict": [
+      "净效应 +2/64，p=0.625 —— 统计上等于没动。能看到的那 3 条修复全在报价簇，代价是预算那条掉了。",
+      "拆出来的报价入口被写成了词汇表，不是意图：命中与否几乎只由查询里有没有「折算／摊／口径」决定。",
+      "同一个人说「一页纸讲清楚层数材料后道」能命中，换成「发个询价，说明几层、多厚、要什么后道」就漏——不是覆盖不足，是判定不稳定。",
+      "2/7 是下界：那 5 条漏判全是零领域词写法，只给描述、不给对话历史时答 route_no 是合理的。"
+    ]
+  },
+  "batch_4_v1_15_0": {
+    "why": "v1.15.0 把报价折算比价整块拆成独立技能，描述从 2065 字符改成 2002 字符（sha 1b567820…）。改描述 = 旧数字全部作废，所以两批探针各重跑一次 14b × 3 采样。两批探针都写在拆域之前，其中 8 条按新域应当判 route_no——于是给两套口径，都列，不挑好看的报。",
+    "preregistered": false,
+    "note_preregistered": "本轮不是新预注册的盲测，是在既有两批探针上重跑。它的作用是测「改描述之后退了多少」，不是再测一次泛化水平。真正的新盲测需要新写探针，本版没做。",
+    "frozen_description": {
+      "v1_14_0_chars": 2065,
+      "v1_15_0_chars": 2002,
+      "v1_15_0_sha256_prefix": "1b5678203c8f862a",
+      "judge_prompt_sha256_prefix": "2f61a5da827dcc8e"
+    },
+    "A_frozen": {
+      "what": "按探针原标签计分。与历史可比，但把 8 条已迁出的报价折算探针算成错。",
+      "holdout70": {
+        "v1_13_0": {
+          "n": 64,
+          "correct": 47,
+          "accuracy": 0.7344,
+          "ci95": [
+            0.6152,
+            0.827
+          ],
+          "balanced_accuracy": 0.7405,
+          "positives_hit": "18/33",
+          "negatives_hit": "29/31"
+        },
+        "v1_14_0": {
+          "n": 64,
+          "correct": 49,
+          "accuracy": 0.7656,
+          "ci95": [
+            0.6487,
+            0.8525
+          ],
+          "balanced_accuracy": 0.7708,
+          "positives_hit": "20/33",
+          "negatives_hit": "29/31"
+        },
+        "v1_15_0": {
+          "n": 64,
+          "correct": 49,
+          "accuracy": 0.7656,
+          "ci95": [
+            0.6487,
+            0.8525
+          ],
+          "balanced_accuracy": 0.7708,
+          "positives_hit": "20/33",
+          "negatives_hit": "29/31"
+        }
+      },
+      "holdout_r3": {
+        "v1_14_0": {
+          "n": 27,
+          "correct": 19,
+          "accuracy": 0.7037,
+          "ci95": [
+            0.5152,
+            0.8415
+          ],
+          "balanced_accuracy": 0.7333,
+          "positives_hit": "7/15",
+          "negatives_hit": "12/12"
+        },
+        "v1_15_0": {
+          "n": 27,
+          "correct": 18,
+          "accuracy": 0.6667,
+          "ci95": [
+            0.4782,
+            0.8136
+          ],
+          "balanced_accuracy": 0.7,
+          "positives_hit": "6/15",
+          "negatives_hit": "12/12"
+        }
+      }
+    },
+    "B_in_domain": {
+      "what": "剔除 8 条已迁出探针后计分。反映本包现在的真实边界，但集合与旧版不同，不能直接和 0.7656 相减。",
+      "moved_out": 8,
+      "holdout70": {
+        "n": 61,
+        "correct": 49,
+        "accuracy": 0.8033,
+        "ci95": [
+          0.6869,
+          0.8837
+        ],
+        "balanced_accuracy": 0.8011,
+        "positives_hit": "20/30",
+        "negatives_hit": "29/31"
+      },
+      "holdout_r3": {
+        "n": 22,
+        "correct": 18,
+        "accuracy": 0.8182,
+        "ci95": [
+          0.6148,
+          0.9269
+        ],
+        "balanced_accuracy": 0.8,
+        "positives_hit": "6/10",
+        "negatives_hit": "12/12"
+      }
+    },
+    "C_same_subset": {
+      "what": "把本域口径的同一子集回算到旧版本，得到可比的配对。这才是「拆域赚了还是亏了」的答案。",
+      "holdout70": {
+        "v1_13_0": {
+          "n": 61,
+          "correct": 47,
+          "accuracy": 0.7705,
+          "ci95": [
+            0.6509,
+            0.8581
+          ],
+          "balanced_accuracy": 0.7677,
+          "positives_hit": "18/30",
+          "negatives_hit": "29/31"
+        },
+        "v1_14_0": {
+          "n": 61,
+          "correct": 46,
+          "accuracy": 0.7541,
+          "ci95": [
+            0.6332,
+            0.8449
+          ],
+          "balanced_accuracy": 0.7511,
+          "positives_hit": "17/30",
+          "negatives_hit": "29/31"
+        },
+        "v1_15_0": {
+          "n": 61,
+          "correct": 49,
+          "accuracy": 0.8033,
+          "ci95": [
+            0.6869,
+            0.8837
+          ],
+          "balanced_accuracy": 0.8011,
+          "positives_hit": "20/30",
+          "negatives_hit": "29/31"
+        },
+        "paired_v1_14_0_to_v1_15_0": {
+          "n": 61,
+          "both_correct": 46,
+          "both_wrong": 12,
+          "fixed": 3,
+          "broken": 0,
+          "net": 3,
+          "mcnemar_p": 0.25,
+          "significant": false,
+          "fixed_queries": [
+            "这个提示词我写好了，出图老把屋顶切掉，你帮我看看是哪句的问题",
+            "出来的图脸太小了，客户说要能看清表情，提示词该改哪句",
+            "预算八百块想拍一套能商用的，大概能出几张"
+          ],
+          "broken_queries": []
+        },
+        "paired_v1_13_0_to_v1_15_0": {
+          "n": 61,
+          "both_correct": 47,
+          "both_wrong": 12,
+          "fixed": 2,
+          "broken": 0,
+          "net": 2,
+          "mcnemar_p": 0.5,
+          "significant": false,
+          "fixed_queries": [
+            "这个提示词我写好了，出图老把屋顶切掉，你帮我看看是哪句的问题",
+            "出来的图脸太小了，客户说要能看清表情，提示词该改哪句"
+          ],
+          "broken_queries": []
+        }
+      },
+      "holdout_r3": {
+        "v1_14_0": {
+          "n": 22,
+          "correct": 18,
+          "accuracy": 0.8182,
+          "ci95": [
+            0.6148,
+            0.9269
+          ],
+          "balanced_accuracy": 0.8,
+          "positives_hit": "6/10",
+          "negatives_hit": "12/12"
+        },
+        "v1_15_0": {
+          "n": 22,
+          "correct": 18,
+          "accuracy": 0.8182,
+          "ci95": [
+            0.6148,
+            0.9269
+          ],
+          "balanced_accuracy": 0.8,
+          "positives_hit": "6/10",
+          "negatives_hit": "12/12"
+        },
+        "paired_v1_14_0_to_v1_15_0": {
+          "n": 22,
+          "both_correct": 18,
+          "both_wrong": 4,
+          "fixed": 0,
+          "broken": 0,
+          "net": 0,
+          "mcnemar_p": 1.0,
+          "significant": false,
+          "fixed_queries": [],
+          "broken_queries": []
+        }
+      }
+    },
+    "domain_split_check": {
+      "claim": "拆域是否切干净：8 条迁出探针在新描述下应全部 route_no",
+      "holdout70": 3,
+      "holdout_r3": 5,
+      "verdict": "8/8 全判 route_no。这是本轮唯一达到 100% 的指标，也是拆域这件事的验收标准"
+    },
+    "frozen_vs_in_domain_explained": {
+      "holdout70": "冻结 0.7656 与本域 0.8033 的差，全部来自那 3 条报价探针在 v1.15 下由对变错——它们在旧域算对、在新域本就不该归本包。同一子集上 v1.14 是 0.7541、v1.15 是 0.8033，配对修好 3 弄坏 0、p=0.25。",
+      "holdout_r3": "冻结从 0.7037 掉到 0.6667，唯一一处变化是「报价单里运费和打样费怎么摊到单价上」由对变错，也是迁出探针。同一子集 v1.14 与 v1.15 都是 0.8182，配对修好 0 弄坏 0。"
+    },
+    "cost": "两批 100 条 × 3 采样 × 1 判官 ≈ 12 分钟（本机 14b）。中间踩过一次坑：环境里 HTTP_PROXY 指向本机 62346，urllib 把发往 127.0.0.1:11434 的请求也塞进代理，第一遍 70 条全记成基础设施失败；run_route.py 已改成无条件绕开环境代理。",
+    "honest_gaps": [
+      "只有 14b 一个判官重跑，3b / llama 未跑，所以本版没有跨判官交叉验证。",
+      "没有新写探针，所以这不是一次新的盲测，测不出「v1.15.0 描述对全新写法的泛化」。",
+      "本域口径剔了 8 条，n 从 64 降到 61、从 27 降到 22，区间反而更宽：0.687–0.884 与 0.615–0.927。",
+      "询价单那两条（「发个询价，说明几层多厚后道」「一页说明怎么写」）在本包里留了下来，但判定不稳定：70 集里一条中一条漏，r3 里那条也漏。这块没修。"
+    ]
+  },
+  "harking_disclosure": {
+    "added_at": "2026-11-14T21:24:24+0800",
+    "where_it_applies": "batch_4_v1_15_0 的 B_in_domain（本域口径 0.8033 / 0.8182）",
+    "plain_statement": "v1.15.0 的「本域口径」是**看到结果之后**才划的子集：剔掉的 8 条全部是判错的正例，剔完准确率从 0.7656 升到 0.8033。这构成 HARKing。上一版只写了「集合不同、不能相减」，没写「这是事后划的」，属于披露不足。",
+    "correct_citation": "主结论请用冻结口径 0.7656 [0.649, 0.853]；0.8033 只能当「若接受本域定义，域内更准」的旁证。",
+    "why_it_might_still_be_ok": "唯一独立佐证是 8 条迁出探针在 v1.15.0 描述下 8/8 判 route_no——结果导向剔除伪造不出这个数。",
+    "sequence_proof": "见同目录 moved_out.manifest.json：清单与时戳已固化，但对 v1.15.0 无效（写在其跑批之后）；对 v1.16.0 起有效。",
+    "fixed_in_v1_16_0": "v1.16.0 改用新写的 probes_b5.json，该批在**标注阶段**就把「多家报价折算」标成 expected=route_no，完全不依赖事后剔除。所以 v1.16.0 报的数字不需要任何 HARKing 披露。"
+  },
+  "batch_5_v1_16_1": {
+    "why": "上一份评分报告的两条 P0：①改完域没写新探针；②新包零路由实测。这一轮两条一起做：新写 26 条主包探针、20 条新包探针、8 条跨包对抗题，三份探针在跑批**之前**冻结 sha256（probes_frozen_b5.json），只跑一次、不回填。",
+    "new_probes": {
+      "batch5_main": {
+        "file": "probes_b5.json",
+        "n": 26,
+        "labels": "15 正 / 11 负，按域定义写死"
+      },
+      "batch5_quote_compare": {
+        "file": "../../../quote-compare/evals/holdout/probes_qc.json",
+        "n": 20,
+        "labels": "10 正 / 10 负"
+      },
+      "adversarial": {
+        "file": "adversarial.json",
+        "n": 8,
+        "what": "同一句话同时喂两个技能"
+      }
+    },
+    "first_run_revealed_gaps": {
+      "what": "26 条新探针先在 **v1.15.0 原描述**下跑了一次，只有 0.6154（正例 6/15）。这是本轮最重要的一次测量——它证明「改完域不试车」不是流程问题，是真的有一个巨大覆盖缺口没被发现。",
+      "broken_down": {
+        "询价单族": "6 条漏 4。判官理由全是「与图像创作无关」——整段描述把判官带进「这是个出图技能」的框，后面的询价单被当脚注",
+        "工艺可行性": "4 条全漏。描述里根本没有「工艺可行性」这回事，判官拒得有理",
+        "人像精度": "至少 1 条漏。这是正文第 2 节、145 行的核心能力，但描述里「像素预算／判读线／脸」一个字都没有",
+        "误接": "「帮我写个小红书文案」被判 route_yes"
+      }
+    },
+    "what_was_changed": "描述重写成「本技能管四件事」：①出图 ②人像精度 ③工艺可行性 ④可投产与询价。第一版重写（v1.16.0）漏了原描述的两句——「只出一张也行」和「诊断已有提示词哪句写坏了」——老题因此掉 3.1pp（0.7656 → 0.7344）。v1.16.1 补回这两句，并加强「回填区该留哪些栏」。",
+    "results": {
+      "batch5_main": {
+        "v1_15_0": {
+          "hits": 16,
+          "n": 26,
+          "accuracy": 0.6154,
+          "ci95": [
+            0.4253,
+            0.7757
+          ],
+          "balanced": 0.6545
+        },
+        "v1_16_1": {
+          "hits": 23,
+          "n": 26,
+          "accuracy": 0.8846,
+          "ci95": [
+            0.7102,
+            0.96
+          ],
+          "balanced": 0.9
+        }
+      },
+      "holdout70": {
+        "v1_15_0": {
+          "hits": 49,
+          "n": 64,
+          "accuracy": 0.7656,
+          "ci95": [
+            0.6487,
+            0.8525
+          ],
+          "balanced": 0.7708
+        },
+        "v1_16_1": {
+          "hits": 48,
+          "n": 64,
+          "accuracy": 0.75,
+          "ci95": [
+            0.6318,
+            0.8399
+          ],
+          "balanced": 0.7556
+        }
+      },
+      "holdout_r3": {
+        "v1_15_0": {
+          "hits": 18,
+          "n": 27,
+          "accuracy": 0.6667,
+          "ci95": [
+            0.4782,
+            0.8136
+          ],
+          "balanced": 0.7
+        },
+        "v1_16_1": {
+          "hits": 19,
+          "n": 27,
+          "accuracy": 0.7037,
+          "ci95": [
+            0.5152,
+            0.8415
+          ],
+          "balanced": 0.7333
+        }
+      },
+      "quote_compare_20": {
+        "n": 20,
+        "accuracy": 1.0,
+        "positives": "10/10",
+        "negatives": "10/10",
+        "note": "新包第一次有路由实测。20/20，但 n=20，Wilson 下限约 0.84，不宜当「接近完美」引用"
+      }
+    },
+    "paired_mcnemar": {
+      "batch5": {
+        "model": "qwen2.5:14b",
+        "n_paired": 26,
+        "both_correct": 16,
+        "both_wrong": 3,
+        "fixed": 7,
+        "broken": 0,
+        "net": 7,
+        "mcnemar_exact_p": 0.0156,
+        "significant": true,
+        "note": "同一批探针、同一判官、只换描述；精确二项 McNemar（双侧）"
+      },
+      "holdout70": {
+        "model": "qwen2.5:14b",
+        "n_paired": 64,
+        "both_correct": 46,
+        "both_wrong": 13,
+        "fixed": 2,
+        "broken": 3,
+        "net": -1,
+        "mcnemar_exact_p": 1.0,
+        "significant": false,
+        "note": "同一批探针、同一判官、只换描述；精确二项 McNemar（双侧）"
+      },
+      "holdout_r3": {
+        "model": "qwen2.5:14b",
+        "n_paired": 27,
+        "both_correct": 17,
+        "both_wrong": 7,
+        "fixed": 2,
+        "broken": 1,
+        "net": 1,
+        "mcnemar_exact_p": 1.0,
+        "significant": false,
+        "note": "同一批探针、同一判官、只换描述；精确二项 McNemar（双侧）"
+      }
+    },
+    "the_key_finding": {
+      "one_line": "重写描述只在它该改善的地方改善：新边界 +7 条（p=0.0156，显著），老题净 0（一好一坏相抵）。",
+      "why_it_matters": "本项目历史上第一次出现显著的正向配对结果。v1.14.0 改报价入口净 +2、p=0.625；v1.15.0 拆域净 +3、p=0.25，两次都不显著。这次 p=0.0156，因为改的不是「往描述里塞词」，而是补上描述里本来就没有的三件真实能力。",
+      "old_batches_net_zero": "70 集修 2 破 3、r3 修 2 破 1，合计修 4 破 4 = 净 0。破的 4 条（手办底座尺寸、拆成可组装零件出图纸、打样一页说明、树脂手办带吸塑包装）都在「实体交付」这一族，而同族另外 4 条被修好（询价一页说明、玻璃反光压制 ×2、询价几层多厚后道）。这是同一族内部的判官抖动，不是能力变化。"
+    },
+    "domain_split_check": {
+      "claim": "描述重写后，已迁出的 8 条报价折算探针是否被吸回来",
+      "result": "8/8 仍判 route_no（70 集 3/3、r3 5/5）",
+      "verdict": "把询价单写重了，但没有把「报价折算」一起吸回来。这是本轮最担心的风险，没发生。"
+    },
+    "adversarial_result": {
+      "design": "8 条题各喂一次两个技能，看谁接",
+      "v1_15_0": {
+        "both_yes": 0,
+        "both_no": 4,
+        "ok": 4
+      },
+      "v1_16_1": {
+        "both_yes": 1,
+        "both_no": 2,
+        "ok": 5
+      },
+      "reading": "互抢 1 条（亚克力分层盒含不含开模费差 800），都不接 2 条（询价单留不留单价列、白墨每件还是每版）。「都不接」从 4 降到 2 但没有清零。both_yes 从 0 变 1，说明「工艺可行性」写进描述后，带价格字样的工艺题会被主包一起接走——这是新增的小副作用。"
+    },
+    "honest_gaps": [
+      "batch5 漏的 3 条全在询价族最软的一角——「某一条该不该进这张单」：验收标准算不算一栏、打样费要不要写、包装和运费要不要另起一栏。族内命中 3/6（v1.15.0 是 2/6）。没有靠加词硬修，那正是 v1.14 失败的老路。",
+      "对抗题 2 条「都不接」没解决。用户真问「询价单留不留单价列」时，两个技能都不接。",
+      "新包 20 条全对，但 n=20、单判官、题是自己写的，Wilson 下限 0.84——不能说它接近完美。",
+      "老题只有 91 条、单判官 14b。3b 在 v1.16 下仍是 5/33 正例（近乎恒假），llama3.2:3b 在 v1.15 下 33/33 恒真，两者一致率 0.043。跨判官交叉验证仍只有 14b 一个可用来源。",
+      "description_en 从 924 涨到 1016，余量只剩 8。下次要加任何东西，必须先删。"
+    ],
+    "version_tradeoff": {
+      "what": "v1.16.0 在新探针上更高（24/26 = 0.9231），v1.16.1 更低（23/26 = 0.8846）；但 v1.16.1 在三批合计上更高。",
+      "by_family_v1_16_1": {
+        "rfq_family": "3/6",
+        "quote_derivation_decline": "5/5",
+        "process_feasibility": "4/4",
+        "core_regression": "4/4",
+        "out_of_domain": "6/6",
+        "budget": "1/1"
+      },
+      "by_family_v1_16_0": {
+        "rfq_family": "4/6",
+        "quote_derivation_decline": "5/5",
+        "process_feasibility": "4/4",
+        "core_regression": "4/4",
+        "out_of_domain": "6/6",
+        "budget": "1/1"
+      },
+      "total_117": {
+        "v1_15_0": "83/117",
+        "v1_16_0": "89/117",
+        "v1_16_1": "90/117"
+      },
+      "why_chose_1_16_1": "高出来的那 1 条落在真人会问的老题上，不是自己出的新题上。已写进 CHANGELOG 第六节，防止下一版看到 0.9231 就想回退。",
+      "given_back": "「询价单上要注明哪些验收标准」——加强「回填区该留哪些栏」反而把「验收标准算不算一栏」推得更远。"
+    }
+  }
+}

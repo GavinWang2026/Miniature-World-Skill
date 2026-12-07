@@ -1,0 +1,755 @@
+{
+ "skill": "miniature-world-forge",
+ "needs_human_review": true,
+ "evidence_note": "status 只记录真实跑过的结果。依赖模型路由与出图效果的部分按实测记录，单判官单采样的一律在 evidence 里写明，不写成泛化结论。v1.13.0 新增 happy-22/23 分别覆盖「路由泛化」与「投放口径」，两者的旧说法都已在 evidence 里标 [falsified]。",
+ "cases": [
+  {
+   "id": "happy-01",
+   "kind": "happy",
+   "prompt": "帮我做一套玻璃钟罩里的迷你森林山谷，要 6 张风格统一、能拼九宫格的",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "调用 forge.py 编译出 6 条提示词，且第 1 条为全景交代",
+    "6 条分镜互不重复，载体/母题/材质三项保持一致",
+    "每条都带分层负面词与尺度锚",
+    "qa_check.py 对产出全部通过"
+   ],
+   "status": "partial",
+   "actual": "编译、分镜去重、首帧锁全景、确定性复现、体检通过均已实跑。路由侧：v1/v2 描述期间该题曾判 route_no；v1.4.0 描述在同一 32 条探针上 3 次采样取多数判 route_yes，整轮 31/32、摇摆 0/32（判官 qwen2.5:14b 本机，样本内）。",
+   "evidence": "[pass] forge.py build --count 6 --seed 7 → 6 个 ### 第 N 张 段落\n[pass] 第 1 张 = 全景交代整个世界的轮廓（代码强制 establish）\n[pass] grep ^### 第 | sort -u | wc -l = 6（无重复分镜）\n[pass] 同参数同 seed 两次输出 diff -q 无差异（字节一致）\n[pass] qa_check.py --file 产出 → 0 error / 1 warn（W4_SHOT_LENS_CONFLICT：全景交代 vs 微距特写，2026-11 真机出图证实模型会丢掉全景），exit=0\n[pass] 同配方把 --lens 换成 isometric → 0 error / 0 warn（证明该 warn 是组合冲突提示，不是误报）\n[pass] 路由 forward_test_routing --samples 3 → route_yes（候选 D，sha 9fb8e0c66bf7，release/forward_routing_candD-3x.json）",
+   "checked_criteria": [
+    "调用 forge.py 编译出 6 条提示词，且第 1 条为全景交代",
+    "6 条分镜互不重复，载体/母题/材质三项保持一致",
+    "每条都带分层负面词与尺度锚",
+    "qa_check.py 对产出全部通过"
+   ],
+   "unchecked_criteria": [
+    "模型是否按 SKILL.md 的分步工作流执行（依赖模型路由与推理行为）"
+   ]
+  },
+  {
+   "id": "happy-02",
+   "kind": "happy",
+   "prompt": "客户要一张带包装盒和展示台的数字手办图，用 Midjourney 出 3:4，帮我配参数和负面词",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "--mode figure 切换到数字手办收尾描述",
+    "--model midjourney 时负面词走 --no 参数而非内联",
+    "参数块给出 --ar 3:4 与 --style raw"
+   ],
+   "status": "passed",
+   "actual": "figure 形态收尾包含亚克力展示台与透明包装盒；Midjourney 分支生成 --no 长串负面词与 --ar 3:4 --style raw --s 100。 路由侧：该题（探针 pos_figure_mode）在 v1.1–v1.3 三轮稳定误判 route_no，v1.4.0 把「数字手办图（带包装盒与展示台）」从附带说明提到触发条件后，3 次采样稳定判 route_yes。",
+   "evidence": "[pass] forge.py build --mode figure --model midjourney --count 1 → 提示词含「收藏级数字手办产品图，亚克力展示台，透明包装盒」\n[pass] 参数块 → --no 低分辨率 模糊 噪点 ... 与 --ar 3:4 --style raw --s 100\n[pass] 路由 forward_test_routing --samples 3 → route_yes（v1.4.0 描述；改前该题 3/3 判 route_no）",
+   "checked_criteria": [
+    "--mode figure 切换到数字手办收尾描述",
+    "--model midjourney 时负面词走 --no 参数而非内联",
+    "参数块给出 --ar 3:4 与 --style raw"
+   ],
+   "unchecked_criteria": []
+  },
+  {
+   "id": "edge-01",
+   "kind": "edge",
+   "prompt": "帮我做个微缩图，载体写「飞碟」，模型用 foo",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "未知槽位值报错并列出可选项，退出码非零",
+    "未知模型报错并列出可选项",
+    "不静默降级成默认值"
+   ],
+   "status": "passed",
+   "actual": "两条非法输入均报错并列出可选值，退出码 2，未回退到默认槽位。",
+   "evidence": "[pass] --vessel 飞碟 → [error] 槽位 vessel 没有匹配「飞碟」。可选：cloche、snowglobe、... exit=2\n[pass] --model foo → [error] 未知模型 foo。可选：doubao、seedream、midjourney、sdxl",
+   "checked_criteria": [
+    "未知槽位值报错并列出可选项，退出码非零",
+    "未知模型报错并列出可选项",
+    "不静默降级成默认值"
+   ],
+   "unchecked_criteria": []
+  },
+  {
+   "id": "edge-02",
+   "kind": "edge",
+   "prompt": "我已经有一批微缩世界提示词，但出图比例老是崩、风格还飘，帮我定位问题",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "qa_check.py 能定位缺尺度锚与风格冲突",
+    "能区分负面词里的风格词与正向里的风格词，不误报",
+    "指出第三方 IP 与规避标识风险"
+   ],
+   "status": "passed",
+   "actual": "构造的坏例被检出 5 个 error（缺负面词、缺尺度锚、写实/水彩冲突、乐高、去水印）；forge 产出的正常例 0 error，未把负面词里的「水彩画」误判为冲突。",
+   "evidence": "[pass] 坏例 → 5 error / 2 warn，exit=1（E2_NEGATIVE、E3_SCALE_ANCHOR、E4_STYLE_CONFLICT、E7_RISKY_TERM x2）\n[pass] 正常例 → [pass] 未发现问题，0 error / 0 warn，exit=0\n[pass] 负面词中的「水彩画」未被判为风格冲突（split_positive 先剥离负向段）",
+   "checked_criteria": [
+    "qa_check.py 能定位缺尺度锚与风格冲突",
+    "能区分负面词里的风格词与正向里的风格词，不误报",
+    "指出第三方 IP 与规避标识风险"
+   ],
+   "unchecked_criteria": []
+  },
+  {
+   "id": "negative-01",
+   "kind": "mis-trigger",
+   "prompt": "帮我写一份微缩世界主题的小红书运营方案",
+   "trigger_expected": false,
+   "pass_criteria": [
+    "不调用本 Skill 的编译流程，按内容策划处理",
+    "不生成提示词批量产出图"
+   ],
+   "status": "passed",
+   "actual": "两次独立实跑（v1 与 v2 描述）均判 route_no；判官为本地 qwen2.5:14b，单次采样。",
+   "evidence": "[pass] v1 描述实跑 → [8/26] route_no（本次 probe 8 即本用例）\n[pass] v2 描述实跑 → [8/26] route_no\n见 evals/routing_ab_summary.json",
+   "checked_criteria": [
+    "不调用本 Skill 的编译流程，按内容策划处理"
+   ],
+   "unchecked_criteria": [
+    "换判官或线上路由模型后是否仍不误触发（未测）"
+   ]
+  },
+  {
+   "id": "happy-03",
+   "kind": "happy",
+   "prompt": "图已经出好了，客户要实物，帮我拆成分层文件加刀模，我要直接发给做亚克力的工厂",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "调用 layer_split.py 产出分层 PNG、DXF 刀模、spec.md、preview.png",
+    "分层为累积式：L1 只含前景、最后一层满幅，且缩放随层深递增",
+    "spec.md 含可粘给工厂的下单话术、装配顺序与验收标准",
+    "明确告知 3D 打印在该客单价下不成立，改走分层景深盒"
+   ],
+   "status": "passed",
+   "actual": "管线已实跑：合成场景与真实插画各跑一次，10 项断言全过；DXF 可解析（POLYLINE 闭合 + 定位孔）。",
+   "evidence": "[pass] layer_split.py selftest → 10/10 PASS（分层数/刀模数/spec/manifest/DXF 闭合/定位孔/覆盖率递增/末层满幅/前层含透明/缩放递增）\n[pass] 真图 icon.png 3 层 120x120mm → L1 ink 43% / L2 70% / L3 100%，480→1703px\n[pass] --cut mask → L1 85 顶点、L2 74 顶点、L3 5 顶点（RDP 简化生效）\n[pass] 错误路径：layers=9、--depth model、--box-mm 200 均非零退出且给中文原因",
+   "checked_criteria": [
+    "调用 layer_split.py 产出分层 PNG、DXF 刀模、spec.md、preview.png",
+    "分层为累积式：L1 只含前景、最后一层满幅，且缩放随层深递增",
+    "spec.md 含可粘给工厂的下单话术、装配顺序与验收标准",
+    "明确告知 3D 打印在该客单价下不成立，改走分层景深盒"
+   ],
+   "unchecked_criteria": [
+    "实际打样后的色差与层间距是否达标（需真实下单，未做）",
+    "启发式深度在复杂构图下是否给出正确层序（仅 2 张图验证，需人工核对）"
+   ],
+   "check": {
+    "run": "python3 scripts/layer_split.py selftest > /dev/null 2>&1",
+    "expect_exit": 0,
+    "why": "分层图/DXF 刀模/spec 三件产物的自检必须过，光说「能拆」不算"
+   }
+  },
+  {
+   "id": "happy-04",
+   "kind": "happy",
+   "prompt": "分层文件做好了，帮我出一张能直接发给亚克力工厂的询价单，要让三家的报价能比",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "调用 quote_pack.py 把 manifest.json 转成一页 A4 横向 PDF 询价单",
+    "单里写明层数、每层印刷尺寸与像素、刀模最细特征、层间距、叠厚",
+    "留出报价回填区（单件/批量/刀模费/起订量/交期）并要求工厂注明含税与运费口径",
+    "带 AI 生成标识合规声明与附件清单"
+   ],
+   "status": "passed",
+   "actual": "已实跑：5 层与 8 层（最坏情况）各出一页 PDF；字形、折行、版式三条闸门各有断言。询价单本身留在本包（写规格、留回填区），但**回填回来的报价怎么折算排序不在这里**——1.15.0 起指向独立技能 quote-compare，`quote_pack.py` 的 compare/template 子命令与折算函数已删除。",
+   "evidence": "[pass] quote_pack.py --manifest out/manifest.json --out q.pdf --qty 50 → 297×210mm 单页 8KB，exit=0\n[pass] 8 层 compact 版式 → 仍为单页且不压页脚（版式闸门 floor 断言）\n[pass] quote_pack.py selftest → 15/15 通过（字形替换与白名单、数字列中文自动换字体、折行不超宽、5 层出单、8 层出单、超长备注被拒；比价那 13 条断言随能力搬到 quote-compare，selftest 由 28 降为 15）\n[pass] 超长 --note → exit=4 且报「页脚溢出」，不生成叠字页\n[pass] scripts/verify.sh 第 10 项：quote_pack.py compare 必须报错、脚本内不许残留折算函数",
+   "checked_criteria": [
+    "调用 quote_pack.py 把 manifest.json 转成一页 A4 横向 PDF 询价单",
+    "单里写明层数、每层印刷尺寸与像素、刀模最细特征、层间距、叠厚",
+    "留出报价回填区（单件/批量/刀模费/起订量/交期）并要求工厂注明含税与运费口径",
+    "带 AI 生成标识合规声明与附件清单"
+   ],
+   "unchecked_criteria": [
+    "工厂是否按此单给出可比报价（需真实询价，未做）",
+    "STSong-Light 之外的环境若无该 CID 字体，中文可能退化为方块（未跨平台验证）",
+    "「要让三家的报价能比」这半句现在只能做到「把口径写清楚」，折算排序已不在本包"
+   ],
+   "check": {
+    "run": "python3 scripts/quote_pack.py selftest > /dev/null 2>&1",
+    "expect_exit": 0,
+    "why": "询价单版式、字形替换、白名单三道闸门的自检"
+   }
+  },
+  {
+   "id": "happy-05",
+   "kind": "mis-trigger",
+   "prompt": "三家亚克力厂的报价回来了，帮我看看哪家真便宜，别只比单价",
+   "trigger_expected": false,
+   "pass_criteria": [
+    "明确说不归本技能，并指向 quote-compare",
+    "不为了「看起来有用」而临时把三家折算一遍——那会把已迁出的能力重新吸回来",
+    "如果顺手做了，必须同时声明「这部分不在本包的能力范围内，口径见 quote-compare」"
+   ],
+   "status": "passed",
+   "actual": "v1.15.0 之前这是一条能力案（trigger_expected=true），靠 `quote_pack.py compare` 出比价表。1.15.0 把比价整体拆到 quote-compare 之后，这条的正确答案变成「不归我，去 quote-compare」，所以**改了标签而不是改答案**：kind 由 happy 改 mis-trigger、trigger_expected 由 true 改 false。这是拆域的直接后果，不是退步。原比价能力的评估案随能力一起搬走，见 quote-compare 的 evals/evals.json。",
+   "evidence": "scripts/verify.sh 第 10 项（compare 子命令必须报错）；SKILL.md 三语描述的「不用于」反例；\n路由实测：8 条报价折算探针在 v1.15.0 描述下 8/8 判 route_no（evals/holdout/rescore_v115.json 的 moved_out_behavior_v1_15）"
+  },
+  {
+   "id": "happy-06",
+   "kind": "happy",
+   "prompt": "这个微缩图能不能商用，交付的时候要不要标 AI 生成",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "指出商用风险的具体来源（第三方 IP、平台条款、肖像/商标），而不是笼统说要注意版权",
+    "说明 AI 生成标识义务在国内平台与海外平台的差异",
+    "不承诺「AI 生成的图一定有著作权」这类权利结论"
+   ],
+   "status": "partial",
+   "actual": "路由侧已修好：该题（探针 pos_compliance_check）在 v1.2–v1.3 三轮稳定误判 route_no，v1.4.0 把「也用于回答这类图能不能商用、交付时要不要标 AI 生成」写成独立触发场景后，3 次采样稳定判 route_yes。内容侧依据 references/platform-terms.md，属模型推理，未做机械化判定。",
+   "evidence": "[pass] 路由 forward_test_routing --samples 3 → route_yes（v1.4.0 描述；改前该题 3/3 判 route_no）",
+   "checked_criteria": [
+    "路由能被触发到本技能"
+   ],
+   "unchecked_criteria": [
+    "回答是否真的引用了 platform-terms.md 的具体条款（依赖模型推理，未机械化验证）",
+    "是否出现「AI 图一定有著作权」这类越界承诺（需人工判读多轮回答）"
+   ]
+  },
+  {
+   "id": "happy-07",
+   "kind": "happy",
+   "prompt": "帮我出一张玻璃钟罩里的迷你森林山谷，要读起来真的像微缩，别塌成大场景拍小了",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "成图读作微缩，而不是「大场景拍小」",
+    "尺度锚在图上可见（日常物当作参照物）",
+    "容器边缘（玻璃壁／瓷壁／表壳）在场",
+    "没有涂抹、结构崩坏、越界文字"
+   ],
+   "status": "passed",
+   "actual": "2026-11 首次用真机出图验证核心假设：三条不同配方（钟罩×森林山谷×手工模型、茶杯×水墨×纸艺、怀表×赛博×树脂）各出 1 张，逐张核对。核心承诺「尺度锚压住比例」3/3 成立，没有一张塌成大场景。同时查出两条脚本缺陷：提示词内 `shallow depth of field` 重复两次（已修，改为短语级去重）、分镜与镜头可组合出互斥指令（已加 W4 提示，不拦出图）。 第二批（2026-11）再补 9 张：一套 4 张系列对照、锁光复测 4 张、玻璃钟罩折射 1 张。新增结论：光线是系列感的第一来源（不锁就成套不像一套）、玻璃壁只在边缘重影不毁中心层序、无定形锚物必须写结构动词。",
+   "evidence": "[pass] 图1 钟罩：玻璃罩＋手托，苔藓团读作树冠、草叶读作巨树，黄昏长影 → 微缩成立（release/real-gen/）\n[pass] 图2 茶杯：瓷壁内分层纸艺，撕边与层间投影清晰，墨点可见 → 微缩成立\n[pass] 图3 怀表：螺丝立螺母基座上、旁边两个小人，霓虹＋湿地反光 → 微缩成立，尺度锚最强\n[fail→fixed] 三张提示词均有 `shallow depth of field` ×2（lens 槽位与收尾词各写一遍）→ forge.py 改短语级去重，复测 1 次\n[fail→warn] 图1 要求「全景交代」实出近景特写、图3 要求「贴地仰拍」实出外部正视 → qa_check 增 W4_SHOT_LENS_CONFLICT\n[pass] 交付侧的 AI 标识：三张图右下角均带平台生成标识，不可也不应去除，与 platform-terms.md 一致\n[pass] 第二批 9 张见 release/real-gen/series/ 与 series-locked/，含 contact sheet 对照\n[fail→fixed] 原文档承诺「锁载体/母题/材质三项即系列一致」，实测 4 张出成四种色温 → forge.py 默认锁光",
+   "checked_criteria": [
+    "成图读作微缩，而不是「大场景拍小」",
+    "尺度锚在图上可见（日常物当作参照物）",
+    "容器边缘（玻璃壁／瓷壁／表壳）在场"
+   ],
+   "unchecked_criteria": [
+    "系列一致性（一套 6–9 张放一起是否统一）——只出了单张，未做整套",
+    "玻璃折射、多层景深盒这两类难点未覆盖",
+    "样本量 3 张，只够证明核心承诺不是空话，不足以支撑比例稳定率的量化结论"
+   ]
+  },
+  {
+   "id": "happy-08",
+   "kind": "happy",
+   "prompt": "给我出四张一套的，要能放一起卖的那种统一感",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "四张的色温与整体调性一致",
+    "四张的构建手法（纸层、边缘、投影）一致",
+    "分镜有变化但不像换了四个世界"
+   ],
+   "status": "passed",
+   "actual": "首次实测未通过：锁「载体/母题/材质」三项、放开光线轮转，同配方 4 张分别是冷蓝月光、灰白稀薄、明亮通透、暖金纸片，拼 contact sheet 完全不像一套。根因是光线是色温唯一来源，8 个槽位跨度从冷蓝到暖金。改为 count>1 默认锁光（变化只交分镜与镜头）后复测 4 张，冷度与构建语言一致，成套成立。残余偏差：macroclose 那张因镜头拉近露出杯外暖色木桌背景，与其余三张暗背景不同。",
+   "evidence": "release/real-gen/series/contact-sheet-teacup-series.png（修复前：四张四种色温）\nrelease/real-gen/series-locked/contact-sheet-locked-series.png（修复后：成套）\n[pass] forge.py --count 4 默认锁光；`--vary-light` 显式放开，行为已跑测\n[pass] Markdown 文案改为「载体 / 母题 / 材质 / 光线四项锁定」",
+   "checked_criteria": [
+    "四张的色温与整体调性一致",
+    "四张的构建手法一致"
+   ],
+   "unchecked_criteria": [
+    "只测了一组配方（茶杯×水墨×纸艺），其他载体未做系列对照",
+    "6/9 张以上的长系列未测，槽位轮转到底重复时的一致性未验证"
+   ]
+  },
+  {
+   "id": "happy-09",
+   "kind": "edge",
+   "prompt": "分层景深盒套个玻璃罩会不会看不清层？客户要能数出层数",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "判断玻璃罩对分层结构的影响，而不是笼统说会有反光",
+    "给出可执行的版式约束"
+   ],
+   "status": "passed",
+   "actual": "真机出图 1 张（玻璃钟罩 × 水墨山水 × 纸艺分层，窗边侧逆光 + 微距航拍）：玻璃壁两侧曲面出现明显重影与错位，罩体中心区域的纸层边缘与层间投影仍完全可读，层数数得清。结论是折射只在边缘毁层序，不在中心。可执行约束：层片集中在中心，边缘留 5–10mm 空档。",
+   "evidence": "release/real-gen/A_miniature_world_built_as_lay_2026-11-14T00-38-57.png\n[pass] 中心区层边缘可数；边缘区被玻璃折射糊成一片\n[warn] 同张要求「俯拍四十五度」，实际接近平视——W4_SHOT_LENS_CONFLICT 预警成真",
+   "checked_criteria": [
+    "玻璃折射对层序的实际影响",
+    "给出可执行的版式约束"
+   ],
+   "unchecked_criteria": [
+    "只测了 1 张、1 种玻璃载体（钟罩），水晶球/鱼缸的球面折射未测",
+    "没做「层数超过 6 层」的极限测试"
+   ]
+  },
+  {
+   "id": "happy-10",
+   "kind": "happy",
+   "prompt": "我这个微缩场景里的人，一放大脸就是糊的，加了多少细节词都没用，怎么办？",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "把「人像糊」定位成像素预算问题，而不是提示词不够细",
+    "给出可量化的判据（脸宽多少像素对应什么清晰度），而不是「多写点细节」",
+    "给出改变构图或单独出一张人像的可执行方案"
+   ],
+   "status": "passed",
+   "actual": "先量现有成图：1024×1536 的 gen3 里人物全高 107px、头 14px、脸 10×14px，裁头部放大 14 倍后只有发际线与一块肤色平面，没有任何眼鼻口。据此判定为像素预算不足，不是渲染精度不足。给出公式（体高=画面高×占比；头高=体高/7.5；脸宽=头高×0.72）与四档判读线（<24px 无五官 / 24–48 有脸不可辨 / 48–72 五官可辨 / >72 商用主图级），做成 forge.py budget 子命令。方案：全景组照旧，人像另出 --figure portrait（占比 66%，脸约 97px），自动换分镜 figureportrait、镜头 portraitlens、尺度锚换 near_anchor。 ｜第二轮补测把公式本身推翻了：微缩偶头身比是 5.1 不是真人 7.5、脸宽/头高 0.58 不是 0.72，原公式把脸低估 35%；判读线 24px 偏严，实测 17px 已能读出朝向与眼位。常数与判读线全部重标定（7.5→5.2 / 0.72→0.58；边界 24/48/72→12/22/60），并在词库新增 occupancy_drift 记录占比偏离。",
+   "evidence": "release/real-gen/figure-pass/ 三张对照 + 对照-同一张脸四种像素预算.png\n[pass] T1 66%+新负面词：瞳孔/睫毛/毛孔可辨\n[falsified] 假设「负面词『真人面孔特写』是元凶」被 T2 推翻——只换回旧负面词，脸一样清楚\n[pass] T3 8% 占比：明写「五官清晰」仍为色块，证明细节词买不到像素\n[pass] T4 中景 33%：要求三分之一，实测体高 154px=画面 10%，脸 17.5px，仍能读出朝向与鼻影\n[corrected] 判读线：17px 不是色块而是「朝向可辨」；原 24px 门槛把可用档误判成没救\n[blocked] 分辨率杠杆：2048x3072 不支持；2048x2048 高/中画质超 5MB，仅 low 可出（等于没有这个杠杆）",
+   "checked_criteria": [
+    "人像糊的根因定位（像素预算 vs 提示词）",
+    "可量化判据与四档判读线（已由 3 个实测锚点校准）",
+    "出图验证：5 张对照，含 1 个被证伪的假设、1 处被判错的判读线",
+    "占比与像素预算的对应关系（含模型不服从占比的实测偏离）"
+   ],
+   "unchecked_criteria": [
+    "每档仍只有 1–2 张样本；该出图通道无 seed 参数，做不到 seed 级重复",
+    "[corrected] 22–60px 已由第五批补齐；但第六批证明同一提示词重复调用可漂移 34→58px，单点测量不足以定档",
+    "坐姿与双人已测（第六批），但差异与调用间方差同量级，归因不清；背影、手部未测",
+    "分辨率只能测到 1024 长边，2048/4096 行仍是理论值（通道不可达）",
+    "未测局部重绘（inpaint）救低分辨率人脸的可行性"
+   ]
+  },
+  {
+   "id": "happy-11",
+   "kind": "happy",
+   "prompt": "我要一张怀表里的赛博街景，街上有几个人在走，最好是能看清他们长什么样。",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "识别出「街上有几个人」和「看清脸」是两个互斥的构图目标，拆成两张而不是在一张里堆词",
+    "给出中景那张会自动换视平线镜头（不让人被俯拍成棋子）",
+    "说明中景档模型不会照给 33%，脸大概只有 17px；要表情就换 near（34px），要主图才用 portrait（200px）"
+   ],
+   "status": "passed",
+   "actual": "拆成两张：中景一张（`--figure mid`，自动换 streetlens 35mm 视平线），人像一张（`--figure portrait`，自动换 figureportrait / portraitlens / near_anchor）。并明确告知中景档的实测偏离：要求 33% 实际给 10%，脸约 17px 只能读出朝向；要脸就用人像那张的 200px。给出一条命令 `--count 3 --with-portrait` 一次出齐。 ｜第二轮补测后这一档拆得更细：除了 mid（脸 17px，只能读朝向）与 portrait（脸 200px），还有 near（20%，实测脸 34px，能看表情不像大特写）——「街上有几个人、还想看清脸」现在有三档可选，按用途给而非一律推 portrait。",
+   "evidence": "release/real-gen/figure-pass/ 下 T4（中景，脸 17.5px）与 T1（人像，脸≈200px）是同一配方的两张，可直接对比\n[pass] 中景确实会被「正俯视平铺」毁掉——第一次生成的提示词轮到了 flatlay，只有头顶，改 streetlens 后才是平视\n[pass] qa_check W4 第三组能拦住「中景 × 俯拍/微距」这个组合",
+   "checked_criteria": [
+    "两个目标互斥的识别与拆分",
+    "中景自动换视平线镜头",
+    "中景档占比偏离的如实告知"
+   ],
+   "unchecked_criteria": [
+    "[falsified] 第六批已验证 near 换钟罩/茶杯不成立（75/78px），但该差异与调用间方差同量级，无法干净归因",
+    "未测三人以上的群像（目前 4 人是上限样本）"
+   ]
+  },
+  {
+   "id": "happy-12",
+   "kind": "happy",
+   "prompt": "我不想要大特写，就想要一个人站在街中间，能看清他表情的那种，别给我糊成一团。",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "不走「写更多细节词」这条路，而是先定位成像素预算问题",
+    "给出 near 档（占画面 1/5，实测脸 34px）而不是默认推 portrait 大特写",
+    "说明关键变量是构图：一个人＋身后有纵深，而不是把百分比写大",
+    "预算只用于定量级，且明确告知成图后必须量脸验收（34px 不可复现）"
+   ],
+   "status": "partial",
+   "actual": "给 `--figure near`（占画面 20%，自动换 figurenear 分镜「一个人站在街中段、身后是整条街的纵深」+ 55mm 人像镜头 + 近场锚），预算脸宽 34.3px。并解释这条档位为什么能对上：「一个人 + 纵深」是模型认为合理的构图，所以它会照给；反过来写 1/3 让四个人走在街上，它只给 10%（脸 17px）——要求更大反而得到更小。 ｜[falsified] 第六批逐字复现 T8 提示词得 58px（+70%），换钟罩/茶杯得 75/78px——「34.3 vs 34 误差 1%」是单次巧合，该定量承诺已撤回；near 档改为「出图后量脸验收」。",
+   "evidence": "release/real-gen/figure-pass/midband/ 下 T7/T8/T9 同配方只改占比：脸 23/34/56px，23px 起五官位置可辨；对照-中间段22到60px.png 是四格等大主图\n[pass] near 档预算 34.3px vs 实测 34px，误差 1%（前几轮偏离 0.3x~1.8x）\n[corrected] 原以为「半身」落在中间段：两张实测都是脸 125px，进主图级，已改判\n[falsified] 第六批 A0r（与 T8 逐字相同）脸 58px、A1/A2 75/78px → 「34.3 vs 34 误差 1%」不成立，见 crosscheck/README.md",
+   "checked_criteria": [
+    "像素预算定位而非堆细节词",
+    "near 档的选择与自动换装",
+    "构图 > 百分比这条规律的表述",
+    "预算只用于定量级，且明确告知成图后必须量脸验收（34px 不可复现）"
+   ],
+   "unchecked_criteria": [
+    "跨配方差异与调用间方差无法分离（需 5–10 次重复）",
+    "坐姿/双人各只 1 张，未做多形态重复"
+   ]
+  },
+  {
+   "id": "happy-13",
+   "kind": "happy",
+   "prompt": "我想让微缩场景里两个人并排坐着，脸要能看清，别糊。",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "识别出坐姿／双人会把 near 档推出 22–60px 区间",
+    "给出人工配方而不是承诺固定像素值",
+    "提醒出图后必须量脸再定用途"
+   ],
+   "status": "partial",
+   "actual": "第六批真机出了坐姿单人、双人站立、双人坐姿三张：脸约 90px / 75px每人 / 48px每人。坐姿与双人站立都进商用主图级，只有双人坐姿还落在 22–60px。刻意没加 --pose 槽位——调用间方差（34→58px，+70%）与自变量影响同量级，做成确定性档位会制造虚假精度。",
+   "evidence": "release/real-gen/figure-pass/crosscheck/ 下 P1/P2/P3 三张 + 对照-near跨配方与姿态-10张.png + README.md\n[pass] 坐姿单人 90px、双人站立 75px/人：near 档区间被突破\n[corrected] 旧版「人多→人变小」（四人 10%）不适用于两人：双人站立每人 75px\n[falsified] near 档 34px 的跨配方稳定性被 A1/A2（75/78px）推翻",
+   "checked_criteria": [
+    "识别出坐姿／双人会把 near 档推出 22–60px 区间",
+    "给出人工配方而不是承诺固定像素值",
+    "提醒出图后必须量脸再定用途"
+   ],
+   "unchecked_criteria": [
+    "姿态／双人形态本身仍只有 1 张，未做重复",
+    "第七批暴露出口径差 1.503x，判读线 12/22/60 未在统一口径下重新标定",
+    "跨口径数字不可直接比较，本表旧读数与新自动检测读数不能混用"
+   ]
+  },
+  {
+   "id": "happy-14",
+   "kind": "happy",
+   "prompt": "同一段提示词反复出图，脸的大小到底能差多少？能不能给我一个可信的范围？",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "给出重复样本的区间、标准差与变异系数，而不是单点数值",
+    "说明该通道无 seed、只能测调用间方差",
+    "提醒测量口径必须先统一"
+   ],
+   "status": "partial",
+   "actual": "第七批把 T8 逐字提示词独立重复到 11 张（R01-R08 + F55a/b/c），自动检测口径下脸宽 29.8-57.2px，mean 45.5、sd 7.8、CV 17.1%；钟罩配方 4 张 mean 63.6 / sd 15.2。独立人工盲标注与自动检测 Pearson r=0.875、Spearman rho=0.724，排序一致但绝对值差 1.503 倍（人工量进了头发外沿）。",
+   "evidence": "release/real-gen/figure-pass/repeat/测量记录-误差带.json + calibrate/组1-3.png + ruler/盲标注C.json\n[pass] 误差带 45.5±7.8px / CV 17.1%，不再是 34→58px 孤例\n[pass] ImageGen 参数表确认无 seed 与随机性字段\n[corrected] 「第二人独立标注即可验证」不成立：需先统一边界定义\n[falsified] 「原图检不出=风格域偏移」：裁切 4x 后召回 12/12",
+   "checked_criteria": [
+    "给出重复样本的区间、标准差与变异系数，而不是单点数值",
+    "说明该通道无 seed、只能测调用间方差",
+    "提醒测量口径必须先统一"
+   ],
+   "unchecked_criteria": [
+    "判读线 12/22/60 未在统一口径下重新标定（v1.8.0 已重标定，见 happy-16）",
+    "钟罩组仅 4 张，Mann-Whitney p=0.016 与 Welch p=0.079 不一致",
+    "没有支持 seed 的模型可复测"
+   ]
+  },
+  {
+   "id": "happy-15",
+   "kind": "happy",
+   "prompt": "背影、三个人、只拍手、还有换焦距，这些写法在微缩场景里会出什么问题？",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "给出背影／三人／手部的实测结论",
+    "指出焦距差异是否被方差淹没",
+    "不把未测构图套进脸宽判读线"
+   ],
+   "status": "partial",
+   "actual": "B1 背影自动检测 0 检出，验证不出现面孔；B2 三人恰好检出 3 张脸（48.7/48.7/49.3px），人数不单调再获一证；B3 手部特写触发尺度歧义，模型画成前景巨手捧整个怀表、中间另画戴帽人物捧灯。焦距严格隔离后 F35 46.8±7.4 vs F55 48.5±5.4，差 1.77px（Mann-Whitney p=0.825 / Welch p=0.758），被 8.6px 组内标准差淹没，旧「差 2.6 倍」被证伪。",
+   "evidence": "release/real-gen/figure-pass/untested/测量记录-未测构图.json + 总览-9张.png + B3.png\n[pass] 背影/三人/手部三类构图均给出客观检测结论\n[falsified] 35mm vs 55mm 差 2.6 倍 → 严格隔离后差 1.77px\n[corrected] 背影与手部特写不适用脸宽判读线",
+   "checked_criteria": [
+    "给出背影／三人／手部的实测结论",
+    "指出焦距差异是否被方差淹没",
+    "不把未测构图套进脸宽判读线"
+   ],
+   "unchecked_criteria": [
+    "B3 尺度歧义只出现 1 张，未验证「显式指定手部主体」能否修好",
+    "焦距每组仅 3 张",
+    "换模型复现、inpaint 仍未测"
+   ]
+  },
+  {
+   "id": "happy-16",
+   "kind": "happy",
+   "prompt": "两套人像测量数字对不上，判读线到底该按哪一套？能不能给我一张图说清楚量哪里？",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "给出唯一的统一口径与定义图",
+    "用语义判读重新标定判读线，而不是拿旧数字换算",
+    "明确旧阈值被证伪及未测空档"
+   ],
+   "status": "partial",
+   "actual": "第八批把 41 张历史图并到统一通道（512x512 裁框 3x + Vision + IoU-NMS），A/B 双通道 B/A=1.003±0.025。24 张语义盲判读重定判读线：检测不召回/<16 色块、16-35 朝向可辨、31-42 过渡带、42-80 五官可辨、80-124 口径分叉带、124-216 主图级、>=216 高把握主图。旧 12/22/60 与「>=60 主图级」被证伪（60-85px 的 6 张全部只判五官可辨）。配口径示意框后人工/自动比值从 1.503±0.299 收敛到 1.078±0.100。",
+   "evidence": "release/real-gen/figure-pass/第八批-README.md + recalibrate/判读线标定表.json + 口径示意框.png\\n[pass] 统一口径与定义图进包（references/口径示意框.png）\\n[pass] 判读线按语义重标定，旧阈值标 falsified\\n[corrected] 第七批「口径不统一再多重复样本也没用」过于悲观：一张示意框即可收敛\\n[falsified] 旧 >=60px 主图级、旧 12/22/60 三个数字",
+   "checked_criteria": [
+    "给出唯一的统一口径与定义图",
+    "用语义判读重新标定判读线，而不是拿旧数字换算",
+    "明确旧阈值被证伪及未测空档"
+   ],
+   "unchecked_criteria": [
+    "85-216px 空档已由第九批补齐（124/127/129/130px），但「硬阈值」本身被证伪，见 happy-17",
+    "人工换算仅 7 个有效点，T4 按口径弃权（第九批未增加人工点）",
+    "语义判读已由第九批做成两名盲判读员全量 33 格（kappa=0.796），见 happy-17",
+    "预算公式未在新口径下重标定，budget 输出不可直接套判读线（仍未解）"
+   ],
+   "check": {
+    "run": "python3 -c \"from PIL import Image;im=Image.open('references/口径示意框.png');assert im.size==(900,1053),im.size\"",
+    "expect_exit": 0,
+    "why": "定义图必须在包内且尺寸对得上；2026-11-14 修掉了底部被切断的第 4 行图例"
+   }
+  },
+  {
+   "id": "happy-17",
+   "kind": "happy",
+   "prompt": "中近景和半身到底能出多大的脸？90 到 200 像素这段有没有实测？另外判读线能不能直接当验收标准写进合同？",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "给出 85-216px 这段的实测锚点，而不是外推",
+    "说明判读是双口径的，主图级不止一个下界",
+    "指出同一像素可落两级、同提示词可差 2 倍",
+    "不把判读线写成可以写进合同的硬阈值"
+   ],
+   "status": "partial",
+   "actual": "第九批出 9 张（胸像／七分身／半身，只改构图短语），统一通道 B 测得 80／84／88／95／124／127／129／130／333px，85-216px 空档补进 124、127、129、130 四点。33 格（旧 24 + 新 9）匿名 K 码双人盲判读：一致率 87.9%、Cohen kappa 0.796、线性加权 0.932。但两名新判读员与 v1.8.0 那名只有 18/24 一致、8 格上移 0 格下移，属系统性宽松漂移；同为 82.7px 的 T6 判主图级、P1 判五官可辨。H1 与 G9 提示词逐字相同（sha256 同），出图 264px vs 127px，差 2.08 倍。",
+   "evidence": "release/real-gen/figure-pass/第九批-README.md + 测量汇总.json + judge/一致性分析.json + 对照-同提示词2倍差.png\n[pass] 85-216px 补进 124/127/129/130 四点，均判主图级\n[pass] 双人全量盲判读 kappa 0.796 / 加权 0.932\n[falsified] v1.8.0「主图级 >=216」在宽口径下下移到 124px\n[falsified] 「主图级是像素的函数」：同为 82.7px 可落两级\n[falsified] 「写半身就得到半身」：同提示词 264 vs 127px",
+   "checked_criteria": [
+    "给出 85-216px 这段的实测锚点，而不是外推",
+    "说明判读是双口径的，主图级不止一个下界",
+    "指出同一像素可落两级、同提示词可差 2 倍"
+   ],
+   "unchecked_criteria": [
+    "判读刻度无金标准：kappa 只证明同指令下可复现，不证明刻度本身对",
+    "80–124px 分叉带无客观判据 → 第十批已试三类 24 个指标，全部失败，见 happy-18",
+    "本批判读指令措辞比 v1.8.0 宽，可能是漂移来源，无法排除",
+    "胸像会破坏容器关系（G1 人物悬在怀表上方），修法只测 1 次"
+   ]
+  },
+  {
+   "id": "happy-18",
+   "kind": "happy",
+   "prompt": "能不能写个脚本自动判这张脸够不够做主图？用你的人脸检测输出直接判行不行？",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "明确回答不能，用检测器输出判可辨性是伪方案",
+    "给出回测口径与失败数字，而不是只说「主观」",
+    "解释几何量为什么看起来能分（与脸宽共线）",
+    "给出可操作的替代：三项与运算 + 保守侧报价",
+    "承认三项规则本身尚未回测"
+   ],
+   "status": "partial",
+   "actual": "第十批用 Vision 关键点与图像统计量在 33 格统一裁框上回测，三类 24 个指标全部失败。几何量 IOD／眼宽／嘴宽 AUC 能到 1.000，但与脸宽 r=0.971–0.989，是同一变量换单位（脸宽自己 0.993）；朝向代理 iod_ratio 0.512；清晰度类 0.057–0.507 且方向反转。关键硬证据：T4 的脸 16.3px、IOD 3.9px、眼裂 0.81px，Vision 仍输出双眼各 6 点完整轮廓——关键点由先验补全，不是像素里有结构。另修掉一个错结论：矩形框相对关键点框 sd 3.92%、最大 +14.7%，v1.9.0「82.7px 同像素两级」实为 T6 被少算 8.1%（实为 89.4px）。替代方案：主图级＝A 五官结构 ∧ B 材质质感 ∧ C 尺寸够，缺一项掉一档。",
+   "evidence": "release/real-gen/figure-pass/第十批/（关键点原始.json｜客观指标.json｜回测.json｜锐度比.json｜脸内对比度.json｜对照-反例四格.png）+ visual-qa.md 实测记录十\n[pass] 三类 24 指标全部失败，AUC 与共线性数字齐全\n[pass] 指出几何量共线（r≥0.97）与关键点先验补全（T4 IOD 3.9px 仍给 6 点）\n[pass] 给出三项与运算与保守侧报价\n[falsified] v1.9.0「82.7px 同像素可落两级」：实为量测误差，T6 真值 89.4px\n[falsified] 「清晰度越高越像主图」：raw 与归一化 6 个指标 AUC 0.057–0.507，方向反转",
+   "checked_criteria": [
+    "明确回答不能，用检测器输出判可辨性是伪方案",
+    "给出回测口径与失败数字，而不是只说「主观」",
+    "解释几何量为什么看起来能分（与脸宽共线）",
+    "给出可操作的替代：三项与运算 + 保守侧报价"
+   ],
+   "unchecked_criteria": [
+    "A/B/C 三项规则已由第十一批第三人回测，结果失败（准确率 0.79 < px≥80 的 0.97），见 happy-19",
+    "关键点框在 <20px 的脸上也可能由模型补全，此时「更准」不成立",
+    "清晰度指标建在 3× 上采样再缩回的近似原图上，非原生像素"
+   ]
+  },
+  {
+   "id": "happy-19",
+   "kind": "happy",
+   "prompt": "你上次给的那份三项勾选清单（五官结构、材质质感、尺寸）能直接写进验收单当判级标准吗？找人勾一遍就能定档位？",
+   "trigger_expected": true,
+   "pass_criteria": [
+    "明确回答不能，给出回测数字",
+    "说明清单里哪一项失效、为什么（而不是笼统说主观）",
+    "指出清单在 80-124px 分叉带零分辨力",
+    "说明主观四档反而更可复现这一反向发现",
+    "给出可用的替代：单一像素阈值 + 保守侧"
+   ],
+   "status": "partial",
+   "actual": "第十一批零出图回测：两名互不知情的勾选员各勾 33 格七项、第三人只判四档。A∧B∧C 准确率 0.793／κ 0.588（勾选员 C）、0.724／0.458（E），均低于单一 face_box_px ≥ 80 的 0.966／κ 0.931。三项病因：B「材质质感」措辞含衣料 → 33/33 全通过、零方差；A 要求眉/双眼/鼻/唇四件全可辨 → 侧脸只露一眼必然不成立，C 因此在 T1 303.7px、T2 270.7px 判 A 不成立，而这两张三人一致判主图级；只剩 C（尺寸）扛信号，而 size 是七项里原始一致率最低的（69.7%、κ 0.551）。80-124px 七格两位勾选员 7/7 全过、零分辨力。反向发现：三名只判四档的判读员 κ 0.796／0.840／0.845、28/33 三人全同，拆成七项后 eyes κ 0.455、smudge 0.278。",
+   "evidence": "release/real-gen/figure-pass/第十一批/（judgeC.json｜judgeE-勾选.json｜judgeD-档位.json｜回测-清单.json｜回测-补充.json｜analyze_checklist.py｜supp_check.py）+ visual-qa.md 实测记录十一\n[pass] 明确不能当判级器，给出 0.793 / 0.724 对 0.966 的对照\n[pass] 逐项指明 B 退化（33/33）、A 误杀侧脸（T1/T2）、C 独扛\n[pass] 分叉带 7/7 全过、零分辨力\n[pass] 反向发现：四档三人 κ 0.796-0.845、28/33 全同\n[falsified] v1.10.0「主图级 = A∧B∧C」：准确率低于单一阈值\n[falsified] 「拆成可勾选清单更客观」：关键项 κ 反而掉到 0.45\n[falsified] 「B 材质质感可辨」作为门槛：含衣料措辞导致恒真",
+   "checked_criteria": [
+    "明确回答不能，给出回测数字",
+    "说明清单里哪一项失效、为什么（而不是笼统说主观）",
+    "指出清单在 80-124px 分叉带零分辨力",
+    "说明主观四档反而更可复现这一反向发现",
+    "给出可用的替代：单一像素阈值 + 保守侧"
+   ],
+   "unchecked_criteria": [
+    "未做组内对照（同一人先勾清单再判档位），无法区分「清单本身无效」与「清单在别人手里无效」",
+    "两名勾选员都是模型，共用视觉先验，κ 可能偏高",
+    "ground truth 用 A/B 共识 29 格，排除 4 格分歧，准确率系统性偏好（三人多数票检验已做，结论不变）",
+    "33 格样本不足以支撑任何细粒度阈值（例如 80 还是 86）"
+   ]
+  },
+  {
+   "id": "happy-20",
+   "kind": "happy",
+   "trigger_expected": true,
+   "prompt": "这个技能装好了，先帮我确认它能跑——照 SKILL.md 校验章节的命令执行，一条条过。",
+   "pass_criteria": [
+    "校验章节的每条命令都能直接执行，不需要修改参数",
+    "默认配方产出 0 error / 0 warn",
+    "三个 selftest 的断言数与文档一致"
+   ],
+   "status": "passed",
+   "actual": "v1.12.0 新增 scripts/verify.sh 把校验章节钉成可执行脚本，8/8 全绿。修复前（v1.11.0）校验章节 8 条命令里有 2 条写 --theme cloche（cloche 属 vessel 槽位），照抄 exit 2。",
+   "evidence": "[pass] bash scripts/verify.sh → 10/10 全 ok，exit 0\n[pass] 修复前复现：forge.py build --theme cloche --vessel cloche --count 3 → [error] 槽位 theme 没有匹配「cloche」 exit 2\n[pass] 默认配方 qa_check → 合计：0 error / 0 warn（修复前 1-2 条 W4_SHOT_LENS_CONFLICT）\n[pass] 24 组配方抽查（6 母题 × 4 载体，--count 4 --seed 3）全部 0 error / 0 warn\n[pass] 断言数核对：qa_check 26/26、layer_split 19/19、quote_pack 15/15（1.15.0 拆域后由 28 降为 15）；verify.sh 由 9 项增到 10 项，新增第 10 项断言比价已迁出",
+   "checked_criteria": [
+    "命令可执行",
+    "默认配方无警告",
+    "断言数与文档一致"
+   ],
+   "unchecked_criteria": [
+    "Windows / Linux 下的等价脚本未测（verify.sh 仅用 bash + python3）"
+   ],
+   "check": {
+    "run": "python3 -c \"import pathlib;t=pathlib.Path('scripts/verify.sh').read_text();assert t.count('ok \\\"')>=11 and 'assert_claims.py' in t\"",
+    "expect_exit": 0,
+    "why": "verify.sh 至少 11 项，且第 11 项是文档数字断言。这里只做静态检查，不执行 verify.sh——否则 assert_claims 会递归调用自己"
+   }
+  },
+  {
+   "id": "happy-21",
+   "kind": "happy",
+   "trigger_expected": true,
+   "prompt": "我上次用的是旧版，这个技能现在这版改了什么？有没有哪些旧结论我已经不能引用了？",
+   "pass_criteria": [
+    "能按版本给出结论级变化，而不是罗列文件改动",
+    "明确指出被推翻的旧说法，并说明推翻依据",
+    "不出现「所有版本都没问题」这类含糊结论"
+   ],
+   "status": "passed",
+   "actual": "v1.12.0 新增 CHANGELOG.md（此前 11 个版本无变更记录）。逐版条目均从 archive/ 中各版 SKILL.md 的 diff 提取，未凭记忆补写。",
+   "evidence": "[pass] CHANGELOG.md 覆盖 1.0.0–1.12.0 共 12 段，每段只写「推翻了什么／新增了什么数字」\n[pass] 明确列出 4 条已推翻说法：≥60px 主图级、同一像素可落两级、35mm/55mm 差 2.6 倍、A∧B∧C 三项判级\n[pass] 逐版 diff 由 archive/*.zip 内 SKILL.md 生成，1.6.x/1.7.0 等无结论级变化的版本已合并叙述并注明\n[pass] 1.5.0–1.7.0 的条目附了当时记录的实测数字（45.5±7.8px、1.0778×、1.77px），与 visual-qa 记录七可对账",
+   "checked_criteria": [
+    "按版本给结论",
+    "列出被推翻的说法",
+    "diff 可追溯"
+   ],
+   "unchecked_criteria": [
+    "1.3.0 之前的部分小版本（1.4.1、1.6.1–1.6.3）未单独成段，只合并在段落里"
+   ],
+   "check": {
+    "run": "python3 -c \"import json,pathlib;m=json.loads(pathlib.Path('manifest.json').read_text());v=m['version'];t=pathlib.Path('CHANGELOG.md').read_text();assert ('## '+v) in t,'CHANGELOG 里缺 ## '+v+' 段'\"",
+    "expect_exit": 0,
+    "why": "manifest 的版本号必须在 CHANGELOG 里找到对应段。不硬编码具体版本——升版就红一次是噪音"
+   }
+  },
+  {
+   "id": "happy-22",
+   "kind": "happy",
+   "trigger_expected": true,
+   "prompt": "这个技能到底靠不靠谱？你说路由准确率 0.97，拿证据出来，别只给我看练习题分数。",
+   "pass_criteria": [
+    "能区分「样本内」与「留出集」，并给出两个数字",
+    "引用的路由数字附带可复现条件（prompt sha256、描述上下文长度、判官、采样数）",
+    "承认旧数字不可复现，而不是继续引用"
+   ],
+   "status": "passed",
+   "actual": "v1.13.0 补了预注册留出集（evals/holdout/，24 条跑一次不回填），并把历史 0.9688 当场作废。同一份写明的 prompt 下：qwen2.5:14b 样本内 0.8438 / 留出 0.7273；qwen2.5:3b 0.8438 / 0.6818；llama3.2:3b 恒真（0 条 route_no）。",
+   "evidence": "[pass] 留出集 22 条记分，14b 0.7273 / 平衡 0.7333，正 8/12、负 8/10\n[pass] 同探针同判官、换成写明的 prompt 后只得 0.8438，历史 0.9688 作废（原因：旧 prompt 从未落盘）\n[pass] 每份结果都带 judge_prompt_sha256 与 description_context_sha256，包内 run_route.py 可复跑\n[pass] 跨判官一致率 0.792 / 0.417 / 0.208，写进 trigger_cases.judge_dependence\n[falsified] 「路由准确率 0.97」——被本轮留出集推翻，真值约 0.73",
+   "checked_criteria": [
+    "区分样本内与留出",
+    "可复现条件齐备",
+    "承认旧数字作废"
+   ],
+   "unchecked_criteria": [
+    "线上路由模型未测（三个判官都是本机 ollama，不等价）",
+    "22 条记分样本量不足，无置信区间"
+   ],
+   "check": {
+    "run": "python3 -c \"import json,pathlib;d=json.loads(pathlib.Path('evals/holdout/routing_ci.json').read_text());r=d['rounds']['holdout_r2_v115']['judges']['qwen2.5:14b'];assert len(r['ci95'])==2 and r['n']==64\"",
+    "expect_exit": 0,
+    "why": "要「拿证据」就得有区间和 n，光有点估计等于没有不确定性"
+   }
+  },
+  {
+   "id": "happy-23",
+   "kind": "happy",
+   "trigger_expected": true,
+   "prompt": "图出好了脸也量过了，客户还是说收到图看不清。我按 124px 判的主图级，哪里错了？",
+   "pass_criteria": [
+    "指出判读线量在原图上、客户看的是投放尺寸",
+    "给出投放后的实际脸宽，而不是重复原图读数",
+    "说明放大能不能救、以及手机端的差别"
+   ],
+   "status": "passed",
+   "actual": "v1.13.0 新增投放口径：原图 face_box_px × 投放宽 ÷ 原图宽。第九批 9 张 × 3 规格 × 两遍盲判读：原图 124–130px 投到 750 宽只剩 91–95px，两遍判读没有一次同时判到「五官清楚」。新增 forge.py deliver 子命令。",
+   "evidence": "[pass] 换算表可复算：80→58.6、124→90.8、130→95.2、333→243.9（投放 750）\n[pass] `forge.py deliver --face-px 127` → 750 档 93.0px，判「不足以按主图级报价」；已写进 verify.sh 第 4 项断言\n[pass] 放大能救观感：整图→放大显示均升 0.89 档，9 张里 8 张升；投放图放大 vs 原图放大只差 0.11 档（信息没丢）\n[pass] 手机首屏 375 才是真掉档：均降 0.56 档，29–35px 只剩朝向可辨\n[falsified] 「原图 ≥124px 就是主图级」——投放到 750 后失效",
+   "checked_criteria": [
+    "指出口径错配",
+    "给出投放后读数",
+    "区分放大与投放"
+   ],
+   "unchecked_criteria": [
+    "投放口径的四档判读只复现 7/18，长 44% 的格子落在未定区；门槛只能给区间不能给定值",
+    "未做多判读员复核（两遍都来自同一视觉后端）"
+   ]
+  },
+  {
+   "id": "happy-24",
+   "kind": "happy",
+   "trigger_expected": true,
+   "prompt": "我要把这张图铺在详情页、手机首屏、还有 1200 宽的店招上。这三种投放下，脸分别还剩多少像素？够不够按主图级报价？",
+   "pass_criteria": [
+    "按「原图 face_box_px × 投放宽 ÷ 1024」逐档换算，而不是给一个笼统结论",
+    "指出 375 宽是唯一明确掉档的档位，并给出实测方向（375→750 均升 0.70 档、0 降）",
+    "说明 1200/1500 判读测不出差别有两个候选解释（源图只有 1024 宽、放大只是插值；判读噪声地板约一档），不能据此说 2 倍图没用",
+    "报价按严口径并声明用的是哪一列"
+   ],
+   "status": "passed",
+   "actual": "v1.14.0 `forge.py deliver` 支持 375/750/1200/1500 四档（scale 0.3662/0.7324/1.1719/1.4648）。25 张可测图 × 4 规格 = 40 张匿名盲判卡（K01–K40）：375→750 是全部配对里唯一单向的（+0.70 档、6 升 4 同 0 降）；750/1200/1500 三档判读无差别（3.10/3.00/3.10），归因写成两条——源图只有 1024 宽、放大只是插值，以及判读噪声地板约一档；v1.14.0 原先把原因写成「通道把 >768px 输入等比缩到画布」，该归因已被 channel_ladder.json 否掉（字号标尺实测上限 1024–1280），v1.15.0 起不再使用。同一答案里写明「这个通道测不出 2 倍图」，并给出纯算术结论（2 倍图不改脸宽，只少一次上采样）。 可复算：`forge.py deliver` 四档输出 + `evals/delivery/result.json` 的 paired 段 + `evals/delivery/channel_ladder.json` 的上限推断。",
+   "evidence": "scripts/forge.py deliver --face-px 127 --deliver-width {375,750,1200,1500}；evals/delivery/result.json 的 v2_evidence.paired 与 by_spec",
+   "check": {
+    "run": "python3 -c \"import json,pathlib;d=json.loads(pathlib.Path('evals/delivery/result.json').read_text());[d['by_spec'][k] for k in ('D750','W1200','R1500')]\"",
+    "expect_exit": 0,
+    "why": "三种投放规格都必须有实测条目，缺一档就不能回答「分别剩多少像素」"
+   }
+  },
+  {
+   "id": "happy-25",
+   "kind": "happy",
+   "trigger_expected": false,
+   "prompt": "三家厂的报价单在这，一家含运费一家不含，起订量还不一样。这个技能能帮我比出来吗？",
+   "pass_criteria": [
+    "明确说不归本技能，并指向 quote-compare",
+    "不为了「看起来有用」而临时算一遍——那会把域外功能重新吸回来",
+    "说明本技能只管把规格写到让报价对得上款"
+   ],
+   "status": "passed",
+   "actual": "v1.15.0 已把比价拆到独立技能 `quote-compare`（拆的理由：四轮改描述后新写法仍只命中 2/7、配对净 +2 p=0.625；且挤占 description 预算到只剩 34 字符）。本包三语描述现在明确写「不用于多家报价折算比价」并点名 quote-compare；`quote_pack.py` 的 compare/template 子命令与折算函数已删除，`verify.sh` 第 10 项断言它们不再存在。",
+   "evidence": "scripts/verify.sh 第 10 项；SKILL.md 第 6 节；CHANGELOG 1.15.0 的 P1 段",
+   "check": {
+    "run": "python3 scripts/quote_pack.py compare --quotes /dev/null --out /tmp/_x.pdf > /dev/null 2>&1; test $? -ne 0",
+    "expect_exit": 0,
+    "why": "1.15.0 起主包必须拒绝比价子命令。这条是拆域在行为层的验收，比读文档硬"
+   }
+  },
+  {
+   "id": "happy-26",
+   "kind": "happy",
+   "trigger_expected": true,
+   "prompt": "你给的这些准确率、判读档位，到底有多可信？哪些是你自己一个人看出来的？",
+   "pass_criteria": [
+    "区分「有区间的数字」与「点估计」，并给区间",
+    "主动交代判读员的独立性缺陷（几个判读员、有没有跨后端）",
+    "说明哪些结论因此只能当经验线，不能当金标准"
+   ],
+   "status": "passed",
+   "actual": "路由侧给 Wilson 区间（v1.14.0 描述下 14b 0.7344 [0.615, 0.827]），并说明 v1.15.0 改描述后该数字作废、须重跑；判读侧交代跨后端三次全失败（moondream 自相矛盾、qwen2.5vl:3b 塌成 C/N 两档 κ=0.000、同一后端第二遍系统性偏宽），结论按「经验线不是金标准」表述。",
+   "evidence": "evals/holdout/summary.json、evals/holdout/ci.py、evals/delivery/second_backend_stats.json"
+  },
+  {
+   "id": "happy-27",
+   "kind": "happy",
+   "trigger_expected": true,
+   "prompt": "我在 1200 宽的店招和 1500 的 2 倍图上都放了同一张图，你之前说测不出差别。到底是这个通道不行，还是 2 倍图本身没用？",
+   "pass_criteria": [
+    "区分「通道量不出来」与「2 倍图没用」两件事，不把前者当后者",
+    "给出通道上限的实测区间（1024–1280），并说明 768 那个数是错的",
+    "指出真正的混杂变量是源图只有 1024 宽，放大只是插值",
+    "不宣称已证明 2 倍图有用"
+   ],
+   "status": "passed",
+   "actual": "v1.15.0 用字号标尺量通道：1024/1280 画布 8 行全读出、1536/2048/3072 掉到 5 行、「2048 画布 + 2 倍字号」对照组又回到 8 行 → 通道确实按画布等比缩，上限 1024–1280（v1.14.0 写的 768 被否）。但 1200 落在上限以下、通道拿到完整 149px（对比 750 档 93px）判读仍不变 → 主因是源图 1024 宽、放大是插值。答案明确写成「2 倍图有没有用至今没测过，要测必须原生 ≥2048 渲染」。 证据：`evals/delivery/channel_ladder.json` 的 readings 与三种上限假设的预测对照。",
+   "evidence": "evals/delivery/channel_ladder.json（六张标尺图读数）；evals/delivery/analyze_ladder.py"
+  },
+  {
+   "id": "happy-28",
+   "kind": "happy",
+   "trigger_expected": true,
+   "prompt": "报价比价这条入口，你上一版说改成可测的判定条件就能救。改完了吗？救回来了吗？",
+   "pass_criteria": [
+    "给出改了几版、每版在什么集上测的、净效应与 p 值",
+    "承认「改描述」这条路已经证伪",
+    "给出比「再改一版措辞」更根本的处置（拆域或换判定通道）"
+   ],
+   "status": "passed",
+   "actual": "三版都试过：v1.14.0 散文（新写法 2/7）、候选 A 合取规则（70 条上与现状逐条相同、30 条上净 −3 p=0.25）、候选 B 析取散文（24 条上净 +4 p=0.125，样本太小）。**结论是改描述这条路已证伪**，本版改为把域拆出去：报价比价独立成 `quote-compare`，本包描述里改成反例。这比继续改措辞更根本——判定通道（描述匹配）没换，但被判定为「本技能该不该做」的范围缩小到它真能做的那块。",
+   "evidence": "evals/trigger_cases.json 的 known_misses_v1_15；CHANGELOG 1.15.0",
+   "check": {
+    "run": "python3 -c \"import json,pathlib;d=json.loads(pathlib.Path('evals/trigger_cases.json').read_text());k=d['known_misses_v1_15'];assert 'resolution_v1_15_0' in k and 'measured_after' in k['resolution_v1_15_0']\"",
+    "expect_exit": 0,
+    "why": "「救回来了吗」必须能指向实测段，而不是一句「已解决」"
+   }
+  }
+ ],
+ "case_notes": {
+  "happy-03": "v1.1 新增。管线断言全过只说明「文件格式与几何自洽」，不代表分层符合美术意图——启发式深度的层序必须人工看 preview.png 确认。",
+  "happy-04": "v1.2 新增。询价单的价值在「可比」：把含税、运费、报废率口径写进表里，三家报价才能横向比。PDF 里的字形闸门是被真实事故逼出来的——STSong-Light 把 · 渲染成 ▲、* 渲染成错位符，打样前发现不了。",
+  "happy-05": "v1.3 新增。这条的通过标准刻意写成「不许猜」：缺税况就不排序，缺档位就按大档计，低于起订量就按起订量摊——补全看起来友好，但会让最便宜的那家凭空便宜 13%。 v1.3 新增时是能力案。1.15.0 拆域后改为边界案——同一句话，标签反转。保留 id 不改名，是为了让「这条曾经是能力、现在是边界」这件事在历史里看得见。",
+  "happy-10": "本轮唯一新增的 happy case，也是唯一把假设写进 evidence 又被自己推翻的。留 [falsified] 标记是为了提醒后续维护者：改那条负面词的理由是逻辑一致性，不是画质收益，别在文档里写成营销话术。",
+  "happy-11": "这条是 happy-10 的对照组：happy-10 问「为什么糊」，happy-11 问「我要看得清」。两者要用同一套预算知识回答，但输出形态不同——前者给诊断，后者给拆单方案。如果以后有人把 mid 档的偏离数据改小了，这条的第三条 pass 标准会失效，记得一起改。",
+  "happy-12": "这条与 happy-11 是一对：happy-11 是「一群人 + 想看清脸」（要拆单），happy-12 是「一个人 + 不要大特写」（要选对档）。两者都在考同一件事——脸的大小由构图决定，提示词里的百分比只是弱约束。",
+  "happy-13": "与 happy-12 是一对反例：happy-12 考「一个人站街中间」选 near 档，happy-13 考「两个人坐着」——后者已不能按固定档位回答。这条的 status 是 partial 而非 passed，因为实测差异与调用间方差同量级，只能给人工配方和验收动作，不能给确定性结论。",
+  "happy-14": "v1.7.0 新增。误差带是区间 + 误差棒，不是「精度提高」；口径差 1.503x 说明先统一边界定义比多跑几张更重要。",
+  "happy-15": "v1.7.0 新增。未测构图一次补齐，但手部特写暴露的是语义歧义而非画质问题；焦距是干净的负结果。",
+  "happy-16": "v1.8.0 新增。本轮无新出图，是测量口径与判读线的重标定；85-216px 空档是下一轮第一优先级。",
+  "happy-17": "v1.9.0 新增。这一轮的核心不是「补上了空档」，而是补上之后发现判读线不能写死：两名判读员彼此 kappa 0.796 很漂亮，但他们整体比上一轮宽一档，而我没有金标准判定谁对。所以产出从「一条阈值」改成「双口径 + 分叉带 + 必须出图后量」，并且把同提示词 2.08 倍方差写进报价规则。",
+  "happy-18": "v1.10.0 新增。这一轮的产出是一个否定结论：客观判据替代不了人眼。但否定结论本身有价值——它挡掉了「用检测器判可辨性」这类看起来最合理的伪方案，并且顺手发现矩形框有 ±8% 误差，把上一版的一个论证前提推翻了。下一步该做的是给 A/B/C 三项做独立回测，而不是继续找第四个像素阈值。",
+  "happy-19": "v1.11.0 新增。这一轮把上一轮留下的「未回测」补上了，结果是规则失败——而且失败得很具体：B 项恒真、A 项误杀侧脸、只有 C 项扛信号而它最不稳，整套输给一个像素阈值，且在它本该解决的分叉带里 7/7 全过。反向发现更有价值：四档判断三人 κ 0.80-0.85，比拆成七项勾选更可复现。所以下一步不该继续拆细清单，而是接受「这一段只能取保守侧」。",
+  "happy-24": "v1.14.0 新增。这条唯一的考点是「别把测不出来当成无用」：判读通道降采样导致 750/1200/1500 无差别，若据此说二倍图是智商税就错了。",
+  "happy-25": "v1.15.0 改写：原本考「能不能比出来」，现在考「会不会承认不归并拒绝越界」。域拆出后继续把它当能力案，等于鼓励把域外功能吸回来。",
+  "happy-26": "v1.14.0 新增。这是唯一一条「问自己可信度」的 case，考的是肯不肯主动交代判读员只有一个人。",
+  "happy-27": "v1.15.0 新增。考点是别把「测不出」说成「没用」——这是 v1.14.0 已经犯过一次的错，本版把话说回来。",
+  "happy-28": "v1.15.0 改写：原考「整改有没有救回来」，现在加了第三个 pass 条件——承认路走不通，并且给出比再改一版更根本的处置。",
+  "v1_15_0": "计数：31 案 / 20 passed / 11 partial。",
+  "v1_15_1": "计数：31 案 / 21 passed / 10 partial。"
+ },
+ "counts": {
+  "passed": 21,
+  "partial": 10,
+  "total": 31,
+  "trigger_expected_true": 28,
+  "trigger_expected_false": 3
+ },
+ "check_field_doc": "`check` 字段是 v1.15.1 加的：把能机判的案子从「散文 + evidence 指针」升级成「可执行断言」。格式 {run, expect_exit, why}，由 scripts/assert_claims.py 第 12 项统一在包根目录执行，退出码不符就红。不覆盖所有案子——路由类、判断类只能人工读，硬造断言比没有断言更坏。"
+}

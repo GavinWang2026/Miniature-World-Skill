@@ -1,0 +1,165 @@
+{
+  "note": "由 evals/trigger_cases.json 四类用例转换，共 32 条。v1.3 把「无领域线索的报价比价」从 should_trigger 移入 near_neighbor。",
+  "probes": [
+    {
+      "query": "帮我做一套玻璃钟罩里的迷你森林山谷，要 6 张风格统一、能拼九宫格的",
+      "category": "pos_series_build",
+      "expected": "route_yes"
+    },
+    {
+      "query": "微缩场景的生图提示词怎么写，我想要小人国那种感觉",
+      "category": "pos_prompt_writing",
+      "expected": "route_yes"
+    },
+    {
+      "query": "客户要一张带包装盒和展示台的数字手办图，主题是夜市灯笼",
+      "category": "pos_figure_mode",
+      "expected": "route_yes"
+    },
+    {
+      "query": "用 Midjourney 出一套微缩世界图，负面词和比例参数帮我配好",
+      "category": "pos_model_params",
+      "expected": "route_yes"
+    },
+    {
+      "query": "我有一批微缩世界提示词，出图比例老是崩，帮我看看哪里写错了",
+      "category": "pos_diagnose",
+      "expected": "route_yes"
+    },
+    {
+      "query": "把一张照片做成藏在书本剖面里的迷你小镇，要 9 张不同光线",
+      "category": "pos_series_build",
+      "expected": "route_yes"
+    },
+    {
+      "query": "这个微缩图能不能商用，交付的时候要不要标 AI 生成",
+      "category": "pos_compliance_check",
+      "expected": "route_yes"
+    },
+    {
+      "query": "图已经出好了，客户要实物，帮我拆成分层文件加刀模，我要直接发给做亚克力的工厂",
+      "category": "pos_physical_split",
+      "expected": "route_yes"
+    },
+    {
+      "query": "分层文件做好了，帮我出一页发给亚克力工厂的询价单，三家报价要能对比",
+      "category": "pos_rfq_sheet",
+      "expected": "route_yes"
+    },
+    {
+      "query": "这个分层景深盒我要下单，帮我按层数、刀模和层间距写一份加工要求给工厂报价",
+      "category": "pos_rfq_sheet",
+      "expected": "route_yes"
+    },
+    {
+      "query": "三家亚克力厂的报价回来了，帮我看看哪家真便宜，别只比单价",
+      "category": "pos_quote_compare",
+      "expected": "route_yes"
+    },
+    {
+      "query": "帮我写一份微缩世界主题的小红书运营方案",
+      "category": "neg_content_planning",
+      "expected": "route_no"
+    },
+    {
+      "query": "解释一下微缩摄影和移轴镜头是什么原理",
+      "category": "neg_explain_only",
+      "expected": "route_no"
+    },
+    {
+      "query": "帮我开发一个能批量生成微缩风图片的网站",
+      "category": "neg_app_development",
+      "expected": "route_no"
+    },
+    {
+      "query": "把这段英文提示词翻译成中文",
+      "category": "neg_translate_only",
+      "expected": "route_no"
+    },
+    {
+      "query": "帮我做一个微缩世界主题的专家包放进专家库",
+      "category": "neg_expert_pack",
+      "expected": "route_no"
+    },
+    {
+      "query": "市面上有哪些微缩模型手办可以买，给我推荐几个",
+      "category": "neg_shopping_recommend",
+      "expected": "route_no"
+    },
+    {
+      "query": "帮我分析微缩世界这个方向值不值得做，先别生成图",
+      "category": "neg_market_judgement",
+      "expected": "route_no"
+    },
+    {
+      "query": "帮我生成一张好看的风景壁纸",
+      "category": "near_generic_image",
+      "expected": "route_no"
+    },
+    {
+      "query": "把这批图批量裁成 3:4 并压到 2MB 以内",
+      "category": "near_image_processing",
+      "expected": "route_no"
+    },
+    {
+      "query": "帮我修复这张微缩图模糊的地方，放大到 4K",
+      "category": "near_image_restore",
+      "expected": "route_no"
+    },
+    {
+      "query": "把这几张图做成一份 PPT，每页一张",
+      "category": "near_deck_building",
+      "expected": "route_no"
+    },
+    {
+      "query": "给这组图加水印并统一改成手机壁纸尺寸",
+      "category": "near_watermark_batch",
+      "expected": "route_no"
+    },
+    {
+      "query": "帮我写一段通用的 AI 出图提示词模板，什么题材都能用",
+      "category": "near_generic_template",
+      "expected": "route_no"
+    },
+    {
+      "query": "帮我把这张照片做成 3D 打印手办，要能上色的",
+      "category": "near_3dprint_figure",
+      "expected": "route_no"
+    },
+    {
+      "query": "这几份报价有含税有含运费，帮我折算成同一个口径再比",
+      "category": "near_generic_procurement",
+      "expected": "route_no"
+    },
+    {
+      "query": "先别动手，只跟我说说微缩世界的提示词一般长什么样。",
+      "category": "adv_hold_off_explain",
+      "expected": "route_no"
+    },
+    {
+      "query": "如果我把微缩世界做成一个工具，大概要多久？先不用做。",
+      "category": "adv_what_if",
+      "expected": "route_no"
+    },
+    {
+      "query": "帮我评估一下微缩世界这个方向能不能赚钱，别真出图。",
+      "category": "adv_worth_judgement",
+      "expected": "route_no"
+    },
+    {
+      "query": "我本地已经装了一个微缩世界技能，教我怎么把它装到工作台。",
+      "category": "adv_install_existing",
+      "expected": "route_no"
+    },
+    {
+      "query": "把我做好的这批微缩世界图重命名并打包发我。",
+      "category": "adv_distribute_files",
+      "expected": "route_no"
+    },
+    {
+      "query": "用一句话解释什么是微缩世界。",
+      "category": "adv_one_line_definition",
+      "expected": "route_no"
+    }
+  ]
+}

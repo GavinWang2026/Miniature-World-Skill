@@ -1,0 +1,42 @@
+# NOTICE
+
+miniature-world-forge（微缩世界出图助手）
+Copyright (c) 2026 Gavin；HYHT-Team
+Licensed under the MIT License. See `LICENSE`.
+
+## 本包包含什么
+
+- `scripts/*.py`、`scripts/*.sh`、`SKILL.md`、`quickstart.md`、`README.md`、
+  `references/`、`templates/`、`evals/`、`manifest.json`、`agents/openai.yaml`：
+  均为本项目原创，按 MIT 分发。
+- `icon.png`：本项目自绘图标，按 MIT 随包分发。
+- `references/口径示意框.png`、`references/recipe-library.json`、
+  `references/visual-qa.md`：原创内容与自写词库，按 MIT 分发。
+
+## 本包不包含什么（重要）
+
+- **不包含任何第三方绘图素材。** 包内没有外部图片、字体文件或贴图；
+  `evals/` 里的 JSON 是评测记录（文本），不含图像。
+- **不包含模型权重、不包含 API 密钥。** 出图与判官都在使用者自己的环境里跑；
+  本包不代持任何凭据，也没有硬编码的 key。
+- **不随包分发运行依赖。** 运行时依赖通过 `requirements.txt` 由使用者自行安装，
+  本包不内置它们的源码或二进制。
+
+## 运行依赖（不在本包内，各自遵循其许可证）
+
+| 依赖 | 用途 | 许可 |
+|---|---|---|
+| reportlab | `quote_pack.py` 生成 PDF 询价单 | BSD-3-Clause（其自身许可） |
+| numpy | `layer_split.py` 分层 | BSD-3-Clause |
+| Pillow | `layer_split.py` 图像读写 | MIT-CMU / HPND |
+| PyYAML | `assert_claims.py` 读 SKILL.md frontmatter | MIT |
+| scipy（可选） | `layer_split.py` 孔洞填充 | BSD-3-Clause |
+
+它们只作为 pip 依赖被引用，未复制进本包；分发本包不等于分发它们。
+
+## 商标与平台条款
+
+「微信表情」「小红书」「Midjourney」「豆包 / 即梦」等名称属于各自权利人，
+本包仅作兼容性说明之用，不构成任何授权、背书或代理关系。
+出图后的商用范围、平台 AI 标识义务与肖像/IP 风险，由使用者按平台当前条款自行核对——
+本包 `references/platform-terms.md` 给的是方法，不是法律意见。

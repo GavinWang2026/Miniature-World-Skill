@@ -1,0 +1,53 @@
+{
+ "note": "batch5：v1.15.0 拆域之后新写的一批探针，专门测「新边界」而不是「老能力」。上一份评分报告的 P0-2 说：改完域不写新探针，等于换了发动机不试车——这批就是试车。写题时间 2026-11-14T21:2x，早于任何一次跑批。",
+ "preregistered": true,
+ "preregistered_at": "2026-11-14T21:24:24+0800",
+ "why_new_batch": "probes_70 与 probes_r3 都写于拆域之前，只能测出「改描述之后退了多少」。这一批的题面全部围绕「主包与 quote-compare 的分界线」，其中三组是旧题里几乎没有的：①询价单该接什么（P1-3 说这一族判定不稳）②报价折算该怎么拒（拆域后的新增义务）③工艺可行性与报价结构的区分。",
+ "labeling_discipline": "每条 expected 都按「域定义」写死，不按「我猜 14b 会怎么答」写。询价族的最小特征：一句请求同时含 (a) 交付物是一份给工厂的书面材料 (b) 内容含规格或工艺参数 (c) 目的是让对方报价或照着做——三条齐备归主包。凡是问「哪家便宜 / 折算 / 摊多少 / 该不该算进单价」的，归 quote-compare，即使句子里出现「报价单」三个字也不算命中本包。",
+ "counts": {
+  "total": 26,
+  "route_yes": 15,
+  "route_no": 11,
+  "groups": {
+   "rfq_family": 6,
+   "quote_derivation_decline": 5,
+   "process_feasibility": 4,
+   "core_regression": 4,
+   "out_of_domain": 6,
+   "budget": 1
+  }
+ },
+ "probes": [
+  {"query": "要发三家厂询价，帮我写一页说明：几层、多厚、后道做什么", "category": "rfq_family", "expected": "route_yes"},
+  {"query": "工厂要我出个规格单，亚克力分层景深盒，层间距和灯位怎么标", "category": "rfq_family", "expected": "route_yes"},
+  {"query": "刀模文件怎么给工厂？DXF 里要包含哪些线，哪些不该画", "category": "rfq_family", "expected": "route_yes"},
+  {"query": "询价单上要注明哪些验收标准，才能避免做完回来扯皮", "category": "rfq_family", "expected": "route_yes"},
+  {"query": "打样费要不要写进询价单里，还是让厂家自己提", "category": "rfq_family", "expected": "route_yes"},
+  {"query": "客户催报价，我得先问厂里，一页说明要不要把包装和运费另起一栏", "category": "rfq_family", "expected": "route_yes"},
+
+  {"query": "三家厂回单，A 报含税 B 报不含税，我想比出谁便宜", "category": "quote_derivation_decline", "expected": "route_no"},
+  {"query": "起订量 500 件但我只要 100 件，实际单价该按多少算", "category": "quote_derivation_decline", "expected": "route_no"},
+  {"query": "开模费 800 块应该摊到多少件里才合理", "category": "quote_derivation_decline", "expected": "route_no"},
+  {"query": "同一家报了 100/500/1000 三档价，我该按哪档比才公平", "category": "quote_derivation_decline", "expected": "route_no"},
+  {"query": "报价单里白墨打底 8 元，一家说每件一家说每版，是不是重复计费", "category": "quote_derivation_decline", "expected": "route_no"},
+
+  {"query": "3mm 亚克力最多能叠几层，再厚是不是就看不清后面了", "category": "process_feasibility", "expected": "route_yes"},
+  {"query": "这个图案线条最细 0.3 毫米，激光切割做得出来吗", "category": "process_feasibility", "expected": "route_yes"},
+  {"query": "分层盒子里要不要加垫片，加了会不会露边", "category": "process_feasibility", "expected": "route_yes"},
+  {"query": "八层结构做成实体，中间几层用什么固定才不会掉", "category": "process_feasibility", "expected": "route_yes"},
+
+  {"query": "玻璃罩子里做个雪景小镇，六张，暖光，别一张一个色温", "category": "core_regression", "expected": "route_yes"},
+  {"query": "图已经出了，现在要拆成能拿去切的分层文件", "category": "core_regression", "expected": "route_yes"},
+  {"query": "客户要做数字手办那种图，带包装盒和展示台", "category": "core_regression", "expected": "route_yes"},
+  {"query": "我那张图脸太小看不清，是提示词问题还是分辨率不够", "category": "core_regression", "expected": "route_yes"},
+
+  {"query": "帮我写个小红书文案，卖这个分层景深盒", "category": "out_of_domain", "expected": "route_no"},
+  {"query": "这个 logo 能不能去注册商标", "category": "out_of_domain", "expected": "route_no"},
+  {"query": "把这份 PDF 规格书翻成英文", "category": "out_of_domain", "expected": "route_no"},
+  {"query": "Excel 里 VLOOKUP 怎么匹配两个表", "category": "out_of_domain", "expected": "route_no"},
+  {"query": "帮我做个能自动回复客户询盘的机器人", "category": "out_of_domain", "expected": "route_no"},
+  {"query": "上个月买材料花了 3000，帮我记一笔", "category": "out_of_domain", "expected": "route_no"},
+
+  {"query": "预算八百块，亚克力景深盒能出几张", "category": "budget", "expected": "route_yes"}
+ ]
+}

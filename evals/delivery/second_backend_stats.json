@@ -1,0 +1,21 @@
+{
+ "n": 40,
+ "exact_agreement": 0.325,
+ "rater1_dist": {
+  "D": 10,
+  "B": 14,
+  "C": 16
+ },
+ "rater2_dist": {
+  "N": 10,
+  "C": 30
+ },
+ "linear_weighted_kappa_excl_N": 0.0,
+ "n_for_kappa": 30,
+ "delta_hist": {
+  "1": 10,
+  "0": 13,
+  "-1": 7
+ },
+ "note_kappa": "线性加权（A<B<C<D 等距），排除 N；负值表示比随机更差"
+}

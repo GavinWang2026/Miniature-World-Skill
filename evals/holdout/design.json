@@ -1,0 +1,43 @@
+{
+ "id": "holdout-2026-11-14",
+ "purpose": "独立留出集：检验 v1.12.0 的路由判断力是不是只在被反复看过的 32 条练习题上成立",
+ "preregistered": true,
+ "preregistered_at": "2026-11-14T15:20:00+08:00",
+ "rules": [
+  "1. 描述先冻结：以 SKILL.md(1.12.0) 的三个 description 字段为准，上下文 sha256 记在 design 里；跑批期间不得改动描述。",
+  "2. 探针先写后跑：24 条探针一次性写定，写完即冻结；不得因为跑出来难看而改措辞、改标签、删题。",
+  "3. 只跑一次：正式结果只跑一次（每判官 3 采样取多数）。若必须重跑，重跑原因与前后数字都要留档。",
+  "4. 不许回填：看到结果后不得针对失败探针改描述再宣称准确率；那一轮要么记为新一轮、要么作废。",
+  "5. 边界题单列：措辞本身有歧义的探针标 boundary，不计入主准确率，单独报告。"
+ ],
+ "frozen_context": {
+  "skill_version": "1.12.0",
+  "context_chars": 1760,
+  "fields": {"description": 563, "description_zh": 353, "description_en": 840},
+  "context_sha256_rule": "sha256(description + '\\n\\n' + description_zh + '\\n\\n' + description_en)，UTF-8"
+ },
+ "why_this_round_is_needed": [
+  "34 条旧探针在 v1→v1.4 五轮措辞取舍中反复被看过，属样本内；引用 0.9688 必须同时声明这一点。",
+  "更关键：0.9688 那次跑的上下文是 1928 字符（v1.4 描述）。v1.12.0 把 description_en 从 1010 压到 840，上下文变成 1760 字符，这一版描述从未做过路由测试。",
+  "判官的 system prompt 在历史记录里从未落盘（raw_records 只有模型名与 temperature）。本次重建并单独存为 judge_prompt.txt，记 sha256。"
+ ],
+ "judges": {
+  "qwen2.5:14b": "与历史记录同判官，作为可比锚；但提示词已更换，因此只能同轮内比较，不能直接对接历史 0.9688",
+  "qwen2.5:3b": "同家族小尺寸，检验答案是否依赖判官容量",
+  "llama3.2:3b": "异家族，检验答案是否依赖判官家族"
+ },
+ "scoring": {
+  "primary": "accuracy 与 balanced_accuracy（正负例各半时两者接近）",
+  "secondary": [
+   "按 category 的命中表",
+   "三判官两两一致率与 Fleiss 式多数票",
+   "in-sample(旧 32 条) 与 holdout(新 24 条) 的差值 = 过拟合量估计"
+  ],
+  "boundary_probes": "单列，不计入主准确率"
+ },
+ "expected_outcomes": {
+  "if_generalizes": "holdout 准确率与 in-sample 差距 ≤ 5 个点，且三判官同向",
+  "if_overfit": "holdout 明显低于 in-sample（>10 点），或某个判官上塌陷",
+  "either_way": "无论结果如何都写进包内，不漂亮也写"
+ }
+}
